@@ -1,0 +1,38 @@
+{
+  "_leia": "Define o que é grátis (com login) e o que é do acesso completo. 'padrao' vale por tipo; as listas 'gratis' e 'completo' sobrepõem item a item. Rode python3 tools/build.py depois de editar.",
+  "padrao": {
+    "prompts": "completo",
+    "skills": "completo",
+    "agents": "completo",
+    "commands": "completo",
+    "mcps": "completo",
+    "hooks": "completo",
+    "settings": "completo",
+    "templates": "completo",
+    "plugins": "completo",
+    "frameworks": "gratis",
+    "repos": "gratis",
+    "sites": "gratis"
+  },
+  "gratis": [
+    "prompts/estrategia/contexto-da-oferta",
+    "prompts/estrategia/criar-avatar-completo",
+    "prompts/estrategia/big-idea",
+    "prompts/estrategia/linguagem-do-cliente",
+    "prompts/estrategia/mapa-de-dores-e-desejos",
+    "prompts/copy/swipe-de-headlines",
+    "prompts/copy/modelar-copy-sem-copiar",
+    "prompts/criativos/roteiro-ugc-30s",
+    "prompts/criativos/prompts-de-imagem-para-anuncio",
+    "prompts/conteudo/roteiro-reels-tiktok",
+    "prompts/conteudo/carrossel-instagram",
+    "prompts/conteudo/calendario-de-conteudo-30-dias",
+    "prompts/ecommerce/descricao-de-produto-que-converte",
+    "prompts/ecommerce/calculadora-de-margem-e-preco",
+    "prompts/pesquisa/analisar-anuncio-da-biblioteca",
+    "prompts/ia/plano-de-estudos-de-ia",
+    "prompts/produto/prd-de-web-app",
+    "skills/ia/central-trip-angle"
+  ],
+  "completo": []
+}

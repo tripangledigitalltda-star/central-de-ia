@@ -46,6 +46,17 @@ def build(check_only=False, quiet=False):
             if passo.get("principal") not in ids:
                 passo["principal"] = None
         journeys.append(j)
+    # Planos: grátis (com login) × acesso completo, por tipo com exceções item a item (acesso.json)
+    regras = hc.load_json(hc.ROOT / "acesso.json", {}) or {}
+    padrao = regras.get("padrao", {}) or {}
+    lista_g = set(regras.get("gratis", []) or [])
+    lista_m = set(regras.get("completo", []) or []) | set(regras.get("mentoria", []) or [])
+    for ref in sorted((lista_g | lista_m) - ids):
+        warnings.append(f"acesso.json: item não existe {ref}")
+    for it in items:
+        nivel = ("completo" if it["id"] in lista_m else "gratis" if it["id"] in lista_g
+                 else padrao.get(it["type"], "gratis"))
+        it["acesso"] = "completo" if nivel in ("completo", "mentoria") else "gratis"
     # Academia de IA: trilha de aprendizado em módulos (academia.json)
     jids = {j.get("id") for j in journeys}
     aca = hc.load_json(hc.ROOT / "academia.json", {}) or {}
@@ -66,6 +77,19 @@ def build(check_only=False, quiet=False):
         if ref not in ids:
             warnings.append(f"academia avançado: item não existe {ref}")
     academia["avancado"] = dict(av, itens=[r for r in av.get("itens", []) if r in ids])
+    # Planos: valores, links de pagamento e textos da página de planos (planos.json)
+    planos = hc.load_json(hc.ROOT / "planos.json", {}) or {}
+    planos = {k: v for k, v in planos.items() if not k.startswith("_")}
+    for pl in (planos.get("assinatura", {}) or {}).get("planos", []) or []:
+        if not isinstance(pl.get("preco"), (int, float)) or pl["preco"] <= 0 or not isinstance(pl.get("meses"), int) or pl["meses"] < 1:
+            warnings.append(f"planos.json: plano {pl.get('id')} precisa de preco e meses válidos")
+        if pl.get("checkout") and not hc._url_ok(pl["checkout"]):
+            warnings.append(f"planos.json: checkout inválido no plano {pl.get('id')}")
+            pl["checkout"] = ""
+    for pr in (planos.get("alunos", {}) or {}).get("produtos", []) or []:
+        if pr.get("url") and not hc._url_ok(pr["url"]):
+            warnings.append(f"planos.json: link inválido em {pr.get('id')}")
+            pr["url"] = ""
     # Em alta: tendências do mercado com os itens da Central para cada uma (trends.json)
     bruto = hc.load_json(hc.ROOT / "trends.json", {}) or {}
     em_alta = {"atualizadoEm": bruto.get("atualizadoEm"), "tendencias": []}
@@ -113,7 +137,7 @@ def build(check_only=False, quiet=False):
     if aviso and not check_only:
         (hc.ROOT / "THIRD_PARTY_NOTICES.md").write_text(aviso + "\n", encoding="utf-8")
     write_marketplace(cfg, cats, items, bundles, version)
-    catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta, academia)
+    catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta, academia, planos)
     for w in warnings:
         log("aviso:", w)
     counts = ", ".join(f"{t['label']} {catalog['counts'].get(t['id'], 0)}" for t in hc.TYPES)
@@ -276,7 +300,7 @@ def write_marketplace(cfg, cats, items, bundles, version):
 
 # ---------------------------------------------------------------- dist
 
-def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=None, academia=None):
+def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=None, academia=None, planos=None):
     dist = hc.DIST
     if dist.exists():
         shutil.rmtree(dist)
@@ -296,7 +320,7 @@ def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=N
         counts[it["type"]] += 1
         cat_counts[it["category"]] = cat_counts.get(it["category"], 0) + 1
     cats_out = sorted([dict(c, count=cat_counts.get(c["id"], 0)) for c in cats], key=lambda c: c["order"])
-    public_cfg = {k: cfg.get(k) for k in ("name", "shortName", "tagline", "description", "siteUrl", "githubRepo",
+    public_cfg = {k: cfg.get(k) for k in ("name", "shortName", "tagline", "description", "siteUrl", "githubRepo", "auth",
                                            "branch", "marketplaceName", "owner", "socials", "cta")}
     catalog = {
         "schemaVersion": 1,
@@ -310,6 +334,7 @@ def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=N
         "journeys": list(journeys),
         "emAlta": em_alta or {"tendencias": []},
         "academia": academia or {"modulos": []},
+        "planos": planos or {},
         "items": sorted(items, key=lambda x: (x["type"], x["category"], x["name"])),
     }
     api = dist / "api"

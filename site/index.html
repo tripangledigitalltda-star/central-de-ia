@@ -42,9 +42,11 @@
         <a href="#/em-alta" data-rota="em-alta">Em alta</a>
         <a href="#/prompts" data-rota="prompts">Prompts</a>
         <a href="#/explorar" data-rota="explorar">Explorar</a>
+        <a href="#/planos" data-rota="planos" id="navPlanos" hidden>Planos</a>
         <a href="#/explorar?tipo=repos" data-tipo="repos" class="opc">Repositórios</a>
         <a href="#/montador" data-rota="montador" class="opc">Montar prompt</a>
         <a href="#/kits" data-rota="kits" class="opc">Kits</a>
+        <a href="#/projetos" data-rota="projetos" class="opc">Meus projetos</a>
         <a href="#/como-usar" data-rota="como-usar">Como usar</a>
       </nav>
       <div class="acoes">
@@ -52,6 +54,8 @@
           <svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="txt">Buscar componentes…</span><kbd>⌘K</kbd>
         </button>
+        <a class="chip-projeto" id="chipProjeto" href="#/projetos" hidden title="Projeto ativo"></a>
+        <a class="btn peq btn-conta" id="btnConta" href="#/entrar" hidden></a>
         <a class="btn icone btn-stack" href="#/favoritos" id="favBtn" aria-label="Meus favoritos" title="Meus favoritos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>
           <span class="badge" id="favBadge" data-n="0"></span>
@@ -96,6 +100,7 @@
         <a href="#/em-alta">Em alta</a>
         <a href="#/jornadas">Jornadas por objetivo</a>
         <a href="#/montador">Montar meu prompt</a>
+        <a href="#/projetos">Meus projetos</a>
         <a href="#/perfil">Meu perfil da oferta</a>
         <a href="#/favoritos">Meus favoritos</a>
         <a href="#/kits">Kits &amp; Plugins</a>

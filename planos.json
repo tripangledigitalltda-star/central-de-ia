@@ -1,0 +1,316 @@
+{
+  "_leia": "Valores, links de pagamento e textos da página de planos (#/planos). Preços em reais, sem centavos. 'checkout' é o link da plataforma de pagamento de cada plano; enquanto estiver vazio, o botão leva para a criação de conta. Rode python3 tools/build.py depois de editar.",
+  "venda": {
+    "hero": {
+      "colchete": "Central de IA Trip Angle · Acesso completo",
+      "titulo": "Domine a IA antes do",
+      "titulo_destaque": "seu concorrente.",
+      "texto": "Quem sabe usar inteligência artificial hoje escreve, cria, lança e escala em horas o que antes levava semanas. A Central entrega esse arsenal pronto e organizado por projeto: prompts mestres, skills, agentes, MCPs, plugins e centenas de repositórios do GitHub, atualizados toda semana.",
+      "botao": "Ver os planos",
+      "botao_aluno": "Já sou aluno"
+    },
+    "porque": {
+      "colchete": "Por que agora",
+      "titulo": "A IA virou a vantagem",
+      "titulo_destaque": "de quem está crescendo.",
+      "cards": [
+        {
+          "icone": "raio",
+          "titulo": "A IA virou o novo básico",
+          "texto": "Copy, criativo, página, tráfego e produto já são feitos com IA. Quem ainda faz tudo no braço gasta mais, entrega mais devagar e perde espaço para quem já automatizou."
+        },
+        {
+          "icone": "radar",
+          "titulo": "O jogo muda toda semana",
+          "texto": "Modelo novo, ferramenta nova, repositório novo. A Central acompanha o GitHub e o mercado e entrega só o que funciona, já testado e organizado para o seu projeto."
+        },
+        {
+          "icone": "alvo",
+          "titulo": "Prompt fraco, resultado fraco",
+          "texto": "A diferença está na estrutura. Os prompts mestres seguem um padrão de execução única: entram os dados do seu projeto e sai a entrega pronta para usar."
+        },
+        {
+          "icone": "robo",
+          "titulo": "Um time inteiro no seu computador",
+          "texto": "Skills e agentes no Claude Code fazem o papel de copywriter, editor, analista de tráfego e desenvolvedor, com os seus dados e no seu ritmo."
+        }
+      ]
+    },
+    "stack": {
+      "colchete": "Tudo o que você destrava",
+      "titulo": "Um arsenal completo de IA,",
+      "titulo_destaque": "pronto para usar.",
+      "itens": [
+        {
+          "tipo": "mestres",
+          "icone": "estrela",
+          "titulo": "Prompts mestres",
+          "texto": "Execução única do briefing à entrega: oferta, VSL, funil, criativos, produto e app."
+        },
+        {
+          "tipo": "prompts",
+          "icone": "texto",
+          "titulo": "Prompts no total",
+          "texto": "Copy, conteúdo, e-commerce, tráfego, pesquisa e IA, com os dados do seu projeto já preenchidos."
+        },
+        {
+          "tipo": "skills",
+          "icone": "terminal",
+          "titulo": "Skills",
+          "texto": "Habilidades que ensinam o Claude Code a executar tarefas do jeito certo, sempre."
+        },
+        {
+          "tipo": "agents",
+          "icone": "robo",
+          "titulo": "Agentes especialistas",
+          "texto": "Copy, tráfego, funil, produto e dev trabalhando em equipe, cada um na sua etapa."
+        },
+        {
+          "tipo": "mcps",
+          "icone": "plug",
+          "titulo": "Integrações MCP",
+          "texto": "Conecte a IA ao navegador, às planilhas, aos anúncios, ao banco de dados e às suas ferramentas."
+        },
+        {
+          "tipo": "kits",
+          "icone": "pacote",
+          "titulo": "Kits e plugins",
+          "texto": "Pacotes completos para o Claude Code, instalados com um único comando."
+        },
+        {
+          "tipo": "repos",
+          "icone": "github",
+          "titulo": "Repositórios do GitHub",
+          "texto": "O melhor do código aberto em IA, selecionado, explicado e separado por categoria."
+        },
+        {
+          "tipo": "sites",
+          "icone": "ferramenta",
+          "titulo": "Ferramentas e sites",
+          "texto": "Apps que resolvem cada etapa do projeto, muitos deles gratuitos."
+        },
+        {
+          "tipo": "frameworks",
+          "icone": "camadas",
+          "titulo": "Frameworks",
+          "texto": "Modelos de raciocínio para oferta, copy, criativo e estratégia."
+        },
+        {
+          "tipo": "modulos",
+          "icone": "livro",
+          "titulo": "Módulos na Academia de IA",
+          "texto": "Do zero ao avançado: ChatGPT, Claude, agentes, automação e Claude Code."
+        },
+        {
+          "tipo": "jornadas",
+          "icone": "mapa",
+          "titulo": "Jornadas guiadas",
+          "texto": "O caminho passo a passo para cada tipo de projeto, salvo em Meus projetos."
+        },
+        {
+          "tipo": "tendencias",
+          "icone": "tendencia",
+          "titulo": "Tendências em alta",
+          "texto": "O que o mercado está buscando agora, com os itens da Central para aplicar."
+        }
+      ]
+    },
+    "antes_depois": {
+      "colchete": "A diferença na prática",
+      "titulo": "Sem a Central ×",
+      "titulo_destaque": "com a Central.",
+      "sem": [
+        "Horas testando prompts genéricos que entregam texto raso",
+        "Ferramentas soltas e tutoriais que já estão desatualizados",
+        "Depender de freelancer para cada peça do projeto",
+        "Ver o concorrente lançar e testar mais rápido",
+        "Começar do zero a cada projeto novo"
+      ],
+      "com": [
+        "Prompts mestres que entregam a peça pronta em uma execução",
+        "Um sistema organizado e atualizado toda semana",
+        "Agentes no Claude Code fazendo o trabalho pesado",
+        "Lançar, testar e escalar no ritmo do mercado",
+        "Projetos salvos, com os seus dados preenchendo tudo"
+      ]
+    },
+    "como": {
+      "colchete": "Como funciona",
+      "titulo": "Do zero ao resultado",
+      "titulo_destaque": "em três passos.",
+      "passos": [
+        {
+          "titulo": "Escolha o projeto",
+          "texto": "Direct response, conteúdo, e-commerce, produto digital ou app. A Central monta o caminho."
+        },
+        {
+          "titulo": "Siga o caminho pronto",
+          "texto": "Cada etapa com o prompt certo, já preenchido com os dados do seu projeto."
+        },
+        {
+          "titulo": "Instale a sua equipe de IA",
+          "texto": "Um comando coloca skills, agentes e kits no Claude Code para executar com você."
+        }
+      ]
+    },
+    "ecossistema": {
+      "titulo": "Feito para as IAs e ferramentas que o mercado usa",
+      "itens": [
+        "ChatGPT",
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "Gemini",
+        "Cursor",
+        "Lovable",
+        "Supabase",
+        "n8n",
+        "GitHub",
+        "Meta Ads",
+        "Google Ads",
+        "TikTok",
+        "GA4",
+        "GTM",
+        "WhatsApp",
+        "CapCut",
+        "Canva",
+        "ElevenLabs",
+        "HeyGen",
+        "Kling",
+        "Veo",
+        "Figma",
+        "Notion",
+        "Hotmart",
+        "Kiwify"
+      ]
+    },
+    "garantia": {
+      "titulo": "Garantia de {dias} dias",
+      "texto": "Entre, use os prompts mestres, instale os agentes e aplique no seu projeto. Se não fizer sentido para você, peça o reembolso dentro do prazo."
+    },
+    "cta_final": {
+      "titulo": "Cada semana sem IA é uma semana",
+      "titulo_destaque": "de vantagem para quem já usa.",
+      "texto": "Libere o sistema completo hoje e coloque a IA para trabalhar pelo seu resultado."
+    }
+  },
+  "assinatura": {
+    "colchete": "Assine o sistema",
+    "titulo": "Escolha o seu acesso",
+    "texto": "O mesmo sistema completo em todos os planos. O que muda é por quanto tempo você fica e quanto economiza.",
+    "planos": [
+      {
+        "id": "mensal",
+        "nome": "Mensal",
+        "preco": 97,
+        "meses": 1,
+        "cobranca": "Renova todo mês. Cancele quando quiser.",
+        "botao": "Assinar mensal",
+        "selo": "",
+        "destaque": false,
+        "checkout": "",
+        "parcelamento": ""
+      },
+      {
+        "id": "quadrimestral",
+        "nome": "4 meses",
+        "preco": 197,
+        "meses": 4,
+        "cobranca": "Um pagamento, 4 meses de acesso completo.",
+        "botao": "Quero os 4 meses",
+        "selo": "",
+        "destaque": false,
+        "checkout": "",
+        "parcelamento": ""
+      },
+      {
+        "id": "anual",
+        "nome": "Anual",
+        "preco": 497,
+        "meses": 12,
+        "cobranca": "Um pagamento, 12 meses de acesso completo.",
+        "botao": "Quero o anual",
+        "selo": "Melhor custo-benefício",
+        "destaque": true,
+        "checkout": "",
+        "parcelamento": ""
+      }
+    ],
+    "ancora": "Um criativo errado ou uma VSL refeita do zero custa mais do que um ano de sistema."
+  },
+  "alunos": {
+    "colchete": "Já é aluno Trip Angle?",
+    "titulo": "O sistema já pode estar incluído",
+    "texto": "Quem faz parte dos programas de acompanhamento da Trip Angle libera o acesso pelo e-mail de aluno, sem pagar a assinatura.",
+    "produtos": [
+      {
+        "id": "central-de-mercado",
+        "nome": "Central de Mercado",
+        "preco_texto": "a partir de R$ 397",
+        "selo": "",
+        "beneficio": "Assinantes da Central de Mercado têm acesso ao sistema.",
+        "url": ""
+      },
+      {
+        "id": "trm-private-club",
+        "nome": "TRM Private Club",
+        "preco_texto": "",
+        "selo": "Atualizações recorrentes",
+        "beneficio": "Acesso ao sistema com as atualizações recorrentes: tudo o que entra de novo, você recebe.",
+        "url": ""
+      },
+      {
+        "id": "mentoria",
+        "nome": "Mentoria Trip Angle",
+        "preco_texto": "",
+        "selo": "1 ano completo",
+        "beneficio": "Acesso total por 1 ano a todo o sistema de desenvolvimento e aos repositórios, com as atualizações de toda semana.",
+        "url": ""
+      }
+    ],
+    "passos": [
+      "Crie a sua conta grátis com o seu Gmail.",
+      "Envie esse mesmo e-mail para a equipe Trip Angle.",
+      "A equipe libera o acesso completo e ele aparece na sua próxima entrada."
+    ]
+  },
+  "garantia_dias": 7,
+  "faq": [
+    {
+      "p": "O que é a Central de IA Trip Angle?",
+      "r": "Um sistema com prompts mestres, skills, agentes, kits e uma academia de IA para produzir e escalar projetos de direct response, conteúdo, e-commerce, produto digital e apps com ChatGPT, Claude e Claude Code."
+    },
+    {
+      "p": "Preciso saber programar?",
+      "r": "Não. Os prompts são de copiar e colar, com os dados do seu projeto já preenchidos. O instalador coloca skills e agentes no Claude Code com um comando."
+    },
+    {
+      "p": "Funciona com qual IA?",
+      "r": "Os prompts funcionam no ChatGPT, no Claude, no Gemini e em outras IAs. As skills, os agentes e os kits são instalados no Claude Code."
+    },
+    {
+      "p": "Como recebo o acesso depois de assinar?",
+      "r": "Crie a sua conta com o mesmo e-mail usado na compra. O acesso completo é liberado nesse e-mail e aparece na sua próxima entrada."
+    },
+    {
+      "p": "Já sou aluno. Preciso assinar?",
+      "r": "Não. Alunos da Central de Mercado, do TRM Private Club e da Mentoria Trip Angle liberam o acesso pelo e-mail de aluno. Crie a conta com esse e-mail e envie para a equipe."
+    },
+    {
+      "p": "Posso cancelar?",
+      "r": "O plano mensal renova todo mês e pode ser cancelado quando você quiser. Os planos de 4 meses e anual liberam o acesso pelo período contratado."
+    },
+    {
+      "p": "O que acontece com os meus projetos se eu cancelar?",
+      "r": "Eles continuam salvos no seu navegador. A conta volta para o plano grátis: os itens grátis seguem abertos e os do acesso completo ficam bloqueados até você renovar."
+    },
+    {
+      "p": "Preciso pagar alguma IA à parte?",
+      "r": "Os prompts funcionam em qualquer IA de chat, inclusive nas versões gratuitas, com os limites de uso de cada uma. As skills, os agentes e os kits rodam no Claude Code, que pede um plano pago da Anthropic."
+    },
+    {
+      "p": "O sistema é atualizado?",
+      "r": "Sim. Novos prompts, skills, agentes, ferramentas e repositórios entram toda semana, e você recebe tudo enquanto o acesso estiver ativo."
+    }
+  ]
+}

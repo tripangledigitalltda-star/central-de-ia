@@ -36,6 +36,8 @@
     estrela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>',
     estrelaCheia: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    cadeado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    pasta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>',
   };
   const TRI = '<svg class="tri" viewBox="190 190 710 612" aria-hidden="true"><g fill="none" stroke="#CE0103" stroke-width="3"><polygon points="543,211 736,548 673,664 478,325"/><polygon points="406,434 532,434 334,782 210,782"/><polygon points="411,671 815,671 880,783 474,783"/></g></svg>';
 
@@ -140,6 +142,8 @@
     el.title = on ? 'Na sua stack (clique para remover)' : 'Adicionar à stack';
   }
   function alternarStack(id) {
+    const trava = bloqueio(S.byId.get(id));
+    if (trava && !S.stack.includes(id)) { toast(trava === 'completo' ? 'Bloqueado: faz parte do acesso completo' : 'Entre para usar a stack'); location.hash = trava === 'completo' ? '#/planos' : '#/entrar'; return; }
     const i = S.stack.indexOf(id);
     if (i >= 0) { S.stack.splice(i, 1); toast('Removido da stack'); } else { S.stack.push(id); toast('Adicionado à stack'); }
     salvarStack();
@@ -209,16 +213,16 @@
     const c = catInfo(it.category);
     const tags = (it.tags || []).slice(0, 3).map((t) => `<span class="tag-x">${esc(t)}</span>`).join('');
     return `<article class="card ${it.featured ? 'destaque' : ''}">
-      <div class="topo-card">${it.level === 'mestre' ? selo('Prompt mestre', 'cheio brilho') : selo(tipo(it.type).singular, it.featured ? 'cheio' : 'cinza')}${seloStatus(it)}${it.type === 'sites' && faixaPreco(it) === 'gratis' ? selo('Grátis', 'status-testado') : ''}<span class="cat">${esc(c.label)}</span></div>
+      <div class="topo-card">${it.level === 'mestre' ? selo('Prompt mestre', 'cheio brilho') : selo(tipo(it.type).singular, it.featured ? 'cheio' : 'cinza')}${chipPlano(it)}${seloStatus(it)}${it.type === 'sites' && faixaPreco(it) === 'gratis' ? selo('Grátis', 'status-testado') : ''}<span class="cat">${esc(c.label)}</span></div>
       ${it.level === 'mestre' && (it.etapas || it.tempo) ? `<div class="meta-mestre">${it.etapas ? `<span><b>${it.etapas}</b> etapas</span>` : ''}${it.tempo ? `<span>${esc(it.tempo)}</span>` : ''}${(it.variables || []).length ? `<span><b>${it.variables.length}</b> insumos</span>` : ''}</div>` : ''}
       <h3 class="card-t"><a href="${urlItem(it)}">${esc(it.title)}</a></h3>
       <p class="desc">${esc(it.description || 'Sem descrição.')}</p>
-      ${it.type === 'prompts' && it.preview ? `<p class="previa">${esc(it.preview)}</p>` : ''}
+      ${it.type === 'prompts' && it.preview && !bloqueio(it) ? `<p class="previa">${esc(it.preview)}</p>` : ''}
       ${it.type === 'prompts' ? `<div class="tags">${(it.variables || []).slice(0, 4).map((v) => `<span class="tag-x var">{{${esc(v.name)}}}</span>`).join('')}${(it.tools || []).slice(0, 3).map((t) => `<span class="tag-x ferr">${esc(nomeFerr(t))}</span>`).join('')}</div>`
         : it.type === 'repos' && it.detalhes ? `<div class="tags">${chipsRepo(it)}</div>` : tags ? `<div class="tags">${tags}</div>` : ''}
       <div class="rodape-card">
         <span class="orig">${it.partOf ? '<span class="ponto off"></span>parte de ' + esc(S.byId.get(it.partOf)?.title || 'plugin') : esc(origemTexto(it))}</span>
-        <span class="btns">${instalavel(it) ? `
+        <span class="btns">${instalavel(it) && !bloqueio(it) ? `
           <button class="btn peq icone" data-copiar="${esc(cmdItem(it))}" aria-label="Copiar comando de instalação" title="Copiar comando de instalação">${I.copiar}</button>
           <button class="btn peq icone" data-stack="${esc(it.id)}"></button>` : `
           <a class="btn peq" href="${esc(cmdItem(it))}" target="_blank" rel="noopener" style="position:relative;z-index:1">Abrir ${I.ext}</a>`}
@@ -375,7 +379,7 @@
 
   // ---------------------------------------------------------------- perfil da oferta
   const PERFIL = [
-    ['produto', 'Produto ou oferta', 'Ex.: Curso Seca Barriga 30D', ['produto', 'produto_ou_oferta', 'nome_do_produto', 'oferta']],
+    ['produto', 'Produto ou oferta', 'Ex.: Curso Seca Barriga 30D', ['produto', 'produto_ou_oferta', 'nome_do_produto', 'oferta', 'nome_da_oferta']],
     ['nicho', 'Nicho e subnicho', 'Ex.: emagrecimento para mulheres 35+', ['nicho', 'seu_nicho', 'produto_ou_nicho', 'subnicho']],
     ['avatar', 'Avatar: quem compra', 'Idade, momento de vida, o que já tentou, nível de consciência', ['avatar', 'publico', 'publico_alvo', 'persona']],
     ['promessa', 'Promessa principal', 'Ex.: perder a barriga em 30 dias sem academia', ['promessa', 'promessa_principal']],
@@ -387,10 +391,10 @@
     ['tom', 'Tom de voz', 'Ex.: próximo, direto, sem jargão', ['tom', 'tom_de_voz']],
     ['plataformas', 'Canais e plataformas', 'Ex.: Meta Ads, Instagram, TikTok, WhatsApp', ['plataformas', 'plataforma', 'canais']],
   ];
-  const perfil = () => store.get('ta-perfil', {});
+  const perfil = () => { const pa = projetoAtivo(); return pa ? (pa.dados || {}) : store.get('ta-perfil', {}); };
   function perfilValor(nome) {
     const pf = perfil();
-    if (nome === 'sua_oferta') {
+    if (nome === 'sua_oferta' || nome === 'contexto_da_oferta') {
       const partes = [['Produto', pf.produto], ['Nicho', pf.nicho], ['Público', pf.avatar], ['Promessa', pf.promessa], ['Mecanismo', pf.mecanismo], ['Preço', pf.preco]]
         .filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v.trim()}`);
       return partes.join('\n');
@@ -407,8 +411,8 @@
     const pf = perfil();
     const n = PERFIL.filter(([k]) => (pf[k] || '').trim()).length;
     return `<section class="bloco"><div class="wrap" style="max-width:860px">
-      <span class="colchete">Meu perfil</span>
-      <h1 class="titulo" style="font-size:clamp(36px,5vw,64px);margin:10px 0 12px">Sua oferta <em>uma vez só</em></h1>
+      <span class="colchete">${projetoAtivo() ? 'Projeto ativo' : 'Meu perfil'}</span>
+      <h1 class="titulo" style="font-size:clamp(36px,5vw,64px);margin:10px 0 12px">${projetoAtivo() ? `${esc(projetoAtivo().nome)}` : 'Sua oferta <em>uma vez só</em>'}</h1>
       <p class="muted" style="margin:0 0 22px">Preencha os dados da oferta que você está trabalhando. Todo prompt da biblioteca que pedir esses campos já vem preenchido. Fica salvo só neste navegador; nada é enviado.</p>
       <form class="form" id="formPerfil">
         ${PERFIL.map(([k, l, ph]) => {
@@ -434,7 +438,8 @@
     f.addEventListener('input', () => {
       const v = {};
       PERFIL.forEach(([k]) => { v[k] = f[k].value; });
-      store.set('ta-perfil', v);
+      const pa = projetoAtivo();
+      if (pa) atualizarProjeto(pa.id, (pr) => { pr.dados = v; }); else store.set('ta-perfil', v);
       $('#perfilStatus').textContent = `${PERFIL.filter(([k]) => (v[k] || '').trim()).length} de ${PERFIL.length} campos preenchidos · salvo`;
     });
     $('#baixarPerfil').addEventListener('click', () => {
@@ -444,7 +449,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });
     $('#copiarPerfil').addEventListener('click', (e) => copiar(perfilMd(), e.currentTarget));
-    $('#limparPerfil').addEventListener('click', () => { if (confirm('Apagar o perfil salvo neste navegador?')) { store.set('ta-perfil', {}); rota(); } });
+    $('#limparPerfil').addEventListener('click', () => { if (confirm('Apagar estes dados salvos neste navegador?')) { const pa = projetoAtivo(); if (pa) atualizarProjeto(pa.id, (pr) => { pr.dados = {}; }); else store.set('ta-perfil', {}); rota(); } });
   }
 
   // ---------------------------------------------------------------- trilha DR
@@ -791,6 +796,458 @@
   }
 
   // ---------------------------------------------------------------- páginas
+  // ---------------------------------------------------------------- planos (grátis × acesso completo) e sessão
+  // Sem login configurado (hub.auth vazio) tudo fica aberto, como sempre. Para visualizar os planos
+  // antes de ligar o login, abra o site com ?simular=visitante | gratis | completo.
+  const authCfg = () => hub().auth || {};
+  // pré-visualização dos planos só enquanto o login real não está ligado
+  const simulado = () => { if (authCfg().provider) return ''; try { const v = new URLSearchParams(location.search).get('simular') || ''; return ['visitante', 'gratis', 'completo'].includes(v) ? v : ''; } catch (e) { return ''; } };
+  const planosAtivos = () => !!(authCfg().provider || simulado());
+  function sessao() {
+    const sim = simulado();
+    if (sim) return { logado: sim !== 'visitante', plano: sim, email: sim === 'visitante' ? '' : 'aluno@exemplo.com', simulado: true };
+    return S.sessao || { logado: false, plano: 'visitante', email: '' };
+  }
+  const temCompleto = () => sessao().plano === 'completo';
+  const acessoItem = (it) => (it && it.acesso) || 'gratis';
+  function bloqueio(it) {
+    if (!planosAtivos() || !it) return '';
+    const s = sessao();
+    if (acessoItem(it) === 'completo' && s.plano !== 'completo') return 'completo';
+    if (!s.logado) return 'login';
+    return '';
+  }
+  const planosCfg = () => (S.cat && S.cat.planos) || {};
+  const planosAssinatura = () => ((planosCfg().assinatura || {}).planos || []).filter((x) => x && x.preco > 0 && x.meses >= 1);
+  const inteiro = (v) => Math.round(v).toLocaleString('pt-BR');
+  const brl = (v) => { const c = Math.round(v * 100) / 100; return 'R$ ' + c.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }); };
+  const menorMensal = () => { const ps = planosAssinatura(); return ps.length ? Math.min(...ps.map((x) => x.preco / x.meses)) : 0; };
+  function resumoArsenal() {
+    const nm = (tp) => S.items.filter((i) => i.type === tp).length;
+    return [
+      [S.items.filter((i) => i.level === 'mestre').length, 'prompts mestres'], [nm('skills'), 'skills'], [nm('agents'), 'agentes'],
+      [nm('mcps'), 'MCPs'], [(S.cat.bundles || []).length + (S.cat.collections || []).length, 'kits e plugins'], [nm('repos'), 'repositórios'],
+    ].filter(([x]) => x);
+  }
+  const chipsArsenal = () => `<div class="arsenal">${resumoArsenal().map(([x, l]) => `<span><b>${Number(x).toLocaleString('pt-BR')}</b> ${esc(l)}</span>`).join('')}</div>`;
+  function chipPlano(it) {
+    if (!planosAtivos() || temCompleto()) return '';
+    return acessoItem(it) === 'completo' ? `<span class="chip-plano bloqueado">${I.cadeado}Bloqueado</span>` : '<span class="chip-plano gratis">Grátis</span>';
+  }
+  function painelTrava(it, trava) {
+    const s = sessao();
+    const detalhes = [
+      it.etapas ? `${it.etapas} etapas em sequência` : '',
+      (it.variables || []).length ? `${it.variables.length} campos para preencher com o seu projeto` : '',
+      it.tempo ? `execução de ${esc(it.tempo)}` : '',
+      (it.files || []).length ? `${it.files.length} arquivo(s) para instalar no Claude Code` : '',
+      it.output ? `Entrega: ${esc(it.output)}` : '',
+    ].filter(Boolean);
+    const completo = trava === 'completo';
+    const mm = menorMensal();
+    const texto = completo
+      ? `${it.level === 'mestre' ? 'Este prompt mestre' : 'Este componente'} faz parte do acesso completo da Central de IA Trip Angle.${mm ? ` Libere o sistema inteiro a partir de ${brl(mm)}/mês.` : ''}`
+      : 'Este item é grátis: crie a sua conta ou entre para abrir o conteúdo, copiar e instalar.';
+    return `<div class="painel trava" style="margin-top:18px"><div class="corpo">
+      <div class="trava-topo"><span class="trava-ic">${I.cadeado}</span><div><h2 class="h3">${completo ? 'Bloqueado' : 'Entre para acessar'}</h2><p class="muted" style="margin:6px 0 0">${texto}</p></div></div>
+      ${detalhes.length ? `<ul class="trava-lista">${detalhes.map((d) => `<li>${d}</li>`).join('')}</ul>` : ''}
+      ${completo ? `<p class="trava-destrava">Ao liberar, você destrava o sistema inteiro:</p>${chipsArsenal()}` : ''}
+      <div class="acoes-prompt">
+        ${completo ? '<a class="btn vermelho grande" href="#/planos">Liberar acesso completo</a>' : `<a class="btn vermelho grande" href="#/entrar?criar=1">Criar conta grátis</a>`}
+        ${!s.logado ? '<a class="btn contorno" href="#/entrar">Entrar</a>' : ''}
+        ${completo ? '<a class="btn contorno" href="#/planos?ver=alunos">Já sou aluno</a>' : ''}
+      </div></div></div>`;
+  }
+  function atualizarConta() {
+    const b = $('#btnConta');
+    const np = $('#navPlanos');
+    if (np) np.hidden = !planosAtivos() || temCompleto();
+    if (!b) return;
+    if (!planosAtivos()) { b.hidden = true; return; }
+    const s = sessao();
+    b.hidden = false;
+    b.href = s.logado ? '#/conta' : '#/entrar';
+    b.innerHTML = s.logado ? `${s.plano === 'completo' ? '<span class="chip-plano completo">Completo</span>' : '<span class="chip-plano gratis">Grátis</span>'}<span class="txt-conta">Minha conta</span>` : 'Entrar';
+  }
+  // ícones da página de vendas (traço, 24×24)
+  const IV = (() => {
+    const s = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    return {
+      raio: s('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>'),
+      radar: s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/>'),
+      alvo: s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'),
+      robo: s('<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>'),
+      estrela: s('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+      texto: s('<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+      terminal: s('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>'),
+      plug: s('<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>'),
+      pacote: s('<path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>'),
+      github: s('<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'),
+      ferramenta: s('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),
+      camadas: s('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'),
+      livro: s('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>'),
+      mapa: s('<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),
+      tendencia: s('<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+      escudo: s('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+      x: s('<path d="M6 6l12 12M18 6 6 18"/>'),
+      ok: s('<path d="m5 12 5 5L20 7"/>'),
+    };
+  })();
+  function paginaPlanos(p) {
+    const cfg = planosCfg();
+    const ass = cfg.assinatura || {};
+    const alunos = cfg.alunos || {};
+    const v = cfg.venda || {};
+    const lista = planosAssinatura();
+    const base = lista.find((x) => x.meses === 1) || lista[0];
+    const mensalBase = base ? base.preco / base.meses : 0;
+    const s = sessao();
+    const completo = temCompleto();
+    const n = (tp) => S.items.filter((i) => i.type === tp && acessoItem(i) === 'gratis').length;
+    const nm = (tp) => S.items.filter((i) => i.type === tp).length;
+    const mestres = S.items.filter((i) => i.level === 'mestre').length;
+    const mestresG = S.items.filter((i) => i.level === 'mestre' && acessoItem(i) === 'gratis').length;
+    const nKits = (S.cat.bundles || []).length + (S.cat.collections || []).length;
+    const nMod = (academia().modulos || []).length;
+    const nTend = ((S.cat.emAlta || {}).tendencias || []).length;
+    const gar = Number(cfg.garantia_dias) || 0;
+    const mm = menorMensal();
+    const anual = lista.find((x) => x.destaque) || lista[lista.length - 1];
+    const porDia = anual ? Math.ceil((anual.preco / (anual.meses * 30.4)) * 10) / 10 : 0;
+    const ext = (u) => (u.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
+    const linkPlano = (pl) => urlSegura(pl.checkout) || (s.logado ? '#/conta' : '#/entrar?criar=1');
+    const tit = (o, padrao) => `${esc((o && o.titulo) || padrao || '')}${o && o.titulo_destaque ? ` <em class="neon-it">${esc(o.titulo_destaque)}</em>` : ''}`;
+    const cabec = (o, padrao) => `<div class="cab-centro"><span class="colchete">${esc((o && o.colchete) || '')}</span><h2 class="h2">${tit(o, padrao)}</h2></div>`;
+    const contagem = { mestres, prompts: nm('prompts'), skills: nm('skills'), agents: nm('agents'), mcps: nm('mcps'), kits: nKits, repos: nm('repos'), sites: nm('sites'), frameworks: nm('frameworks'), modulos: nMod, jornadas: jornadas().length, tendencias: nTend };
+    const valorGrande = (x) => { const c = Math.round(x * 100) / 100; const [i, d] = c.toFixed(2).split('.'); return `<small>R$</small><b>${Number(i).toLocaleString('pt-BR')}</b>${d !== '00' ? `<sup>,${d}</sup>` : ''}<span>/mês</span>`; };
+    const listaCard = [
+      'Sistema completo liberado',
+      `${mestres} prompts mestres e ${nm('prompts')} prompts`,
+      `${nm('skills')} skills, ${nm('agents')} agentes e ${nm('mcps')} MCPs`,
+      `${nKits} kits e plugins com instalador`,
+      `${nm('repos')} repositórios e ${nm('sites')} ferramentas`,
+      'Academia de IA e novidades toda semana',
+    ];
+    const cards = lista.map((pl) => {
+      const cheio = mensalBase * pl.meses;
+      const eco = pl.meses > 1 && cheio > pl.preco ? Math.round((1 - pl.preco / cheio) * 100) : 0;
+      const url = linkPlano(pl);
+      return `<article class="preco-card${pl.destaque ? ' destaque' : ''}">
+        ${pl.selo ? `<span class="preco-selo">${esc(pl.selo)}</span>` : ''}
+        <h3 class="preco-nome">${esc(pl.nome)}</h3>
+        <p class="preco-de">${eco ? `<s>${brl(cheio)}</s><span class="muted">(${pl.meses}× ${brl(mensalBase)})</span><span class="preco-eco">-${eco}%</span>` : '<span class="muted">sem fidelidade</span>'}</p>
+        <p class="preco-valor">${valorGrande(pl.preco / pl.meses)}</p>
+        <p class="preco-mes">${pl.meses > 1 ? `<b>${brl(pl.preco)}</b> em um pagamento · ${pl.meses} meses` : 'cobrança mensal recorrente'}</p>
+        <p class="preco-economia${eco ? '' : ' sem-eco'}">${eco ? `Você economiza ${brl(cheio - pl.preco)}${pl.destaque && porDia ? ` · menos de ${brl(porDia)} por dia` : ''}` : '&nbsp;'}</p>
+        <ul class="preco-lista">${listaCard.map((x) => `<li>${IV.ok}<span>${esc(x)}</span></li>`).join('')}</ul>
+        ${completo ? '<span class="btn contorno grande" aria-disabled="true">Você já tem acesso</span>' : `<a class="btn ${pl.destaque ? 'vermelho' : 'contorno'} grande" href="${esc(url)}"${ext(url)}>${esc(pl.botao || 'Assinar')}</a>`}
+        ${pl.parcelamento ? `<p class="preco-parc">${esc(pl.parcelamento)}</p>` : ''}
+        <p class="preco-cobranca">${esc(pl.cobranca || '')}</p>
+      </article>`;
+    }).join('');
+    const ok = '<span class="ok">✓</span>';
+    const nao = '<span class="nao">—</span>';
+    const qt = (x, um, varios) => (x ? `${x} ${x === 1 ? um : varios}` : nao);
+    const comp = [
+      ['Academia de IA', `${nMod} módulos`, `${nMod} módulos`],
+      ['Em alta, jornadas e Meus projetos', ok, ok],
+      ['Prompts', qt(n('prompts'), 'de entrada', 'de entrada'), `todos os ${nm('prompts')}`],
+      ['Prompts mestres (execução completa)', qt(mestresG, 'selecionado', 'selecionados'), `todos os ${mestres}`],
+      ['Skills, agentes e comandos', qt(n('skills') + n('agents') + n('commands'), 'selecionado', 'selecionados'), `todos os ${nm('skills') + nm('agents') + nm('commands')}`],
+      ['Integrações (MCP)', qt(n('mcps'), 'selecionada', 'selecionadas'), `todas as ${nm('mcps')}`],
+      ['Kits e plugins do Claude Code', nao, `todos os ${nKits}`],
+      ['Frameworks, ferramentas e repositórios', ok, ok],
+      ['Novidades toda semana', nao, ok],
+    ];
+    const h = v.hero || {};
+    const stats = [[S.cat.counts.total, 'componentes'], [mestres, 'prompts mestres'], [nm('skills'), 'skills'], [nm('agents'), 'agentes'], [nm('mcps'), 'MCPs'], [nKits, 'kits e plugins'], [nm('repos'), 'repositórios']];
+    const eco = v.ecossistema || {};
+    const ticker = (eco.itens || []).map((x) => `<span>${esc(x)}</span>`).join('');
+    if (p && p.get('ver') === 'alunos') setTimeout(() => { const el = $('#alunos'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    return `<section class="hero hero-premium planos-hero"><div class="hero-fundo" aria-hidden="true"><span class="hero-glow"></span>${TRI}</div><div class="wrap">
+        <span class="colchete">${esc(h.colchete || 'Planos e acesso')}</span>
+        <h1 class="titulo-premium">${completo ? 'Seu acesso está <em class="neon-it">completo.</em>' : `${esc(h.titulo || 'Desbloqueie o sistema')}<br><em class="neon-it">${esc(h.titulo_destaque || 'completo.')}</em>`}</h1>
+        <p class="lead">${esc(h.texto || '')}</p>
+        ${completo ? '' : `<div class="hero-ctas"><button class="btn vermelho grande" type="button" data-rolar="precos">${esc(h.botao || 'Ver os planos')}</button><button class="btn contorno grande" type="button" data-rolar="alunos">${esc(h.botao_aluno || 'Já sou aluno')}</button></div>`}
+        <div class="confianca">
+          ${mm ? `<span><span class="ok">✓</span> A partir de ${brl(mm)}/mês</span>` : ''}
+          <span><span class="ok">✓</span> Novidades toda semana</span>
+          ${gar ? `<span><span class="ok">✓</span> Garantia de ${gar} dias</span>` : ''}
+          <span><span class="ok">✓</span> Liberação no seu e-mail</span>
+        </div>
+        <div class="stats-venda">${stats.map(([x, l]) => `<div><b>${Number(x).toLocaleString('pt-BR')}</b><small>${esc(l)}</small></div>`).join('')}</div>
+      </div></section>
+      ${ticker ? `<div class="ticker" aria-label="${esc(eco.titulo || '')}"><p class="ticker-titulo">${esc(eco.titulo || '')}</p><div class="ticker-trilho"><div class="ticker-faixa">${ticker}${ticker}</div></div></div>` : ''}
+      <div class="wrap planos-pagina">
+        ${v.porque ? `<section class="bloco-planos">${cabec(v.porque)}
+          <div class="porque-grid">${(v.porque.cards || []).map((c) => `<article class="porque-card"><span class="ic-venda">${IV[c.icone] || IV.raio}</span><h3 class="h3">${esc(c.titulo)}</h3><p>${esc(c.texto)}</p></article>`).join('')}</div>
+        </section>` : ''}
+
+        ${v.stack ? `<section class="bloco-planos">${cabec(v.stack)}
+          <div class="stack-grid">${(v.stack.itens || []).map((c) => { const q = contagem[c.tipo]; return `<article class="stack-card"><div class="stack-topo"><span class="ic-venda">${IV[c.icone] || IV.estrela}</span>${q ? `<b class="stack-n">${Number(q).toLocaleString('pt-BR')}</b>` : ''}</div><h3 class="h3">${esc(c.titulo)}</h3><p>${esc(c.texto)}</p></article>`; }).join('')}</div>
+          ${mm ? `<div class="stack-total"><div><span>Tudo isso, organizado por projeto e atualizado toda semana</span><b>a partir de ${brl(mm)}/mês${porDia ? ` · menos de ${brl(porDia)} por dia` : ''}</b></div>${completo ? '' : '<button class="btn vermelho grande" type="button" data-rolar="precos">Quero o acesso completo</button>'}</div>` : ''}
+        </section>` : ''}
+
+        ${v.antes_depois ? `<section class="bloco-planos">${cabec(v.antes_depois)}
+          <div class="antes-depois">
+            <div class="ad-col sem"><h3 class="h3">Sem a Central</h3><ul>${(v.antes_depois.sem || []).map((x) => `<li>${IV.x}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+            <div class="ad-col com"><h3 class="h3">Com a Central</h3><ul>${(v.antes_depois.com || []).map((x) => `<li>${IV.ok}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+          </div>
+        </section>` : ''}
+
+        ${v.como ? `<section class="bloco-planos">${cabec(v.como)}
+          <div class="como-grid">${(v.como.passos || []).map((c, i) => `<article class="como-card"><span class="como-n">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${esc(c.titulo)}</h3><p>${esc(c.texto)}</p></article>`).join('')}</div>
+        </section>` : ''}
+
+        <section class="bloco-planos" id="precos">
+          <div class="cab-centro"><span class="colchete">${esc(ass.colchete || 'Assine o sistema')}</span><h2 class="h2">${esc(ass.titulo || 'Escolha o seu acesso')}</h2>${ass.texto ? `<p class="muted">${esc(ass.texto)}</p>` : ''}${ass.ancora ? `<p class="ancora">${esc(ass.ancora)}</p>` : ''}</div>
+          <div class="preco-grid">${cards}</div>
+          <div class="faixa-confianca">${gar ? `<span><span class="ok">✓</span> Garantia de ${gar} dias</span>` : ''}<span><span class="ok">✓</span> Cancele o mensal quando quiser</span><span><span class="ok">✓</span> Liberação no e-mail da compra</span><span><span class="ok">✓</span> Novidades toda semana</span></div>
+          ${!s.logado ? '<p class="nota centro">Quer conhecer antes? <a href="#/entrar?criar=1" style="color:var(--neon)">Crie a sua conta grátis</a> e use a Academia, as jornadas e os prompts de entrada.</p>' : ''}
+        </section>
+
+        ${gar ? `<section class="garantia"><div class="selo-garantia" aria-hidden="true"><b>${gar}</b><small>dias</small></div><div><h3 class="h2">${esc(((v.garantia || {}).titulo || 'Garantia de {dias} dias').replace('{dias}', gar))}</h3><p>${esc((v.garantia || {}).texto || '')}</p></div></section>` : ''}
+
+        <section class="bloco-planos" id="alunos">
+          <div class="cab-centro"><span class="colchete">${esc(alunos.colchete || 'Já é aluno Trip Angle?')}</span><h2 class="h2">${esc(alunos.titulo || 'O sistema já pode estar incluído')}</h2>${alunos.texto ? `<p class="muted">${esc(alunos.texto)}</p>` : ''}</div>
+          <div class="alunos-grid">${(alunos.produtos || []).map((pr) => { const u = urlSegura(pr.url); return `<article class="aluno-card">
+            <div class="aluno-topo">${pr.selo ? `<span class="preco-selo inline">${esc(pr.selo)}</span>` : '<span class="preco-selo inline sem-selo">Aluno Trip Angle</span>'}</div>
+            <h3 class="h3">${esc(pr.nome)}</h3>
+            ${pr.preco_texto ? `<p class="aluno-preco">${esc(pr.preco_texto)}</p>` : ''}
+            <p>${esc(pr.beneficio || '')}</p>
+            ${u ? `<a class="btn contorno" href="${esc(u)}" target="_blank" rel="noopener">Saber mais</a>` : ''}
+          </article>`; }).join('')}</div>
+          <div class="painel passos-liberar"><div class="corpo">
+            <h3 class="h3" style="margin-top:0">Como liberar o seu acesso de aluno</h3>
+            <ol>${(alunos.passos || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+            ${s.logado && s.email ? `<p class="nota">E-mail da sua conta: <b class="mono">${esc(s.email)}</b></p>` : (!s.logado ? '<a class="btn vermelho" href="#/entrar?criar=1">Criar minha conta</a>' : '')}
+          </div></div>
+        </section>
+
+        <section class="bloco-planos">
+          <div class="cab-centro"><span class="colchete">Compare</span><h2 class="h2">Grátis × <em class="neon-it">acesso completo</em></h2></div>
+          <div class="tabela-comp" role="table">
+            <div class="linha cab" role="row"><span role="columnheader"></span><span role="columnheader">Grátis <small>com login</small></span><span role="columnheader" class="col-completo">Completo</span></div>
+            ${comp.map(([a, g, c]) => `<div class="linha" role="row"><span role="rowheader">${esc(a)}</span><span role="cell">${g}</span><span role="cell" class="col-completo">${c}</span></div>`).join('')}
+          </div>
+        </section>
+
+        ${(cfg.faq || []).length ? `<section class="bloco-planos">
+          <div class="cab-centro"><span class="colchete">Perguntas frequentes</span><h2 class="h2">Antes de <em class="neon-it">assinar</em></h2></div>
+          <div class="faq">${cfg.faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('')}${gar ? `<details><summary>Tem garantia?</summary><p>Sim. Você tem ${gar} dias para testar o sistema. Se não fizer sentido para você, pede o reembolso dentro desse prazo.</p></details>` : ''}</div>
+        </section>` : ''}
+
+        ${!completo && anual ? `<section class="cta-planos">
+          <h2 class="titulo-premium">${tit(v.cta_final, 'Comece hoje')}</h2>
+          <p class="lead">${esc((v.cta_final || {}).texto || '')} ${anual.meses > 1 ? `No ${esc(anual.nome.toLowerCase())}, sai por ${brl(anual.preco / anual.meses)}/mês.` : ''}</p>
+          <div class="hero-ctas" style="justify-content:center"><a class="btn vermelho grande" href="${esc(linkPlano(anual))}"${ext(linkPlano(anual))}>${esc(anual.botao || 'Assinar')}</a><button class="btn contorno grande" type="button" data-rolar="precos">Comparar os planos</button></div>
+        </section>` : ''}
+      </div>`;
+  }
+  function paginaEntrar(p) {
+    const criar = p.get('criar') === '1';
+    if (!authCfg().provider) {
+      return `<section class="bloco"><div class="wrap" style="max-width:560px">
+        <span class="colchete">Entrar</span>
+        <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">Login em <em class="neon-it">configuração</em></h1>
+        <p class="muted">As contas da Central estão sendo ligadas. Enquanto isso, todo o conteúdo continua aberto: aproveite a Academia e os seus projetos.</p>
+        <div class="acoes-prompt"><a class="btn vermelho" href="#/academia">Abrir a Academia</a><a class="btn contorno" href="#/projetos">Meus projetos</a></div>
+      </div></section>`;
+    }
+    return `<section class="bloco"><div class="wrap" style="max-width:520px">
+      <span class="colchete">${criar ? 'Criar conta' : 'Entrar'}</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${criar ? 'Crie a sua <em class="neon-it">conta grátis</em>' : 'Bem-vindo <em class="neon-it">de volta</em>'}</h1>
+      <form class="form form-login" id="formLogin" autocomplete="on">
+        <label>E-mail (use o mesmo Gmail que vai informar à equipe)<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+        <label>Senha<input name="senha" type="password" required minlength="8" autocomplete="${criar ? 'new-password' : 'current-password'}"></label>
+        <button class="btn vermelho grande" type="submit">${criar ? 'Criar conta' : 'Entrar'}</button>
+        <p class="nota" id="loginStatus"></p>
+      </form>
+      <p class="nota">${criar ? 'Já tem conta? <a href="#/entrar" style="color:var(--neon)">Entrar</a>' : 'Ainda não tem conta? <a href="#/entrar?criar=1" style="color:var(--neon)">Criar conta grátis</a> · <a href="#" id="esqueciSenha" style="color:var(--neon)">Esqueci a senha</a>'}</p>
+    </div></section>`;
+  }
+
+  function paginaConta() {
+    const s = sessao();
+    if (!s.logado) { setTimeout(() => { location.hash = '#/entrar'; }, 0); return ''; }
+    const completo = s.plano === 'completo';
+    const nProj = projetos().length;
+    return `<section class="bloco"><div class="wrap" style="max-width:720px">
+      <span class="colchete">Minha conta</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${completo ? 'Acesso <em class="neon-it">completo</em>' : 'Conta <em class="neon-it">grátis</em>'}</h1>
+      <div class="painel"><div class="corpo">
+        <p style="margin-top:0">E-mail: <b class="mono">${esc(s.email || '')}</b></p>
+        <p>Plano: ${completo ? '<span class="chip-plano completo">Completo</span>' : '<span class="chip-plano gratis">Grátis</span>'}</p>
+        <p>Projetos salvos neste navegador: <b>${nProj}</b></p>
+        ${s.simulado ? '<p class="nota">Esta é uma simulação de visualização. Nada foi salvo em conta.</p>' : ''}
+      </div></div>
+      ${completo ? '' : `<div class="painel" style="margin-top:16px"><header><span class="colchete">Libere o sistema completo</span></header><div class="corpo">
+        <p style="margin-top:0">O acesso completo libera todos os prompts mestres, skills, agentes, kits e o instalador${menorMensal() ? `, a partir de ${brl(menorMensal())}/mês` : ''}. Se você é aluno da Central de Mercado, do TRM Private Club ou da Mentoria, envie o e-mail acima para a equipe e o acesso é liberado.</p>
+        <div class="acoes-prompt"><a class="btn vermelho" href="#/planos">Ver planos</a><a class="btn contorno" href="#/planos?ver=alunos">Já sou aluno</a></div>
+      </div></div>`}
+      <div class="acoes-prompt" style="margin-top:18px"><a class="btn contorno" href="#/projetos">Meus projetos</a><button class="btn" type="button" data-sair>Sair da conta</button></div>
+    </div></section>`;
+  }
+  async function sair() {
+    if (simulado()) { location.href = location.pathname + '#/'; return; }
+    try { if (window.TA_AUTH && typeof window.TA_AUTH.sair === 'function') await window.TA_AUTH.sair(); } catch (e) { /* segue */ }
+    S.sessao = null;
+    atualizarConta();
+    location.hash = '#/';
+    toast('Você saiu da conta.');
+  }
+
+  // ---------------------------------------------------------------- meus projetos
+  const TIPOS_PROJETO = [
+    ['direct-response', 'Oferta de direct response', 'direct-response', '◆', 'Da mineração à escala: avatar, oferta, VSL, funil, criativos e tráfego.'],
+    ['conteudo', 'Produção de conteúdo', 'conteudo-e-youtube', '✎', 'Pauta, roteiros, vídeos, cortes e calendário que viram audiência e venda.'],
+    ['ecommerce', 'E-commerce e TikTok Shop', 'ecommerce', '▣', 'Produto vencedor, página, criativos, margem e escala da loja.'],
+    ['app', 'App, SaaS ou área de membros', 'apps-e-saas', '◫', 'Seu método como app, assinatura ou área de membros estilo Netflix.'],
+    ['produto', 'Produto digital', 'produto-digital', '▤', 'Ebook, curso, bônus e entregáveis que cumprem a promessa.'],
+    ['trafego', 'Tráfego e tracking', 'trafego-e-tracking', '◎', 'Medição confiável, campanhas no Meta, Google e TikTok e leitura semanal.'],
+    ['funil', 'Funil de vendas', 'funil-de-vendas', '⌁', 'Arquitetura, páginas, checkout, WhatsApp e pós-venda.'],
+    ['operacao-ia', 'Operação com IA', 'claude-code-para-marketing', '◉', 'Equipe de agentes, comandos e rotinas no Claude Code.'],
+  ];
+  const tipoProjeto = (id) => TIPOS_PROJETO.find((x) => x[0] === id) || TIPOS_PROJETO[0];
+  const projetos = () => store.get('ta-projetos', []).filter((x) => x && typeof x === 'object' && x.id);
+  function salvarProjetos(lista) { store.set('ta-projetos', lista); atualizarChipProjeto(); }
+  const idAtivo = () => { const v = store.get('ta-projeto-ativo', ''); return typeof v === 'string' ? v : ''; };
+  const projetoAtivo = () => projetos().find((x) => x.id === idAtivo()) || null;
+  function ativarProjeto(id) { store.set('ta-projeto-ativo', id); atualizarChipProjeto(); }
+  function atualizarProjeto(id, fn) { const l = projetos(); const pr = l.find((x) => x.id === id); if (pr) { fn(pr); pr.atualizadoEm = new Date().toISOString().slice(0, 10); salvarProjetos(l); } return pr; }
+  function criarProjeto(nome, tipoId) {
+    const tp = tipoProjeto(tipoId);
+    const l = projetos();
+    const antigo = store.get('ta-perfil', {});
+    const pr = { id: 'p' + Date.now().toString(36), nome: String(nome || tp[1]).slice(0, 80), tipo: tp[0], jornada: tp[2], dados: l.length ? {} : Object.assign({}, antigo), progresso: [], notas: '', criadoEm: new Date().toISOString().slice(0, 10) };
+    l.unshift(pr);
+    salvarProjetos(l);
+    ativarProjeto(pr.id);
+    return pr;
+  }
+  function atualizarChipProjeto() {
+    const c = $('#chipProjeto');
+    if (!c) return;
+    const pa = projetoAtivo();
+    c.hidden = !pa;
+    if (pa) { c.href = `#/projeto/${pa.id}`; c.innerHTML = `${I.pasta}<span>${esc(pa.nome)}</span>`; c.title = 'Projeto ativo: os prompts usam os dados dele'; }
+  }
+  function progressoProjeto(pr) {
+    const j = jornadas().find((x) => x.id === pr.jornada);
+    const n = j ? j.passos.length : 0;
+    const feitos = (pr.progresso || []).filter((i) => Number.isInteger(i) && i < n);
+    const prox = j ? j.passos.findIndex((_, i) => !feitos.includes(i)) : -1;
+    return { j, n, feitos, prox, pct: Math.round((feitos.length / Math.max(n, 1)) * 100) };
+  }
+  function paginaProjetos(p) {
+    const lista = projetos();
+    const ativo = idAtivo();
+    const novo = p.get('novo') || '';
+    return `<section class="hero hero-premium" style="padding-bottom:10px"><div class="hero-fundo" aria-hidden="true"><span class="hero-glow"></span>${TRI}</div><div class="wrap">
+        <span class="colchete">Meus projetos</span>
+        <h1 class="titulo-premium" style="font-size:clamp(40px,6vw,76px)">Do caminho<br>ao <em class="neon-it">resultado.</em></h1>
+        <p class="lead">Crie um projeto para cada oferta, canal de conteúdo, loja ou app. A Central monta a sequência de passos, guarda o progresso e preenche os prompts com os dados do projeto ativo.</p>
+      </div></section>
+      <div class="wrap" style="position:relative;z-index:1;padding-bottom:40px">
+        <form class="painel novo-projeto" id="formProjeto"><div class="corpo">
+          <span class="colchete">Novo projeto</span>
+          <div class="linha-form">
+            <label>Nome<input name="nome" required maxlength="80" placeholder="Ex.: Curso de confeitaria · lançamento de março"></label>
+            <label>Tipo<select name="tipo">${TIPOS_PROJETO.map(([id, nome]) => `<option value="${id}" ${id === novo ? 'selected' : ''}>${esc(nome)}</option>`).join('')}</select></label>
+            <button class="btn vermelho grande" type="submit">Criar projeto</button>
+          </div>
+        </div></form>
+        ${lista.length ? `<div class="grid projetos">${lista.map((pr) => {
+          const tp = tipoProjeto(pr.tipo);
+          const g = progressoProjeto(pr);
+          return `<article class="card projeto-card ${pr.id === ativo ? 'ativo' : ''}">
+            <div class="topo-card">${selo(tp[1], pr.id === ativo ? 'cheio' : 'cinza')}${pr.id === ativo ? '<span class="chip-plano gratis">Ativo</span>' : ''}</div>
+            <h3 class="card-t"><a href="#/projeto/${esc(pr.id)}">${esc(pr.nome)}</a></h3>
+            <div class="barra-progresso"><span style="width:${g.pct}%"></span></div>
+            <p class="desc">${g.feitos.length} de ${g.n} passos${g.prox >= 0 && g.j ? ` · próximo: ${esc(g.j.passos[g.prox].titulo)}` : g.n ? ' · caminho concluído' : ''}</p>
+          </article>`;
+        }).join('')}</div>` : `<div class="vazio"><p class="h3">Nenhum projeto ainda</p><p>Crie o primeiro acima. Os dados ficam salvos neste navegador${planosAtivos() ? ' e na sua conta' : ''}.</p></div>`}
+      </div>`;
+  }
+  function paginaProjeto(id) {
+    const pr = projetos().find((x) => x.id === id);
+    if (!pr) return '<div class="wrap" style="padding:60px 0"><div class="vazio"><p class="h3">Projeto não encontrado</p><p><a href="#/projetos" style="color:var(--neon)">Ver meus projetos</a></p></div></div>';
+    const tp = tipoProjeto(pr.tipo);
+    const g = progressoProjeto(pr);
+    const ativo = pr.id === idAtivo();
+    const dados = pr.dados || {};
+    const preenchidos = PERFIL.filter(([k]) => (dados[k] || '').trim()).length;
+    const prox = g.prox >= 0 && g.j ? g.j.passos[g.prox] : null;
+    const itProx = prox && prox.principal ? S.byId.get(prox.principal) : null;
+    return `<section class="hero hero-premium" style="padding-bottom:12px"><div class="hero-fundo" aria-hidden="true"><span class="hero-glow"></span>${TRI}</div><div class="wrap">
+        <nav class="trilha" aria-label="Trilha"><a href="#/projetos">Meus projetos</a><i>/</i><span>${esc(pr.nome)}</span></nav>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${selo(tp[1], 'cheio')}${ativo ? '<span class="chip-plano gratis">Projeto ativo</span>' : ''}</div>
+        <h1 class="titulo-premium" style="font-size:clamp(34px,5vw,64px);margin:12px 0">${esc(pr.nome)}</h1>
+        <div class="barra-progresso" role="progressbar" aria-valuenow="${g.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${g.pct}%"></span></div>
+        <p class="nota">${g.feitos.length} de ${g.n} passos · dados do projeto ${preenchidos}/${PERFIL.length}</p>
+        <div class="acoes-prompt">
+          ${ativo ? '' : `<button class="btn vermelho" data-ativar-projeto="${esc(pr.id)}">Tornar projeto ativo</button>`}
+          <a class="btn contorno" href="#/jornada/${esc(pr.jornada)}">Ver a jornada completa</a>
+          <button class="btn fantasma" data-exportar-projeto="${esc(pr.id)}">${I.baixar} Baixar projeto.md</button>
+          <button class="btn fantasma" data-excluir-projeto="${esc(pr.id)}">Excluir</button>
+        </div>
+      </div></section>
+      <div class="wrap jornada" style="position:relative;z-index:1">
+        ${prox ? `<div class="painel proximo-passo"><div class="corpo">
+          <span class="colchete">Próximo passo</span>
+          <h2 class="h2" style="margin:8px 0 6px">${esc(prox.titulo)}</h2>
+          <p class="muted" style="margin:0 0 12px">${esc(prox.objetivo || '')}</p>
+          ${itProx ? `<a class="btn vermelho grande" href="${urlItem(itProx)}">Abrir: ${esc(itProx.title)}</a>` : ''}
+          ${ativo ? '' : '<p class="nota">Torne este projeto ativo para os prompts virem preenchidos com os dados dele.</p>'}
+        </div></div>` : (g.n ? '<div class="aviso" style="border-color:var(--verde);color:var(--verde)">Caminho concluído. Hora de ler os resultados e rodar o próximo ciclo.</div>' : '')}
+        ${g.j ? g.j.passos.map((ps, i) => {
+          const it = ps.principal ? S.byId.get(ps.principal) : null;
+          const ok = g.feitos.includes(i);
+          return `<article class="passo ${ok ? 'feito' : ''}">
+            <div class="num">${String(i + 1).padStart(2, '0')}</div>
+            <div class="conteudo-passo">
+              <div class="passo-topo"><h3 class="h3">${esc(ps.titulo)}</h3>
+                <label class="check"><input type="checkbox" data-passo="${i}" data-projeto="${esc(pr.id)}" ${ok ? 'checked' : ''}> Concluído</label></div>
+              <p class="muted" style="margin:4px 0 10px">${esc(ps.objetivo || '')}</p>
+              ${it ? `<a class="tag-x" href="${urlItem(it)}">${esc(tipo(it.type).singular)} · ${esc(it.title)}</a>` : ''}
+              <dl class="meta" style="margin-top:10px"><dt>Entrega</dt><dd>${esc(ps.entrega || '')}</dd></dl>
+            </div>
+          </article>`;
+        }).join('') : ''}
+        <div class="painel" style="margin-top:20px"><header><span class="colchete">Dados do projeto</span><span class="direita"><span class="muted" id="projStatus">${preenchidos} de ${PERFIL.length}</span></span></header><div class="corpo">
+          <p class="nota" style="margin-top:0">Estes dados preenchem automaticamente os campos dos prompts quando este é o projeto ativo.</p>
+          <form class="form" id="formProjetoDados" data-projeto="${esc(pr.id)}">
+            ${PERFIL.map(([k, l, ph]) => {
+              const longo = ['avatar', 'mecanismo', 'provas', 'objecoes'].includes(k);
+              return `<label>${esc(l)}${longo ? `<textarea name="${k}" rows="3" style="min-height:84px;font-family:var(--f-texto)" placeholder="${esc(ph)}">${esc(dados[k] || '')}</textarea>`
+                : `<input name="${k}" value="${esc(dados[k] || '')}" placeholder="${esc(ph)}" autocomplete="off">`}</label>`;
+            }).join('')}
+          </form>
+        </div></div>
+        <div class="painel" style="margin-top:16px"><header><span class="colchete">Notas e entregas</span></header><div class="corpo">
+          <textarea id="projNotas" data-projeto="${esc(pr.id)}" rows="6" style="width:100%;min-height:140px" placeholder="Links dos documentos, decisões, números da semana, o que testar a seguir…">${esc(pr.notas || '')}</textarea>
+        </div></div>
+      </div>`;
+  }
+  function projetoMd(pr) {
+    const tp = tipoProjeto(pr.tipo);
+    const g = progressoProjeto(pr);
+    const d = pr.dados || {};
+    return `# ${pr.nome}\n\nTipo: ${tp[1]}\n\n## Dados do projeto\n\n${PERFIL.map(([k, l]) => `- **${l}:** ${(d[k] || '').trim() || '—'}`).join('\n')}\n\n## Caminho\n\n${g.j ? g.j.passos.map((ps, i) => `- [${g.feitos.includes(i) ? 'x' : ' '}] ${ps.titulo}`).join('\n') : '—'}\n\n## Notas\n\n${pr.notas || '—'}\n\nGerado na Central de IA Trip Angle. Coloque em \`.claude/projeto.md\` e peça ao Claude para ler antes de cada tarefa.\n`;
+  }
+  function ligarProjetos(caminho) {
+    const f = $('#formProjeto');
+    if (f) f.addEventListener('submit', (e) => { e.preventDefault(); const pr = criarProjeto(f.nome.value.trim(), f.tipo.value); toast('Projeto criado e ativado'); location.hash = `#/projeto/${pr.id}`; });
+    const fd = $('#formProjetoDados');
+    if (fd) fd.addEventListener('input', () => {
+      const v = {}; PERFIL.forEach(([k]) => { v[k] = fd[k].value; });
+      atualizarProjeto(fd.dataset.projeto, (pr) => { pr.dados = v; });
+      const st = $('#projStatus'); if (st) st.textContent = `${PERFIL.filter(([k]) => (v[k] || '').trim()).length} de ${PERFIL.length} · salvo`;
+    });
+    const nt = $('#projNotas');
+    if (nt) { let tm; nt.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => atualizarProjeto(nt.dataset.projeto, (pr) => { pr.notas = nt.value; }), 400); }); }
+  }
+
   // ---------------------------------------------------------------- academia de IA
   const academia = () => (S.cat && S.cat.academia) || { modulos: [] };
   const linhaItem = (it) => `<a class="item-aprenda" href="${urlItem(it)}">${selo(it.type === 'sites' && it.category === 'aprender' ? 'Curso' : tipo(it.type).singular, 'cinza')}<span><b>${esc(it.title)}</b><small>${esc(it.description || '')}</small></span><span class="abrir">Abrir →</span></a>`;
@@ -881,24 +1338,59 @@
     const cats = (S.cat.categories || []).filter((c) => c.count > 0);
     const prompts = ordenar(S.items.filter((i) => i.type === 'prompts'), 'destaque').slice(0, 6);
     return `
-    <section class="hero">${TRI}
+    <section class="hero hero-premium">
+      <div class="hero-fundo" aria-hidden="true"><span class="hero-glow"></span>${TRI}</div>
+      <div class="wrap hero-grid">
+        <div class="hero-texto">
+          <div class="hero-eyebrow"><span class="colchete">Central de IA Trip Angle</span></div>
+          <h1 class="titulo-premium">A IA que trabalha<br>pelo seu <em class="neon-it">resultado.</em></h1>
+          <p class="sub-mono">Prompts mestres · Agentes · Skills · Automações</p>
+          <p class="lead">Direct response, produção de conteúdo, e-commerce e produto digital. Escolha o seu projeto e siga o caminho pronto: o prompt certo em cada etapa, as ferramentas que funcionam agora e a Academia para dominar a IA do zero ao avançado.</p>
+          <div class="hero-ctas">
+            ${planosAtivos() ? (sessao().logado ? '<a class="btn vermelho grande" href="#/projetos">Abrir meus projetos</a>' : '<a class="btn vermelho grande" href="#/entrar?criar=1">Criar conta grátis</a>') : '<a class="btn vermelho grande" href="#/projetos">Começar meu projeto</a>'}
+            <a class="btn contorno grande" href="${planosAtivos() && !temCompleto() ? '#/planos' : '#/academia'}">${planosAtivos() && !temCompleto() ? 'Ver planos' : 'Abrir a Academia de IA'}</a>
+          </div>
+          <form class="hero-busca" id="heroBusca" role="search">
+            ${I.busca}
+            <input name="q" type="search" placeholder="Busque: VSL, Meta Ads, tracking, roteiro, loja, agente…" aria-label="Buscar no catálogo">
+            <button class="btn vermelho" type="submit">Buscar</button>
+          </form>
+          <div class="hero-prova">
+            <span><b>${S.cat.counts.total}</b> componentes</span><i></i>
+            <span><b>${(academia().modulos || []).length}</b> módulos na Academia</span><i></i>
+            <span><b>${jornadas().length}</b> jornadas guiadas</span>
+          </div>
+        </div>
+        <div class="hero-foto">
+          <div class="moldura"><img src="assets/brand/mentor.jpg" alt="Trip Angle" width="748" height="754" fetchpriority="high"></div>
+          <a class="flutua f1" href="#/item/prompts/copy/vsl-do-zero"><small>Prompt mestre</small><b>VSL do zero</b></a>
+          <a class="flutua f2" href="#/academia"><small>Academia de IA</small><b>12 módulos</b></a>
+          <a class="flutua f3" href="#/jornada/claude-code-para-marketing"><small>Agentes</small><b>Claude Code · Codex</b></a>
+          <span class="assinatura">Trip Angle</span>
+        </div>
+      </div>
       <div class="wrap">
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="colchete">Central de IA Trip Angle</span>${selo('Grátis · sem login', 'cheio brilho')}</div>
-        <h1 class="titulo">Toda a IA que o seu<br><em>projeto digital</em> precisa</h1>
-        <p class="lead">${esc(h.description || '')} Siga a jornada do seu objetivo, copie o prompt, instale no Claude Code e execute.</p>
-        <form class="hero-busca" id="heroBusca" role="search">
-          ${I.busca}
-          <input name="q" type="search" placeholder="Ex.: copy de VSL, Meta Ads, tracking, thumbnail…" aria-label="Buscar no catálogo">
-          <button class="btn vermelho" type="submit">Buscar</button>
-        </form>
-        <div class="etapas" aria-hidden="true"><span><b class="ponto"></b>Escolha</span><i></i><span><b class="ponto"></b>Combine</span><i></i><span><b class="ponto"></b>Instale</span><i></i><span><b class="ponto"></b>Execute</span></div>
         <div class="numeros">
           <a href="#/explorar"><b>${S.cat.counts.total}</b><small><span class="ponto"></span>Componentes</small></a>
-          ${tipos.map((t) => `<a href="#/explorar?tipo=${t.id}"><b>${t.count}</b><small>${esc(t.label)}</small></a>`).join('')}
-          <a href="#/kits"><b>${(S.cat.bundles || []).length}</b><small>Kits</small></a>
+          ${tipos.filter((t) => ['prompts', 'skills', 'agents', 'mcps', 'repos', 'sites'].includes(t.id)).map((t) => `<a href="#/explorar?tipo=${t.id}"><b>${t.count}</b><small>${esc(t.label)}</small></a>`).join('')}
+          <a href="#/kits"><b>${(S.cat.bundles || []).length + (S.cat.collections || []).length}</b><small>Kits</small></a>
         </div>
       </div>
     </section>
+
+    <section class="bloco"><div class="wrap">
+      <div class="cab"><div><span class="colchete">Para qual projeto?</span><h2 class="h2">Escolha o projeto, <em class="neon-it">a Central entrega o caminho</em></h2>
+        <p>Cada tipo de projeto tem a sua sequência de passos, os prompts certos em cada etapa e os seus dados preenchendo tudo automaticamente.</p></div>
+        <a class="btn vermelho" href="#/projetos">Criar meu projeto</a></div>
+      <div class="grid tipos-projeto">${TIPOS_PROJETO.map(([id, nome, , icone, frase]) => `<a class="tipo-card" href="#/projetos?novo=${id}"><span class="ic">${esc(icone)}</span><b>${esc(nome)}</b><small>${esc(frase)}</small><span class="abrir">Começar →</span></a>`).join('')}</div>
+    </div></section>
+
+    ${planosAtivos() && !temCompleto() && menorMensal() ? `<section class="bloco"><div class="wrap"><div class="faixa-planos">
+      <div><span class="colchete">Acesso completo</span><h2 class="h2">Domine a IA antes do <em class="neon-it">seu concorrente.</em></h2>
+        <p class="muted">O arsenal completo organizado por projeto e atualizado toda semana, a partir de ${brl(menorMensal())}/mês. Ou libere pelo seu programa Trip Angle.</p>
+        ${chipsArsenal()}</div>
+      <div class="acoes-prompt"><a class="btn vermelho grande" href="#/planos">Ver planos</a><a class="btn contorno grande" href="#/planos?ver=alunos">Já sou aluno</a></div>
+    </div></div></section>` : ''}
 
     <section class="bloco"><div class="wrap">
       <div class="cab"><div><span class="colchete">Começo rápido</span><h2 class="h2">Um comando, <em>tudo instalado</em></h2>
@@ -1081,6 +1573,7 @@
     if (!it) return `<div class="wrap" style="padding:60px 0"><div class="vazio"><p class="h3">Componente não encontrado</p><p><a href="#/explorar" style="color:var(--neon)">Voltar ao catálogo</a></p></div></div>`;
     const t = tipo(it.type);
     const c = catInfo(it.category);
+    const trava = bloqueio(it);
     const pai = it.partOf ? S.byId.get(it.partOf) : null;
     const url = origemUrl(it);
     const scan = it.scan && it.scan.severity;
@@ -1094,7 +1587,10 @@
     let instalar;
     const siteUrl = urlSegura((it.site || {}).url);
     const repoUrl = urlSegura((it.repo || {}).url);
-    if (it.type === 'sites') {
+    if (trava && it.type !== 'sites' && it.type !== 'repos') {
+      instalar = `<p class="nota" style="margin-top:0">${trava === 'completo' ? '<span class="chip-plano bloqueado">' + I.cadeado + 'Bloqueado</span> A instalação faz parte do acesso completo.' : 'Entre na sua conta para instalar.'}</p>
+        <a class="btn ${trava === 'completo' ? 'vermelho' : 'contorno'}" style="width:100%" href="${trava === 'completo' ? '#/planos' : '#/entrar'}">${trava === 'completo' ? 'Liberar acesso' : 'Entrar'}</a>`;
+    } else if (it.type === 'sites') {
       instalar = `${siteUrl ? `<a class="btn vermelho" style="width:100%" href="${esc(siteUrl)}" target="_blank" rel="noopener">Abrir o site ${I.ext}</a>
         ${blocoCmd(siteUrl, false)}` : '<p class="nota">Endereço indisponível.</p>'}${(it.site || {}).pricing ? `<p class="nota">Preço: <b>${esc(it.site.pricing)}</b></p>` : ''}`;
     } else if (it.type === 'repos') {
@@ -1113,25 +1609,25 @@
     return `<div class="wrap detalhe">
       <div>
         <nav class="trilha" aria-label="Trilha"><a href="#/explorar">Catálogo</a><i>/</i><a href="#/explorar?tipo=${encodeURIComponent(it.type)}">${esc(t.label)}</a><i>/</i><a href="#/explorar?cat=${encodeURIComponent(it.category)}">${esc(c.label)}</a></nav>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${selo(t.singular, 'cheio')}${seloStatus(it)}${it.featured ? selo('Destaque', 'brilho') : ''}${pai ? `<a href="${urlItem(pai)}">${selo('Parte de ' + pai.title, 'cinza')}</a>` : ''}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${selo(t.singular, 'cheio')}${chipPlano(it)}${seloStatus(it)}${it.featured ? selo('Destaque', 'brilho') : ''}${pai ? `<a href="${urlItem(pai)}">${selo('Parte de ' + pai.title, 'cinza')}</a>` : ''}</div>
         <h1 class="titulo">${esc(it.title)}</h1>
         <p class="lead">${esc(it.description || 'Sem descrição.')}</p>
         ${(it.tags || []).length ? `<div class="tags" style="margin-bottom:18px">${it.tags.map((g) => `<a class="tag-x" href="#/explorar?q=${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div>` : ''}
         ${avisos.join('')}
-        ${it.type === 'prompts' ? painelPrompt(it) : ''}
+        ${trava ? painelTrava(it, trava) : it.type === 'prompts' ? painelPrompt(it) : ''}
         ${it.type === 'repos' && it.detalhes ? fichaTecnica(it) : ''}
         ${(it.next || []).length ? `<div class="painel" style="margin-top:14px"><header><span class="colchete">Próximo passo</span></header><div class="corpo filhos">${it.next.map((n) => S.byId.get('prompts/' + n) || S.byId.get(n)).filter(Boolean).map((f) => `<a href="${urlItem(f)}">${selo(f.level === 'mestre' ? 'Mestre' : tipo(f.type).singular, 'cinza')}<span>${esc(f.title)}</span></a>`).join('')}</div></div>` : ''}
         ${it.type === 'frameworks' && it.when ? `<div class="aviso" style="border-color:var(--linha-2);background:rgba(255,255,255,.03);color:var(--cinza)"><b style="color:var(--gelo)">Quando usar:</b> ${esc(it.when)}</div>` : ''}
         ${filhos.length ? `<div class="painel" style="margin-top:18px"><header><span class="colchete">Inclui ${filhos.length} componentes</span></header><div class="corpo filhos">
           ${filhos.map((f) => `<a href="${urlItem(f)}">${selo(tipo(f.type).singular, 'cinza')}<span>${esc(f.title)}</span></a>`).join('')}</div></div>` : ''}
-        ${arquivos.length ? `<div class="painel" style="margin-top:18px">
+        ${arquivos.length && !trava ? `<div class="painel" style="margin-top:18px">
           <header><span class="colchete">Arquivos</span><span class="direita"><a class="btn peq" id="baixarArq" href="#" download>${I.baixar} Baixar</a></span></header>
           <div class="arquivos" id="listaArq">${arquivos.map((f, i) => `<button data-arq="${esc(f)}" class="${i === principal(it) ? 'ativo' : ''}"><span>${esc(relArq(it, f))}</span></button>`).join('')}</div>
         </div>
         <div class="painel viewer" id="viewer" style="margin-top:14px"><div class="esqueleto" style="margin:14px"></div></div>` : ''}
       </div>
       <aside class="lado">
-        <div class="painel"><header><span class="ponto"></span><span class="colchete">${instalavel(it) ? 'Instalar' : 'Acessar'}</span><span class="direita"><button class="btn peq icone" data-fav="${esc(it.id)}"></button>${instalavel(it) ? `<button class="btn peq icone" data-stack="${esc(it.id)}"></button>` : ''}</span></header>
+        <div class="painel"><header><span class="ponto"></span><span class="colchete">${instalavel(it) ? 'Instalar' : 'Acessar'}</span><span class="direita"><button class="btn peq icone" data-fav="${esc(it.id)}"></button>${instalavel(it) && !trava ? `<button class="btn peq icone" data-stack="${esc(it.id)}"></button>` : ''}</span></header>
           <div class="corpo">${instalar}</div></div>
         <div class="painel"><header><span class="colchete">Detalhes</span></header><div class="corpo">
           <dl class="meta">
@@ -1457,6 +1953,16 @@
       html = paginaEmAlta(); ativo = 'em-alta';
     } else if (caminho === '/academia') {
       html = paginaAcademia(); ativo = 'academia';
+    } else if (caminho === '/planos' && planosAtivos()) {
+      html = paginaPlanos(p); ativo = 'planos';
+    } else if (caminho === '/entrar') {
+      html = paginaEntrar(p);
+    } else if (caminho === '/conta') {
+      html = paginaConta();
+    } else if (caminho === '/projetos') {
+      html = paginaProjetos(p); ativo = 'projetos';
+    } else if (caminho.startsWith('/projeto/')) {
+      html = paginaProjeto(dec(caminho.slice(9))); ativo = 'projetos';
     } else if (caminho === '/stack') {
       // link de stack de outra pessoa: pergunta antes de mexer na stack de quem abriu
       const novos = (p.get('ids') || '').split(',').filter((id) => S.byId.has(id) && !S.stack.includes(id));
@@ -1490,8 +1996,8 @@
   function pos(caminho, p) {
     if (caminho.startsWith('/item/')) {
       const it = S.byId.get(dec(caminho.slice(6)));
-      if (it && (it.files || []).length) abrirArquivo(it, it.files[principal(it)]);
-      if (it && it.type === 'prompts') ligarPrompt(it);
+      if (it && (it.files || []).length && !bloqueio(it)) abrirArquivo(it, it.files[principal(it)]);
+      if (it && it.type === 'prompts' && !bloqueio(it)) ligarPrompt(it);
       $$('[data-aba]').forEach((b) => b.addEventListener('click', () => {
         $$('[data-aba]').forEach((x) => x.classList.toggle('ativo', x === b));
         $$('[data-painel]').forEach((pn) => { pn.hidden = pn.dataset.painel !== b.dataset.aba; });
@@ -1514,6 +2020,7 @@
       $('#filtroFerr').addEventListener('change', aplicarP);
     }
     if (caminho === '/perfil') ligarPerfil();
+    if (caminho === '/projetos' || caminho.startsWith('/projeto/')) ligarProjetos(caminho);
     if (caminho === '/montador') ligarMontador();
     $$('select[data-param]').filter(ligarUmaVez).forEach((sel) => sel.addEventListener('change', () => {
       const n = new URLSearchParams(p);
@@ -1615,6 +2122,26 @@
         S.stack.push(...ids); salvarStack(); toast(`${ids.length} itens adicionados à stack`); abrirGaveta(true);
         return;
       }
+      if (e.target.closest('[data-sair]')) { sair(); return; }
+      const rl = e.target.closest('[data-rolar]');
+      if (rl) { const alvo = document.getElementById(rl.dataset.rolar); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const ap = e.target.closest('[data-ativar-projeto]');
+      if (ap) { ativarProjeto(ap.dataset.ativarProjeto); toast('Projeto ativo: os prompts usam os dados dele'); rota({ manterScroll: true }); return; }
+      const xp = e.target.closest('[data-exportar-projeto]');
+      if (xp) {
+        const pr = projetos().find((x) => x.id === xp.dataset.exportarProjeto);
+        if (pr) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([projetoMd(pr)], { type: 'text/markdown' })); a.download = 'projeto.md'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+        return;
+      }
+      const dp = e.target.closest('[data-excluir-projeto]');
+      if (dp) {
+        if (confirm('Excluir este projeto e o progresso dele deste navegador?')) {
+          salvarProjetos(projetos().filter((x) => x.id !== dp.dataset.excluirProjeto));
+          if (idAtivo() === dp.dataset.excluirProjeto) ativarProjeto(projetos()[0] ? projetos()[0].id : '');
+          location.hash = '#/projetos';
+        }
+        return;
+      }
       const jr = e.target.closest('[data-jornada-reset]');
       if (jr) { if (confirm('Recomeçar o progresso desta jornada?')) { store.set('ta-jornada-' + jr.dataset.jornadaReset, []); rota(); } return; }
       if (e.target.closest('[data-favs-stack]')) {
@@ -1643,6 +2170,13 @@
     document.addEventListener('change', (e) => {
       const cb = e.target.closest('input[data-passo]');
       if (!cb) return;
+      if (cb.dataset.projeto) {
+        const i = +cb.dataset.passo;
+        atualizarProjeto(cb.dataset.projeto, (pr) => { const s = new Set(pr.progresso || []); if (cb.checked) s.add(i); else s.delete(i); pr.progresso = [...s]; });
+        rota({ manterScroll: true });
+        if (cb.checked) toast('Passo concluído');
+        return;
+      }
       const id = cb.dataset.jornada;
       const i = +cb.dataset.passo;
       const atual = new Set(progresso(id));
@@ -1695,6 +2229,8 @@
     const yt = (h.cta || {}).youtube;
     if (yt && urlSegura(yt.url)) { const yl = $('#ytLink'); yl.hidden = false; yl.href = yt.url; }
     atualizarFavs();
+    atualizarChipProjeto();
+    atualizarConta();
     $('#gaveta').inert = true;
     ligar();
     salvarStack();
