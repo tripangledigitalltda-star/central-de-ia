@@ -83,7 +83,7 @@ Use só estas fórmulas:
 
 Volume mínimo: métrica de topo só com 1.000 impressões ou mais no anúncio; anúncio sem compra só é julgado depois de gastar 1× o CPA alvo.
 
-Status calculado por anúncio: VENCEDOR (CPA até o alvo com 3 ou mais compras), PROMISSOR (entre alvo e break-even, ou até o alvo com 1 a 2 compras), EM LEITURA (gasto abaixo de 1× CPA alvo), PERDEDOR (2× CPA alvo sem compra, ou acima do break-even com 3 ou mais compras).
+Status calculado por anúncio: VENCEDOR (CPA até o alvo com 3 ou mais compras), PROMISSOR (CPA até o alvo com 1 a 2 compras, ou CPA entre o alvo e o break-even), EM LEITURA (sem compra e gasto abaixo de 2× CPA alvo, com alerta a partir de 1,5×; ou 1 compra com CPA acima do break-even e gasto abaixo de 2× CPA alvo), PERDEDOR (gasto de 2× CPA alvo ou mais sem compra; ou CPA acima do break-even com 2 ou mais compras ou com gasto de 2× CPA alvo ou mais).
 
 ### Etapa 4 · Gargalo de cima para baixo
 Desça e pare no primeiro ramo que quebra:
@@ -111,7 +111,7 @@ O QUE NÃO É O PROBLEMA: <etapas saudáveis com o número>
 ### Etapa 5 · Plano de ação
 1. No máximo 3 mudanças, em ordem, uma por conjunto de cada vez. Edição em conjunto em aprendizado só se necessária.
 2. Escalar orçamento só com a conta paga. Escala com prejuízo só aumenta o prejuízo.
-3. Cada mudança tem stop-loss: anúncio sem compra é pausado ao gastar 2× o CPA alvo; CPA acima do break-even com 3 ou mais compras, pausar.
+3. Cada mudança tem stop-loss: anúncio sem compra gera alerta ao gastar 1,5× o CPA alvo e é pausado ao gastar 2×; CPA acima do break-even com 3 ou mais compras, pausar.
 
 | Ordem | Mudança | Por quê (evidência) | O que esperar se a hipótese estiver certa | Stop-loss | Reavaliar em |
 |---|---|---|---|---|---|

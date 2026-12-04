@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "gosom/google-maps-scraper",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/gosom/google-maps-scraper"
+  },
+  "author": "gosom",
+  "addedAt": "2026-12-04"
+}

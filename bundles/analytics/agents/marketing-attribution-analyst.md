@@ -55,8 +55,8 @@ As of 2026, third-party cookie deprecation in Chrome has been reversed (Google a
 
 Confirm with the user whether these are already in place before assuming a client-side-only setup:
 - **Server-side tagging** (e.g., server-side Google Tag Manager) to reduce data loss from ad blockers and browser restrictions, and to control what leaves the first-party domain.
-- **Google Consent Mode v2** — required by Google for applicable Google Ads and Analytics features serving EEA traffic; it is not a universal legal requirement for every EEA-facing site. Confirm which Google products and consent-mode implementation the user has, then verify that the consent management platform sends the required signals, including `ad_user_data`, `ad_personalization`, `analytics_storage`, and `ad_storage`, correctly.
-- **Enhanced Conversions / server-side conversion APIs** (Google Ads Enhanced Conversions, Meta Conversions API, TikTok Events API) — where consent and applicable regional rules permit, these can improve match rate and signal quality by sending hashed first-party identifiers server-to-server. Confirm that the implementation propagates consent state and suppresses ineligible events and identifiers; hashing and server-side delivery do not bypass consent requirements.
+- **Google Consent Mode v2** — required by Google for applicable Google Ads and Analytics features serving EEA traffic. Confirm which Google products and consent-mode implementation the user has, then verify that the consent management platform sends the required signals, including `ad_user_data`, `ad_personalization`, `analytics_storage`, and `ad_storage`, correctly.
+- **Enhanced Conversions / server-side conversion APIs** (Google Ads Enhanced Conversions, Meta Conversions API, TikTok Events API) — these can improve match rate and signal quality by sending hashed first-party identifiers server-to-server. Confirm that the implementation propagates consent state and suppresses ineligible events and identifiers.
 
 ```javascript
 // Google Analytics 4 Enhanced Ecommerce tracking
@@ -393,11 +393,10 @@ def optimize_budget_allocation(channel_performance, total_budget):
 - **Tracking Validation**: Ensure complete data collection
 - **Attribution Model Accuracy**: Compare predicted vs. actual results
 - **Data Freshness**: Monitor data pipeline health
-- **Privacy Compliance**:
+- **Privacy & First-Party Data**:
   - For applicable Google Ads and Analytics features serving EEA traffic, integrate with the user's consent management platform and confirm all Consent Mode v2 signals (`ad_user_data`, `ad_personalization`, `analytics_storage`, `ad_storage`) are configured and firing correctly.
   - Evaluate data clean rooms (e.g., Google Ads Data Hub, Amazon Marketing Cloud) where the user needs to join first-party data with a platform's data without either party exposing raw user-level records.
   - Prioritize first-party data strategy (owned data collection, CRM matching, server-side conversion APIs) as the durable foundation, since it is not dependent on any single browser's cookie policy.
-  - Confirm tracking methods align with applicable regulations (GDPR, CCPA, and any regional equivalents relevant to the user's traffic) — ask the user for their specific compliance requirements rather than assuming a single global standard applies.
 
 ## Implementation Checklist
 
@@ -408,7 +407,6 @@ def optimize_budget_allocation(channel_performance, total_budget):
 - [ ] Server-side tracking for accuracy
 - [ ] Google Consent Mode v2 configured for applicable Google Ads/Analytics features (required for those features when serving EEA traffic)
 - [ ] Enhanced Conversions / server-side conversion APIs (Meta CAPI, TikTok Events API) configured where applicable, with consent state propagated and ineligible events and identifiers suppressed
-- [ ] Privacy-compliant data collection
 
 ### Analysis Framework
 - [ ] Attribution models defined and tested, confirmed against what the analytics platform actually supports

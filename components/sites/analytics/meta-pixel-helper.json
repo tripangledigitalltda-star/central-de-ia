@@ -1,0 +1,11 @@
+{
+  "url": "https://chromewebstore.google.com/detail/meta-pixel-helper/fdgfkebogiimcoedlicjlajpkdmockpc",
+  "title": "Meta Pixel Helper",
+  "description": "Extensão oficial que mostra os eventos do pixel da Meta disparando na página.",
+  "tags": [
+    "pixel",
+    "qa",
+    "meta"
+  ],
+  "pricing": "grátis"
+}

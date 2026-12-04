@@ -1,0 +1,15 @@
+{
+  "title": "Google Tag Manager MCP (Stape)",
+  "author": "Stape",
+  "license": "Apache-2.0",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "stape-io/google-tag-manager-mcp-server",
+    "url": "https://github.com/stape-io/google-tag-manager-mcp-server"
+  },
+  "tags": [
+    "mcp",
+    "analytics"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/wondelai/skills",
+  "title": "Wondelai Skills",
+  "description": "Skills baseadas em livros clássicos de negócios e marketing, para aplicar os frameworks deles com o Claude.",
+  "stars": 2899,
+  "language": "Shell",
+  "license": "MIT",
+  "homepage": "https://skills.wondel.ai",
+  "updatedAt": "2026-11-30T18:38:27Z",
+  "tags": [
+    "skills",
+    "frameworks",
+    "estratégia",
+    "agent-skills",
+    "ai-skills",
+    "business",
+    "claude-code",
+    "claude-code-marketplace",
+    "claude-code-plugin",
+    "claude-code-skills",
+    "claude-plugins",
+    "claude-skills",
+    "code-quality",
+    "marketing",
+    "product-strategy",
+    "skill-md",
+    "skillsmp",
+    "ux"
+  ]
+}

@@ -10,8 +10,8 @@ Reference for using AI image generators, video generators, and code-based video 
 |------|---------------|----------|
 | Static ad images (banners, social) | Image generation | ChatGPT Images 2.0, Nano Banana Pro, Flux, Ideogram |
 | Ad images with text overlays | Image generation (text-capable) | Ideogram, Nano Banana Pro |
-| Short video ads (6-30 sec) | Video generation | Veo, Kling, Runway, Sora, Seedance |
-| Video ads with voiceover | Video gen + voice | Veo/Sora (native), or Runway + ElevenLabs |
+| Short video ads (6-30 sec) | Video generation | Veo, Kling, Runway, Seedance |
+| Video ads with voiceover | Video gen + voice | Veo/Seedance (native), or Runway + ElevenLabs |
 | Voiceover tracks for ads | Voice generation | ElevenLabs, OpenAI TTS, Cartesia |
 | Multi-language ad versions | Voice generation | ElevenLabs, PlayHT |
 | Brand voice cloning | Voice generation | ElevenLabs, Resemble AI |
@@ -199,6 +199,8 @@ Video generation and editing platform with strong controllability.
 ---
 
 ### Sora 2 (OpenAI)
+
+> **Discontinued (note added by Central de IA Trip Angle, Dec 2026):** OpenAI shut down the Sora app in April 2026 and the Sora API in September 2026. Kept here only as historical reference; use Veo, Kling or Seedance instead.
 
 OpenAI's video generation model with synchronized audio.
 
@@ -580,7 +582,7 @@ Need video ads?
 ├── Templated, data-driven (same structure, different data)
 │   └── Use Remotion
 ├── Unique creative from prompts (exploratory)
-│   ├── Need dialogue/voiceover? → Sora 2, Veo 3.1, Kling 2.6, Seedance 2.0
+│   ├── Need dialogue/voiceover? → Veo 3.1, Kling, Seedance 2.0
 │   ├── Need consistency across scenes? → Runway Gen-4
 │   ├── Need vertical social video? → Veo 3.1 (native 9:16)
 │   ├── Need high volume at low cost? → Seedance 2.0

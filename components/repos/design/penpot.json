@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/penpot/penpot",
+  "title": "Penpot",
+  "description": "Penpot: design e protótipos de código aberto, alternativa ao Figma.",
+  "stars": 63145,
+  "language": "Clojure",
+  "license": "MPL-2.0",
+  "homepage": "https://penpot.app",
+  "updatedAt": "2026-12-04T15:57:19Z",
+  "tags": [
+    "design",
+    "figma",
+    "protótipo",
+    "clojure",
+    "clojurescript",
+    "prototyping",
+    "ui",
+    "ux-design",
+    "ux-experience"
+  ]
+}

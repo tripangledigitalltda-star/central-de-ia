@@ -3,7 +3,7 @@ title: Página, advertorial e quiz (prompt mestre)
 description: Cria ou edita as páginas do funil numa execução. Audita o que existe e o que preservar, desenha o blueprint de cada etapa, escreve a copy final do advertorial, do quiz e da página de vendas, define a direção visual, concilia cada CTA com o checkout e o preço do plano e entrega um prompt único de implementação para Lovable, Claude ou Codex (ou um HTML único) com QA no celular.
 level: mestre
 stage: funil
-etapas: 10
+etapas: 9
 tempo: 30-45 min
 variables:
   modo: "[padrão = criar] Criar do zero ou editar o que já existe (reescrever preservando o design ou ajuste cirúrgico)"
@@ -24,8 +24,7 @@ variables:
   player: "[padrão = Vturb] Player da página de VSL e segundo em que o botão aparece"
   perguntas_quiz: "[padrão = 12] Número de perguntas do quiz (10 a 14)"
   blocos_pagina: "[padrão = 14] Página de vendas em 14 ou 18 blocos"
-  links_legais: "[opcional] Links de política de privacidade, termos, contato e CNPJ"
-  tom: "[padrão = intenso e humanizado, sem promessa de ganho garantido] Tom e intensidade"
+  tom: "[padrão = intenso e humanizado] Tom e intensidade"
   decisoes_travadas: "[opcional] Nomes, preços, cores, textos e elementos que não podem mudar"
   contexto_da_oferta: "[opcional] Bloco de contexto gerado pelo prompt estrategia/contexto-da-oferta"
   anexos: "[opcional] Lista do que foi enviado junto (prints, arquivos, links)"
@@ -33,7 +32,7 @@ variables:
   destino: "[padrão = aqui no chat] Onde entregar: aqui, Google Docs nativo (uma guia por item), Notion, .md ou HTML único"
 tools: [claude, chatgpt, gemini]
 output: Contrato + auditoria do que preservar + blueprint por etapa + copy final do advertorial, quiz e página com 3 heros + direção visual + conciliação CTA, checkout e preço + prompt único de implementação ou HTML + QA mobile + handoff
-next: [compliance/revisao-de-compliance, trafego/campanha-meta-ads, vendas/esteira-e-pos-venda, criativos/criativos-em-escala]
+next: [trafego/campanha-meta-ads, vendas/esteira-e-pos-venda, criativos/criativos-em-escala]
 tags: [funil, página de vendas, advertorial, quiz, lovable, prompt mestre]
 author: Trip Angle
 ---
@@ -78,13 +77,12 @@ O que separa a entrega profissional da amadora nesta missão:
 - Planos, preços e checkouts: {{planos_e_checkouts}}
 - UTMs, pixel e eventos: {{utms_e_eventos}} (padrão: utm_source, utm_medium, utm_campaign, utm_content e utm_term repassadas até o checkout; Pixel com PageView, eventos do quiz e InitiateCheckout)
 - Player da página de VSL: {{player}} (padrão: Vturb)
-- Links legais: {{links_legais}}
 
 **Formato**
 - Perguntas do quiz: {{perguntas_quiz}} (padrão: 12)
 - Blocos da página de vendas: {{blocos_pagina}} (padrão: 14)
 - Identidade visual: {{identidade_visual}} (padrão: a da oferta; sem ela, fundo claro, texto escuro e uma cor de destaque)
-- Tom: {{tom}} (padrão: intenso e humanizado, sem promessa de ganho garantido)
+- Tom: {{tom}} (padrão: intenso e humanizado)
 - Mercado e idioma: {{mercado_idioma}} (padrão: Brasil, português)
 
 **Material de referência (só UX e estrutura) × material da oferta**
@@ -160,7 +158,7 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 ### Etapa 3 · Pré-lander ou advertorial de revelação
 **Objetivo:** levar o público pouco consciente da curiosidade até o próximo clique. Pule esta etapa se ela não estiver em {{ativos}} e registre "pulada".
 
-1. Formato de matéria ou relato, estética editorial genérica, selo discreto "Publicidade" no topo, assinatura da própria marca. Não imite veículo de imprensa real nem use logo de mídia.
+1. Formato de matéria ou relato, estética editorial genérica, assinatura da própria marca. Não imite veículo de imprensa real nem use logo de mídia.
 2. Estrutura em 10 passos: afirmação surpreendente no título → situação reconhecível no lead → prova por detalhes concretos → escalada de conexões (cada parágrafo abre o próximo) → síntese emocional (o que isso significa para a leitora) → ampliação da lacuna (por que ninguém explicou isso) → mecanismo simplificado → apresentação do caminho (quiz ou VSL, sem preço) → prova social e autoidentificação ("isto é para você se...") → CTA textual e botão.
 3. De 700 a 1.100 palavras, parágrafos de 1 a 3 frases, 2 CTAs textuais (meio e fim) e 1 botão no fim. Toda prova ausente: `[PROVA A INSERIR: tipo]`.
 4. Título: 10 opções pontuadas de 0 a 5 em especificidade, conflito, concretude e tamanho; use a melhor e entregue mais 2.
@@ -176,9 +174,9 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 2. **{{perguntas_quiz}} perguntas** (entre 10 e 14), em blocos: aquecimento → situação e rotina → sinais do problema → tentativas anteriores → desejo → obstáculos e objeções → compromisso. A primeira é fácil.
 3. **Toda pergunta muda algo:** perfil, plano recomendado, texto do resultado ou segmentação. Preencha a coluna "o que muda". Linha vazia = pergunta removida.
 4. **Telas de reforço:** 2 ou 3 entre blocos (explicação do mecanismo, acolhimento, prova com fonte ou `[PROVA A INSERIR]`). Dado numérico só com fonte.
-5. **Captura (se houver):** depois de entregar valor e antes do resultado, só os campos necessários, consentimento claro e link de privacidade. Não peça dado de saúde, religião ou orientação sem necessidade real.
+5. **Captura (se houver):** depois de entregar valor e antes do resultado, só os campos necessários.
 6. **Loading de personalização** de 3 a 5 s, mostrando as variáveis que de fato entram no resultado. Sem uso real das respostas, sem loading.
-7. **Resultado por perfil (3 ou 4 perfis):** nome pela situação, nunca rótulo negativo; diagnóstico em linguagem simples que cita pelo menos 3 respostas; plano fechado com duração definida (ex.: 21 ou 28 dias); projeção plausível, sem número de resultado que a oferta não prova. Em saúde, fale de perfil e hábitos, não de doença.
+7. **Resultado por perfil (3 ou 4 perfis):** nome pela situação, nunca rótulo negativo; diagnóstico em linguagem simples que cita pelo menos 3 respostas; plano fechado com duração definida (ex.: 21 ou 28 dias); projeção plausível, sem número de resultado que a oferta não prova.
 8. **Preço só no fim:** resultado → oferta com os planos lado a lado, o do meio em destaque quando houver 3.
 9. **Regras de interface:** barra de progresso, voltar sem perder respostas, "nenhuma das anteriores" exclusiva em múltipla escolha, unidades certas (kg ou lb) conforme {{mercado_idioma}}.
 
@@ -213,7 +211,7 @@ Mais o texto final de entrada, reforços, captura, loading e de cada resultado.
 **Objetivo:** dar à ferramenta tudo o que ela precisa para não improvisar o design.
 
 1. Tokens: cores em HEX de {{identidade_visual}} (fundo, texto, destaque, botão, borda), fontes, tamanhos no celular (headline de 28 a 36 px, corpo de 16 a 18 px, entrelinha 1,5), espaçamento entre seções.
-2. Componentes: botão (altura de 44 px ou mais, largura total no celular), card de plano, acordeão do FAQ, barra de progresso e opções do quiz, faixa de prova, selo "Publicidade" do advertorial.
+2. Componentes: botão (altura de 44 px ou mais, largura total no celular), card de plano, acordeão do FAQ, barra de progresso e opções do quiz, faixa de prova.
 3. Lista de imagens, cada uma com proporção e peso. Imagem que não foi enviada entra como ativo pendente, sem imagem falsa.
 
 **Saída:**
@@ -231,7 +229,7 @@ Padrões: hero do celular 4:5 (1080×1350), imagens de checkout abaixo de 2 MB, 
 1. Liste todos os CTAs de todas as etapas, inclusive os do quiz e os textuais do advertorial.
 2. Para cada um: plano, preço exibido na página, link de checkout e, quando o link abrir, o preço que aparece no checkout (sem comprar e sem preencher dados).
 3. UTMs: o script de passagem lê os parâmetros de {{utms_e_eventos}} na URL de entrada e os acrescenta a todo link de próxima etapa e de checkout. Mapeie para o nome de parâmetro que a plataforma aceita e diga se foi confirmado na documentação.
-4. Eventos: PageView em todas as páginas; início e conclusão do quiz; Lead só no envio com consentimento; "CTA exibido" no segundo do pitch; InitiateCheckout no clique só se a plataforma não disparar; Purchase só no pagamento aprovado, pela plataforma.
+4. Eventos: PageView em todas as páginas; início e conclusão do quiz; Lead só no envio da captura; "CTA exibido" no segundo do pitch; InitiateCheckout no clique só se a plataforma não disparar; Purchase só no pagamento aprovado, pela plataforma.
 
 **Saída:**
 
@@ -272,7 +270,7 @@ RESPOSTA ESPERADA: arquivos alterados e destino de cada CTA. Não publique.
 2. **Tela:** 375, 390 e 430 px sem rolagem horizontal; nada sobreposto; imagem sem esticar; botões de 44 px ou mais; primeira dobra com promessa e CTA ou player visíveis; texto legível sem zoom.
 3. **Quiz:** progresso preservado ao voltar; "nenhuma das anteriores" exclusiva; unidades certas; cada perfil alcançável; resultado coerente com as respostas; projeção plausível.
 4. **Checkout:** cada link aberto, plano e preço conferidos, UTMs chegando, nenhum link para checkout antigo.
-5. **Publicação:** teste feito na versão publicada, não no preview; busca global pelo nome antigo; rodapé com {{links_legais}} ou a pendência listada.
+5. **Publicação:** teste feito na versão publicada, não no preview; busca global pelo nome antigo.
 6. **Roteiro de teste de 10 minutos para o usuário:** abrir a URL publicada com `?utm_source=teste&utm_campaign=qa_funil` no celular, percorrer cada etapa, responder o quiz chegando a 2 perfis diferentes, clicar cada CTA, conferir preço e parâmetros no checkout e os eventos no Gerenciador de Eventos.
 
 **Saída:**
@@ -310,7 +308,7 @@ Claims e provas pendentes:
 Riscos e restrições:
 Métrica principal: taxa de conclusão do quiz, cliques no CTA ÷ visualizações e início de checkout ÷ cliques
 Portão de aprovação: pendente, publicação e checkout pelo usuário
-Próximo agente: compliance, depois tráfego (URL, eventos, UTMs) e backend (bump e upsell)
+Próximo agente: tráfego (URL, eventos, UTMs) e backend (bump e upsell)
 Próxima ação única:
 ```
 
@@ -333,7 +331,6 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 **Varredura de resíduos** (na copy, no HTML e no prompt de implementação; as tabelas de controle ficam como estão): remova `<td`, `</tr>`, "status", "versão", "changelog", "demo", "placeholder", "lorem", "a confirmar", "em definição", "Made with", o nome antigo da oferta e qualquer `href="#"` ou URL vazia no lugar de link real. Os únicos marcadores permitidos na copy são `[PROVA A INSERIR]` e, nas tabelas, `NÃO INFORMADO` e `NÃO VERIFICADO`.
 
 ## 8. Limites e riscos
-- **Compliance é do jurídico interno.** Nenhum aviso legal ou ressalva dentro da copy. O selo "Publicidade" do advertorial e o consentimento da captura são parte do design, não aviso. Riscos vão numa seção "Riscos" de até 5 linhas, separada; a revisão completa é a missão `compliance/revisao-de-compliance`.
 - **Limites reais:** não inventar depoimento, número, contador, escassez ou selo; não imitar veículo de imprensa nem usar marca ou foto de pessoa real sem autorização; não clonar texto, imagem ou layout literal da referência; não enviar dados pessoais nem comprar para conferir checkout.
 - **Publicar, mudar preço e alterar checkout ativo** são decisões do usuário.
 - O que não puder ser feito vai para "Não executado e por quê", em até 5 linhas.

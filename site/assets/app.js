@@ -198,11 +198,18 @@
   }
   function selo(texto, extra = '') { return `<span class="selo ${extra}"><span>${esc(texto)}</span></span>`; }
 
+  function faixaPreco(it) {
+    const pr = norm((it.site || {}).pricing || '');
+    if (!pr || /descontinuad/.test(pr)) return '';
+    if (/freemium|plano gratis|gratis \+|tem gratis|free tier|teste gratis/.test(pr)) return /^teste gratis/.test(pr) ? 'pago' : 'freemium';
+    if (/^gratis|^gratuito|^free\b|open source|codigo aberto/.test(pr)) return 'gratis';
+    return 'pago';
+  }
   function card(it) {
     const c = catInfo(it.category);
     const tags = (it.tags || []).slice(0, 3).map((t) => `<span class="tag-x">${esc(t)}</span>`).join('');
     return `<article class="card ${it.featured ? 'destaque' : ''}">
-      <div class="topo-card">${it.level === 'mestre' ? selo('Prompt mestre', 'cheio brilho') : selo(tipo(it.type).singular, it.featured ? 'cheio' : 'cinza')}${seloStatus(it)}<span class="cat">${esc(c.label)}</span></div>
+      <div class="topo-card">${it.level === 'mestre' ? selo('Prompt mestre', 'cheio brilho') : selo(tipo(it.type).singular, it.featured ? 'cheio' : 'cinza')}${seloStatus(it)}${it.type === 'sites' && faixaPreco(it) === 'gratis' ? selo('Grátis', 'status-testado') : ''}<span class="cat">${esc(c.label)}</span></div>
       ${it.level === 'mestre' && (it.etapas || it.tempo) ? `<div class="meta-mestre">${it.etapas ? `<span><b>${it.etapas}</b> etapas</span>` : ''}${it.tempo ? `<span>${esc(it.tempo)}</span>` : ''}${(it.variables || []).length ? `<span><b>${it.variables.length}</b> insumos</span>` : ''}</div>` : ''}
       <h3 class="card-t"><a href="${urlItem(it)}">${esc(it.title)}</a></h3>
       <p class="desc">${esc(it.description || 'Sem descrição.')}</p>
@@ -449,7 +456,6 @@
     ['Tráfego e tracking', ['trafego', 'analytics'], 'Campanhas, métricas, atribuição e escala.'],
     ['Pós-venda', ['vendas', 'email-whatsapp'], 'Recuperação, upsell, retenção e relacionamento.'],
     ['Produto', ['produto', 'documentos'], 'Entregáveis, bônus e materiais.'],
-    ['Compliance', ['compliance'], 'Claims, políticas de anúncio e versão segura antes de publicar.'],
   ];
   const ORDEM_TIPO = ['prompts', 'frameworks', 'skills', 'agents', 'commands', 'mcps', 'templates', 'sites'];
   function paginaTrilha() {
@@ -783,6 +789,43 @@
   }
 
   // ---------------------------------------------------------------- páginas
+  // ---------------------------------------------------------------- em alta
+  const emAlta = () => (S.cat && S.cat.emAlta && S.cat.emAlta.tendencias) || [];
+  function tendenciaCard(t) {
+    const n = (t.itens || []).filter((id) => S.byId.has(id)).length;
+    return `<a class="kit jornada-card" href="#/em-alta?t=${encodeURIComponent(t.id)}">
+      <div style="display:flex;gap:8px;align-items:center">${selo('Em alta', 'cheio brilho')}${t.segmento ? `<span class="mono muted" style="font-size:12px">${esc(t.segmento)}</span>` : ''}</div>
+      <span class="ic-grande" aria-hidden="true">${esc(t.icone || '▲')}</span>
+      <h3 class="h3">${esc(t.titulo)}</h3>
+      <p>${esc(t.resumo || '')}</p>
+      ${n ? `<span class="mono muted" style="font-size:12px">${n} ${n === 1 ? 'item' : 'itens'} para usar</span>` : ''}
+    </a>`;
+  }
+  function paginaEmAlta() {
+    const ea = (S.cat && S.cat.emAlta) || {};
+    const ts = emAlta();
+    return `<section class="hero" style="padding-bottom:10px">${TRI}<div class="wrap">
+        <span class="colchete">Em alta</span>
+        <h1 class="titulo" style="font-size:clamp(40px,6vw,76px)">O que está <em>em alta</em><br>no digital</h1>
+        <p class="lead">Os assuntos que o mercado mais está buscando e testando agora, e o que usar da Central em cada um.${ea.atualizadoEm ? ` Atualizado em ${fmtData(ea.atualizadoEm)}.` : ''}</p>
+        ${ts.length ? `<div class="chips-cat quebra" style="display:flex;flex-wrap:wrap;margin-top:18px">${ts.map((t) => `<a href="#" data-ancora="t-${esc(t.id)}">${esc(t.icone || '▲')} ${esc(t.titulo)}</a>`).join('')}</div>` : ''}
+      </div></section>
+      <div class="wrap" style="position:relative;z-index:1;padding-bottom:40px">
+        ${ts.length ? ts.map((t, n) => {
+          const itens = (t.itens || []).map((id) => S.byId.get(id)).filter(Boolean);
+          const fontes = (t.fontes || []).map(urlSegura).filter(Boolean);
+          return `<section class="tendencia" id="t-${esc(t.id)}">
+            <div class="cab"><div><span class="colchete">#${n + 1}${t.segmento ? ' · ' + esc(t.segmento) : ''}</span><h2 class="h2">${esc(t.titulo)}</h2>
+              <p>${esc(t.resumo || '')}</p>
+              ${t.porque ? `<p class="nota"><b>Por que agora:</b> ${esc(t.porque)}</p>` : ''}
+              ${t.comoUsar ? `<p class="nota"><b>Como usar a Central:</b> ${esc(t.comoUsar)}</p>` : ''}</div></div>
+            ${itens.length ? `<div class="grid">${itens.map(card).join('')}</div>` : ''}
+            ${fontes.length ? `<p class="nota fontes-t">Fontes: ${fontes.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>`).join(' · ')}</p>` : ''}
+          </section>`;
+        }).join('') : '<div class="vazio"><p class="h3">Nada por aqui ainda</p></div>'}
+      </div>${ctaBloco('Quer ver isso <em>funcionando</em>?')}`;
+  }
+
   function paginaInicio() {
     const h = hub();
     const tipos = (S.cat.types || []).filter((t) => t.count > 0);
@@ -821,6 +864,13 @@
         ${blocoCmd(`${pyCmd()} --search "meta ads"`)}
       </div>
     </div></section>
+
+    ${emAlta().length ? `<section class="bloco"><div class="wrap">
+      <div class="cab"><div><span class="colchete">Em alta agora</span><h2 class="h2">O que o mercado <em>está buscando</em></h2>
+        <p>Os assuntos mais quentes do digital e o que usar da Central em cada um.</p></div>
+        <a class="btn vermelho" href="#/em-alta">Ver tudo em alta</a></div>
+      <div class="grid kits">${emAlta().slice(0, 6).map(tendenciaCard).join('')}</div>
+    </div></section>` : ''}
 
     ${jornadas().length ? `<section class="bloco"><div class="wrap">
       <div class="cab"><div><span class="colchete">Comece aqui</span><h2 class="h2">Qual é o seu <em>objetivo</em>?</h2>
@@ -923,6 +973,8 @@
     const opcoes = (fn) => [...new Set(base.map(fn).filter(Boolean))].sort();
     const filtrosRepo = tipoSel === 'repos' ? { sub: opcoes((i) => i.subcategoria), mac: opcoes((i) => doRepo(i, 'Roda no Mac')), com: opcoes((i) => doRepo(i, 'Uso comercial')) } : null;
     if (filtrosRepo) base = base.filter((i) => (!subSel || i.subcategoria === subSel) && (!macSel || doRepo(i, 'Roda no Mac') === macSel) && (!comSel || doRepo(i, 'Uso comercial') === comSel));
+    const precoSel = p.get('preco') || '';
+    if (tipoSel === 'sites' && precoSel) base = base.filter((i) => faixaPreco(i) === precoSel);
     let lista = q ? buscar(q, base) : ordenar(base, ordem);
     if (q && ordem !== 'destaque') lista = ordenar(lista, ordem);
     const link = (o) => {
@@ -959,6 +1011,7 @@
           ${filtrosRepo ? `<select data-param="sub" aria-label="Subcategoria"><option value="">Toda subcategoria</option>${filtrosRepo.sub.map((v) => `<option ${v === subSel ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
             <select data-param="mac" aria-label="Roda no Mac"><option value="">Mac: qualquer</option>${filtrosRepo.mac.map((v) => `<option value="${esc(v)}" ${v === macSel ? 'selected' : ''}>Mac: ${esc(v)}</option>`).join('')}</select>
             <select data-param="com" aria-label="Uso comercial"><option value="">Comercial: qualquer</option>${filtrosRepo.com.map((v) => `<option value="${esc(v)}" ${v === comSel ? 'selected' : ''}>Comercial: ${esc(v)}</option>`).join('')}</select>` : ''}
+          ${tipoSel === 'sites' ? `<select data-param="preco" aria-label="Preço"><option value="">Preço: qualquer</option>${[['gratis', 'Grátis'], ['freemium', 'Tem plano grátis'], ['pago', 'Pago']].map(([v, l]) => `<option value="${v}" ${v === precoSel ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}
         </div>
         <div class="resultados"><p class="resumo">${lista.length} resultado${lista.length === 1 ? '' : 's'}${q ? ` para “${esc(q)}”` : ''}</p>
         ${lista.length ? `<div class="grid" id="gridItens">${lista.slice(0, S.limite).map(card).join('')}</div>
@@ -1345,6 +1398,8 @@
       html = paginaKits(); ativo = 'kits';
     } else if (caminho === '/como-usar') {
       html = paginaDocs(); ativo = 'como-usar';
+    } else if (caminho === '/em-alta') {
+      html = paginaEmAlta(); ativo = 'em-alta';
     } else if (caminho === '/stack') {
       // link de stack de outra pessoa: pergunta antes de mexer na stack de quem abriu
       const novos = (p.get('ids') || '').split(',').filter((id) => S.byId.has(id) && !S.stack.includes(id));
@@ -1428,6 +1483,9 @@
     const mb = $('#maisBtn');
     if (mb) mb.addEventListener('click', () => { S.limite += 60; rota({ manter: '.filtros' }); });
     $$('[data-ancora]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const el = document.getElementById(a.dataset.ancora); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    if (caminho === '/em-alta' && p.get('t')) {
+      setTimeout(() => { const el = document.getElementById('t-' + p.get('t')); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+    }
   }
 
   // ---------------------------------------------------------------- paleta ⌘K

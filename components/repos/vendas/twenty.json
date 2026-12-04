@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/twentyhq/twenty",
+  "title": "Twenty",
+  "description": "Twenty: CRM de código aberto, alternativa ao Salesforce e ao HubSpot.",
+  "stars": 61886,
+  "language": "TypeScript",
+  "license": "Other",
+  "homepage": "https://twenty.com",
+  "updatedAt": "2026-12-04T15:56:29Z",
+  "tags": [
+    "crm",
+    "vendas",
+    "crm-system",
+    "customer",
+    "good-first-issue",
+    "graphql",
+    "hacktoberfest",
+    "javascript",
+    "marketing",
+    "monorepo",
+    "nestjs",
+    "open-source",
+    "postgresql",
+    "react",
+    "reactjs",
+    "sales",
+    "typescript",
+    "web"
+  ]
+}

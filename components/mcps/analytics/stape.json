@@ -1,0 +1,13 @@
+{
+  "description": "Gerencia a hospedagem de GTM server-side e o gateway de API de Conversões da Stape pelo Claude. Precisa da chave de API da Stape.",
+  "mcpServers": {
+    "stape": {
+      "description": "Gerencia a hospedagem de GTM server-side e o gateway de API de Conversões da Stape pelo Claude. Precisa da chave de API da Stape.",
+      "type": "http",
+      "url": "https://mcp.stape.io/mcp",
+      "headers": {
+        "Authorization": "YOUR_STAPE_API_KEY"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "gitroomhq/postiz-app",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/gitroomhq/postiz-app"
+  },
+  "author": "gitroomhq",
+  "addedAt": "2026-12-04"
+}

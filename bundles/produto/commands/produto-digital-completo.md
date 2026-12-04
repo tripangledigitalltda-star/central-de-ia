@@ -282,7 +282,7 @@ Claims e provas pendentes: <linhas AJUSTAR COPY da matriz>
 Riscos e restrições:
 Métrica principal: acesso em 48 h e primeira vitória concluída
 Portão de aprovação: pendente: revisão do operador e do especialista
-Próximo agente: <vendas/esteira-e-pos-venda | compliance/revisao-de-compliance>
+Próximo agente: <vendas/esteira-e-pos-venda | funil/pagina-advertorial-e-quiz>
 Próxima ação única:
 ```
 Destino ([destino]): Google Docs com uma guia por material; Notion com uma página por módulo e subpáginas por material; .md ou HTML único na ordem de uso; PDF diagramado com capa e sumário. Texto limpo, sem `#` ou `*` soltos quando o destino for Docs ou Notion.

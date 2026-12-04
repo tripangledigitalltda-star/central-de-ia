@@ -1,6 +1,6 @@
 ---
 name: central-trip-angle
-description: Busca e instala componentes da Central de IA Trip Angle (prompts, skills, agentes, frameworks, comandos, MCPs, hooks, plugins e kits para o mercado digital). Use quando o usuário pedir um prompt, skill, agente ou MCP para uma tarefa de marketing digital (espionagem, avatar, oferta, copy, VSL, criativos, formatos, funil, tráfego, pós-venda, compliance), quiser saber "o que existe na central" ou pedir para instalar algo dela.
+description: Busca e instala componentes da Central de IA Trip Angle (prompts, skills, agentes, frameworks, comandos, MCPs, hooks, plugins e kits para o mercado digital). Use quando o usuário pedir um prompt, skill, agente ou MCP para uma tarefa de marketing digital (espionagem, avatar, oferta, copy, VSL, criativos, formatos, funil, tráfego, pós-venda), quiser saber "o que existe na central" ou pedir para instalar algo dela.
 ---
 
 # Central de IA Trip Angle
@@ -20,7 +20,7 @@ Cada item tem `id` (`tipo/categoria/nome`), `title`, `description`, `tags`, `cat
 
 ## Como responder
 
-1. Entenda a tarefa e a etapa (pesquisa, avatar e oferta, copy, criativos, formatos, funil, tráfego, pós-venda, produto, compliance).
+1. Entenda a tarefa e a etapa (pesquisa, avatar e oferta, copy, criativos, formatos, funil, tráfego, pós-venda, produto).
 2. Leia `llms.txt` ou o JSON do tipo certo com WebFetch e escolha de 1 a 5 itens que resolvem a tarefa. Prefira prompts e frameworks para tarefas pontuais e skills ou agentes para trabalho recorrente.
 3. Mostre ao usuário: título, o que entrega, o que ele precisa ter em mãos (as `variables` do prompt) e o link `<site>/#/item/<id>`.
 4. Para usar um prompt agora, baixe o arquivo, troque cada `{{variavel}}` pelos dados do usuário (pergunte o que faltar) e execute a tarefa.

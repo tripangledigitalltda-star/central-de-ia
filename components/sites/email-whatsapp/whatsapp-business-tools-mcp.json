@@ -1,0 +1,11 @@
+{
+  "url": "https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp",
+  "title": "WhatsApp Business Tools MCP (oficial)",
+  "description": "MCP oficial da Meta para configurar conta, números, modelos de mensagem e webhooks do WhatsApp Business pelo Claude. Não é caixa de entrada. Beta com liberação gradual.",
+  "tags": [
+    "mcp",
+    "whatsapp",
+    "oficial"
+  ],
+  "pricing": "grátis (beta)"
+}

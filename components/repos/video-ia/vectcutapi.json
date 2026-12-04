@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/sun-guannan/VectCutAPI",
+  "title": "VectCutAPI",
+  "description": "VectCutAPI: API e MCP comunitários que montam rascunhos editáveis do CapCut (Jianying) por código: cortes, legendas, efeitos e transições.",
+  "stars": 2413,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": null,
+  "updatedAt": "2026-12-01T09:52:16Z",
+  "tags": [
+    "capcut",
+    "edição",
+    "mcp",
+    "automação"
+  ]
+}

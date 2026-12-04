@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/OpenCut-app/OpenCut",
+  "title": "OpenCut",
+  "description": "OpenCut: editor de vídeo grátis e de código aberto, alternativa ao CapCut, roda no navegador.",
+  "stars": 99858,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://opencut.app",
+  "updatedAt": "2026-09-24T09:24:44Z",
+  "tags": [
+    "edição",
+    "editor",
+    "grátis",
+    "capcut",
+    "oss",
+    "videoeditor"
+  ]
+}

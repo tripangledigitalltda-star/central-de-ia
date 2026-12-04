@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "chatwoot/chatwoot",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/chatwoot/chatwoot"
+  },
+  "author": "chatwoot",
+  "addedAt": "2026-12-04"
+}

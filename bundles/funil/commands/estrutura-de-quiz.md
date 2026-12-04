@@ -1,5 +1,5 @@
 ---
-description: "Desenha o quiz completo com 10 a 14 perguntas que mudam o resultado, telas de reforço, captura opcional com consentimento, loading que usa as respostas, resultado por perfil com plano fechado e preço só no fim, mais métricas por tela e a configuração pronta para implementar."
+description: "Desenha o quiz completo com 10 a 14 perguntas que mudam o resultado, telas de reforço, captura opcional, loading que usa as respostas, resultado por perfil com plano fechado e preço só no fim, mais métricas por tela e a configuração pronta para implementar."
 argument-hint: "[oferta] [avatar] [objetivo_do_quiz] [perfis] [para_onde_leva] [perguntas_quiz] [captura] [duracao_do_plano] [saida] [tom] [contexto_da_oferta] [mercado_idioma] [destino]"
 ---
 
@@ -54,7 +54,7 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 | Efeito | 100% mudam perfil, plano, texto ou segmentação | coluna "o que muda" sem vazio |
 | Perfis | 3 ou 4, todos alcançáveis | simulação de caminhos |
 | Preço | só depois do resultado | posição no mapa de telas |
-| Captura | conforme [captura], com consentimento | texto da tela |
+| Captura | conforme [captura], só os campos usados | texto da tela |
 | Prova | 0 número sem fonte | reforços com fonte ou `[PROVA A INSERIR]` |
 
 3. Se faltar a oferta ou o avatar, pergunte só isso, num bloco, e pare.
@@ -84,12 +84,12 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 
 ### Etapa 3 · Reforços, captura e loading
 1. **2 ou 3 telas de reforço** entre blocos: explicação curta do mecanismo, acolhimento ("isso é mais comum do que parece") ou dado com fonte. Sem fonte, troque o dado por explicação ou marque `[PROVA A INSERIR]`.
-2. **Captura** (se [captura] for sim): depois de entregar valor e antes do resultado; só os campos que serão usados; consentimento claro e link de privacidade. Não peça dado de saúde, religião ou orientação sem necessidade real.
+2. **Captura** (se [captura] for sim): depois de entregar valor e antes do resultado; só os campos que serão usados.
 3. **Loading** de 3 a 5 s, listando as variáveis que de fato entram no resultado ("cruzando sua rotina, seu objetivo e o que você já tentou").
 
 ### Etapa 4 · Resultados e ponte para a oferta
 1. Um resultado por perfil: título pela situação, diagnóstico em linguagem simples que cita pelo menos 3 respostas da pessoa, o mecanismo em 2 frases e o plano de [duracao_do_plano] com o que acontece em cada fase.
-2. Projeção plausível: nada de número de resultado que a oferta não prova. Em saúde, fale de perfil e hábitos, não de doença.
+2. Projeção plausível: nada de número de resultado que a oferta não prova.
 3. Ponte: "o seu plano está pronto" → oferta em [para_onde_leva], com os planos lado a lado, o do meio em destaque quando houver 3, preços exatamente como em [oferta].
 
 **Saída:** um bloco por perfil com título, diagnóstico, plano, ponte e CTA, mais o mapa de telas: `Entrada → Bloco 1 → Reforço → ... → Captura → Loading → Resultado → Oferta`.
@@ -124,7 +124,7 @@ Etapa concluída: estrutura de quiz
 Artefatos: mapa de telas, perguntas e lógica, resultados, configuração
 Provas pendentes: lista dos marcadores
 Eventos a configurar: início, conclusão, captura, clique no resultado
-Próximo prompt: funil/pagina-advertorial-e-quiz (página da oferta e implementação) ou compliance/revisao-de-compliance
+Próximo prompt: funil/pagina-advertorial-e-quiz (página da oferta e implementação) ou trafego/campanha-meta-ads
 Próxima ação única:
 ```
 
@@ -136,12 +136,10 @@ Próxima ação única:
 - [ ] Loading só com uso real das respostas.
 - [ ] Resultado cita pelo menos 3 respostas e recomenda plano fechado.
 - [ ] Preço só depois do resultado, idêntico à oferta.
-- [ ] Captura com consentimento e só os dados usados.
+- [ ] Captura só com os dados usados.
 - [ ] Nenhum dado sem fonte e nenhuma projeção além do que a oferta prova.
 Status por item: CONCLUÍDO, PARCIAL ou BLOQUEADO. Varredura: remova "status", "versão", "a confirmar", "lorem" e notas de processo.
 
 ## 8. Limites e riscos
-- Sem aviso legal dentro das telas. O consentimento da captura é parte do design. Riscos vão numa seção de até 5 linhas, separada.
-- O quiz não faz diagnóstico médico, psicológico, nutricional ou financeiro: fala de perfil, hábitos e situação.
-- LGPD: peça só o dado que vai usar e diga para quê.
+- Na captura, peça só o dado que vai usar e diga para quê.
 - O que não puder fazer vai para "Não executado e por quê".

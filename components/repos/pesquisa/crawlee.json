@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/apify/crawlee",
+  "title": "Crawlee (Apify)",
+  "description": "Crawlee (Apify): biblioteca de raspagem e automação de navegador para coletar dados em escala.",
+  "stars": 26665,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://crawlee.dev",
+  "updatedAt": "2026-12-04T14:27:49Z",
+  "tags": [
+    "scraping",
+    "crawler",
+    "apify",
+    "automation",
+    "crawling",
+    "headless",
+    "headless-chrome",
+    "javascript",
+    "nodejs",
+    "npm",
+    "playwright",
+    "puppeteer",
+    "scraper",
+    "typescript",
+    "web-crawler",
+    "web-crawling",
+    "web-scraping"
+  ]
+}

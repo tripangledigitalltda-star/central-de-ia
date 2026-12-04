@@ -95,7 +95,7 @@ Saída:
    - último: CTA coerente com {{objetivo}}.
 2. Cada slide do meio termina com algo que puxa o próximo (pergunta, número, "mas tem um detalhe").
 3. Dado ou estatística só de {{fontes}}, com a fonte no rodapé do slide; sem fonte, troque por exemplo prático.
-4. Com {{contexto_da_oferta}}, o CTA de venda ou lead leva ao mecanismo da oferta, sem prometer resultado garantido.
+4. Com {{contexto_da_oferta}}, o CTA de venda ou lead leva ao mecanismo da oferta.
 
 Saída:
 
@@ -139,7 +139,6 @@ Handoff em 3 linhas: capa escolhida e alternativas · métrica principal (salvam
 Status por item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO. Varredura: remova "placeholder", "lorem", "a confirmar" e comentários sobre o processo.
 
 ## 8. Limites e riscos
-- Sem promessa de resultado garantido; o que precisar de prova fica [PROVA A INSERIR].
+- O que precisar de prova fica [PROVA A INSERIR].
 - Dado sem fonte não entra; print de terceiro só com o conteúdo público e sem expor pessoas.
 - Imagem de banco ou de IA sem marca nem rosto de pessoa real sem autorização.
-- Compliance é do jurídico interno; riscos em até 5 linhas no fim.

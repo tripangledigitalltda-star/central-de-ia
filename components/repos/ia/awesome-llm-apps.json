@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "title": "Awesome LLM Apps",
+  "description": "Coleção de apps e agentes de IA prontos para estudar e adaptar, inclusive de marketing e vendas.",
+  "stars": 146861,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://www.theunwindai.com",
+  "updatedAt": "2026-12-04T07:23:31Z",
+  "tags": [
+    "agentes",
+    "exemplos",
+    "ia",
+    "agents",
+    "llms",
+    "python",
+    "rag"
+  ]
+}

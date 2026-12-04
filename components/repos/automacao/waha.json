@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/devlikeapro/waha",
+  "title": "WAHA",
+  "description": "WAHA: API HTTP de WhatsApp para integrar com n8n e agentes. Não é oficial da Meta: risco de banimento do número.",
+  "stars": 8006,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://waha.devlike.pro/",
+  "updatedAt": "2026-12-02T08:44:48Z",
+  "tags": [
+    "whatsapp",
+    "api",
+    "automação",
+    "ai-bot",
+    "bot",
+    "http-api",
+    "mcp",
+    "mcp-server",
+    "mcp-whatsapp",
+    "python-bot",
+    "whatsapp-api",
+    "whatsapp-automation",
+    "whatsapp-bot",
+    "whatsapp-chat",
+    "whatsapp-mcp",
+    "whatsapp-web",
+    "whatsapp-web-api"
+  ]
+}

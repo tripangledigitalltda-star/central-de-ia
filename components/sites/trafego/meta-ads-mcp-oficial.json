@@ -1,0 +1,11 @@
+{
+  "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview",
+  "title": "Meta Ads MCP (oficial)",
+  "description": "Servidor MCP oficial da Meta para ler relatórios e criar ou editar campanhas pelo Claude. Precisa de um app da Meta com a permissão ads_mcp_management. No Claude Code: claude mcp add --transport http --client-id SEU_APP_ID meta-ads https://mcp.facebook.com/ads. Não dá acesso à Biblioteca de Anúncios. Dê permissão de escrita só se você revisar cada ação.",
+  "tags": [
+    "mcp",
+    "meta ads",
+    "oficial"
+  ],
+  "pricing": "grátis (beta)"
+}

@@ -135,5 +135,5 @@ Status por requisito: CONCLUÍDO, PARCIAL ou BLOQUEADO, com o motivo.
 ## 8. Limites e riscos
 - Não infla carga horária para parecer mais valioso: mais curto e completo vence mais longo e confuso.
 - Conteúdo original; método de terceiro explicado com palavras próprias e crédito ao autor.
-- Em saúde, nutrição, finanças e jurídico, indique onde o conteúdo precisa de profissional habilitado revisando e onde o produto leva aviso educativo (no produto, não nos anúncios).
+- Em saúde, nutrição e finanças, indique onde o conteúdo precisa de especialista revisando e onde o produto leva aviso educativo (no produto, não nos anúncios).
 - **Riscos** (até 5 linhas): promessa maior que o produto gera reembolso; primeira vitória demorada derruba o acesso; bônus de volume dilui a percepção de valor.

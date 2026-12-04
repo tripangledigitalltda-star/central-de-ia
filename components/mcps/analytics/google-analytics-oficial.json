@@ -1,0 +1,17 @@
+{
+  "description": "MCP oficial do Google para ler o GA4 pelo Claude: relatórios, tempo real e configuração da propriedade. Precisa do pipx e de uma credencial do Google Cloud com acesso de leitura ao Analytics.",
+  "mcpServers": {
+    "analytics-mcp": {
+      "description": "MCP oficial do Google para ler o GA4 pelo Claude: relatórios, tempo real e configuração da propriedade. Precisa do pipx e de uma credencial do Google Cloud com acesso de leitura ao Analytics.",
+      "command": "pipx",
+      "args": [
+        "run",
+        "analytics-mcp"
+      ],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/credentials.json",
+        "GOOGLE_CLOUD_PROJECT": "YOUR_PROJECT_ID"
+      }
+    }
+  }
+}

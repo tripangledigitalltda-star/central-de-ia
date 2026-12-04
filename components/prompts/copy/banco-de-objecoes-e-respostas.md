@@ -13,7 +13,7 @@ variables:
   banco_existente: "[opcional] Modo ampliar: banco atual colado ou em CSV"
   quantidade: "[padrão = 14 objeções, as 2 mais frequentes de cada classe] Tamanho do banco"
   canais: "[padrão = página, VSL, FAQ, e-mail e DM] Canais para os quais escrever as respostas"
-  tom: "[padrão = firme e acolhedor, duro com a objeção e nunca com a pessoa, sem promessa de ganho garantido] Tom das respostas"
+  tom: "[padrão = firme e acolhedor, duro com a objeção e nunca com a pessoa] Tom das respostas"
   contexto_da_oferta: "[opcional] Bloco gerado pelo prompt estrategia/contexto-da-oferta"
   anexos: "[opcional] Lista do que foi enviado junto (exports, prints, transcrições)"
   mercado_idioma: "[padrão = Brasil, português] Mercado e idioma das respostas"
@@ -21,7 +21,7 @@ variables:
   saida: "[padrão = executar aqui] Executar aqui ou gerar prompt completo para outra IA escrever as respostas"
 tools: [claude, chatgpt, gemini]
 output: Inventário da amostra + objeções contadas nas 7 classes + objeção raiz + resposta-mestra + versões para página, VSL, FAQ, e-mail e DM + mapa de tratamento no funil + handoff
-next: [copy/vsl-do-zero, funil/pagina-advertorial-e-quiz, email-whatsapp/recuperacao-de-carrinho-whatsapp, compliance/revisao-de-compliance]
+next: [copy/vsl-do-zero, funil/pagina-advertorial-e-quiz, email-whatsapp/recuperacao-de-carrinho-whatsapp]
 tags: [objeções, faq, copy, funil, dm, e-mail, módulo]
 author: Trip Angle
 ---
@@ -38,7 +38,7 @@ Profissional × amador:
 
 ## 2. Modo de execução
 - Execução única: inventariar → extrair → classificar → responder → adaptar por canal → mapear no funil → revisar. Dúvidas só na pré-checagem, num bloco. Depois, lacuna vira `[PREMISSA]`. Sem rascunho nem teoria de objeções na saída; tabelas no lugar de prosa; texto corrido só nas respostas.
-- **Entregar:** banco classificado, respostas prontas por canal e mapa do funil. **Não entregar:** lista genérica de "objeções comuns", resposta sem canal, roteiro de pressão nem resposta que promete resultado.
+- **Entregar:** banco classificado, respostas prontas por canal e mapa do funil. **Não entregar:** lista genérica de "objeções comuns", resposta sem canal nem roteiro de pressão.
 - Não repita o material recebido: cite pelo bloco e pelo número do comentário. Material enviado em partes: responda só "RECEBIDO X/N: aguardando" até "ENVIO CONCLUÍDO".
 - Se a resposta acabar, pare no fim de uma etapa com `ESTADO ATUAL / PRÓXIMA AÇÃO` e retome com CONTINUAR.
 - Saída alternativa: se {{saida}} pedir prompt para outra IA, execute aqui as Etapas 1 e 2 e entregue o prompt com o banco classificado travado e a cláusula "altere só a redação das respostas; preserve classes, provas, limites de tamanho e mapa do funil".
@@ -60,7 +60,7 @@ Profissional × amador:
 **Quantidade e critérios**
 - Tamanho do banco: {{quantidade}} (padrão: 14 objeções, as 2 mais frequentes de cada classe)
 - Canais: {{canais}} (padrão: página, VSL, FAQ, e-mail e DM)
-- Tom: {{tom}} (padrão: firme e acolhedor, duro com a objeção e nunca com a pessoa, sem promessa de ganho garantido)
+- Tom: {{tom}} (padrão: firme e acolhedor, duro com a objeção e nunca com a pessoa)
 
 **Mercado e entrega**
 - Mercado e idioma: {{mercado_idioma}} (padrão: Brasil, português)
@@ -132,7 +132,7 @@ Checkpoint interno: as 7 classes estão representadas; toda objeção de preço 
 Objetivo: um argumento por objeção, que depois se adapta a cada canal.
 1. Quatro movimentos: acolher (valida o sentimento sem concordar com a conclusão) → reenquadrar (troca o critério da decisão) → provar (prova de {{oferta}} ou `[PROVA A INSERIR: tipo]`) → conduzir (um próximo passo).
 2. Responda à classe raiz, não só à dita.
-3. Proibido: minimizar ("é baratinho"), culpar ("quem quer dá um jeito"), escassez falsa, promessa de resultado e comparação com concorrente pelo nome.
+3. Proibido: minimizar ("é baratinho"), culpar ("quem quer dá um jeito") e escassez falsa.
 4. Preço, parcelas, garantia e bônus exatamente como em {{oferta}}.
 
 Saída:
@@ -213,6 +213,6 @@ Próxima ação única:
 Status por item: CONCLUÍDO, PARCIAL (com o número real) ou BLOQUEADO (com o que destrava). Varredura: remova "status", "versão", "a confirmar", "placeholder", asterisco nas DMs e notas de processo dentro das respostas.
 
 ## 8. Limites e riscos
-- Sem aviso legal dentro das respostas, e também sem escassez falsa, pressão, ataque a concorrente pelo nome ou resultado garantido. Claims fortes vão para "Riscos" (até 5 linhas) com versão segura; a revisão completa é `compliance/revisao-de-compliance`.
-- Frase do público é pesquisa, nunca depoimento sem autorização. LGPD: nada de nome, perfil ou dado pessoal no resultado.
+- Sem escassez falsa nem pressão nas respostas; o que depende de prova que a oferta não tem fica marcado `[PROVA A INSERIR]`, nunca inventado.
+- Frase do público é pesquisa, nunca depoimento sem autorização. Nada de nome, perfil ou dado pessoal no resultado.
 - Não executado e por quê: o que ficou de fora, em até 5 linhas.

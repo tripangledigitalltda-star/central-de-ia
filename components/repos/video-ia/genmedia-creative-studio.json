@@ -1,0 +1,24 @@
+{
+  "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio",
+  "title": "GenMedia Creative Studio (Google Cloud)",
+  "description": "GenMedia Creative Studio (Google Cloud): estúdio e servidores MCP para Veo, Gemini Omni, Nano Banana, Imagen, Lyria (música) e Chirp (voz). Gera vídeo, imagem e áudio de anúncio a partir do Claude.",
+  "stars": 1244,
+  "language": "Jupyter Notebook",
+  "license": "Apache-2.0",
+  "homepage": "https://googlecloudplatform.github.io/genmedia-creative-studio/",
+  "updatedAt": "2026-11-28T20:20:46Z",
+  "tags": [
+    "mcp",
+    "veo",
+    "nano-banana",
+    "vídeo",
+    "imagem",
+    "chirp",
+    "gemini",
+    "gemini-omni",
+    "gemini-tts",
+    "google-cloud",
+    "lyria",
+    "vertex-ai"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://www.similarweb.com",
+  "title": "Similarweb",
+  "description": "Estimativa de tráfego, canais e palavras-chave de sites concorrentes. Tem MCP oficial no plano com API.",
+  "tags": [
+    "tráfego",
+    "concorrência",
+    "mcp"
+  ],
+  "pricing": "freemium: busca grátis limitada"
+}

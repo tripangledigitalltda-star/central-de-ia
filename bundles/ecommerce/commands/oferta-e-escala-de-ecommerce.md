@@ -165,8 +165,8 @@ Checkpoint: no máximo 3 toques por situação, cada um com motivo diferente; co
 Objetivo: transformar o primeiro pedido em cliente que volta.
 1. Régua transacional: confirmação do pedido com prazo · nota fiscal · postagem com rastreio · saiu para entrega · entregue com como usar · pedido de avaliação com foto de 5 a 7 dias após a entrega · cuidados e uso aos 10 dias · complementar aos 20 dias · reativação aos 60 e 90 dias.
 2. Recompra de consumível: lembrete em (duração média de uso − 7 dias), com o mesmo produto em 1 toque e kit de reposição.
-3. Assinatura (só para consumível com ciclo previsível e recurso real na plataforma): desconto da assinatura, frequência, aviso antes de cada cobrança, pular, pausar e cancelar pelo mesmo canal em que assinou. Regras de cobrança recorrente e cancelamento conferidas na fonte, com data.
-4. Problema de entrega ou troca: mensagem própria, com o caminho da troca e o prazo, sem esconder o direito de arrependimento.
+3. Assinatura (só para consumível com ciclo previsível e recurso real na plataforma): desconto da assinatura, frequência, aviso antes de cada cobrança, pular, pausar e cancelar pelo mesmo canal em que assinou. Recursos de cobrança recorrente e cancelamento conferidos na documentação da plataforma, com data.
+4. Problema de entrega ou troca: mensagem própria, com o caminho da troca e o prazo.
 
 Saída: `Código | Gatilho | Momento | Canal | Objetivo | Texto | CTA` + blocos copiáveis.
 Checkpoint: pedido de avaliação só depois da entrega; nenhuma mensagem de venda antes do rastreio.
@@ -250,9 +250,8 @@ Corrija o que falhar antes de entregar. Status por requisito: CONCLUÍDO, PARCIA
 - [ ] Varredura de resíduos: sem "placeholder", "a confirmar", "versão", tags HTML ou notas de processo; colchetes só em campos de personalização e em [PROVA A INSERIR].
 
 ## 8. Limites e riscos
-- Copy com força e sem aviso legal dentro das peças; revisão de claims em compliance/revisao-de-compliance.
 - Limites reais: nada de preço "de" nunca praticado, desconto, estoque ou prazo falsos; adicional nunca pré-marcado; recusa sempre visível; troca e reembolso nunca condicionados a aceitar outra oferta.
 - Contato só com opt-in e descadastro em toda mensagem; WhatsApp pela API oficial ou ferramenta autorizada.
 - Nada é publicado, nenhum cupom ou disparo é ativado e nenhum preço ao vivo muda sem "sim" do dono da loja.
-- Riscos (até 5 linhas): aceitações e conversões são metas até a plataforma confirmar; atribuição da plataforma de anúncios superestima; ruptura de estoque no meio da escala derruba a conta; regras de assinatura e de diferença de preço por meio de pagamento devem ser conferidas na fonte.
+- Riscos (até 5 linhas): aceitações e conversões são metas até a plataforma confirmar; atribuição da plataforma de anúncios superestima; ruptura de estoque no meio da escala derruba a conta; recursos de assinatura e de preço por meio de pagamento devem ser conferidos na plataforma.
 - O que não puder ser feito vai para "Não executado e por quê", com o que destrava.

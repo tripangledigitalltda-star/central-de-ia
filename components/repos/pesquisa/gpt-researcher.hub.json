@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "assafelovic/gpt-researcher",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/assafelovic/gpt-researcher"
+  },
+  "author": "assafelovic",
+  "addedAt": "2026-12-04"
+}

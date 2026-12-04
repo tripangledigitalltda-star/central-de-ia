@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Prompts mestres, skills, agentes, frameworks, MCPs, plugins e repositórios de IA para quem roda negócio digital: direct response, e-commerce, pesquisa de público, copy, criativos, vídeo e produto.",
-    "version": "1.20261115.1947"
+    "version": "1.20261204.1503"
   },
   "plugins": [
     {
       "name": "ta-analytics",
       "source": "./bundles/analytics",
-      "description": "Analytics & Tracking: 2 skills, 1 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Analytics & Tracking: 2 skills, 1 agentes, 0 comandos, 1 prompts, 1 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "analytics",
       "keywords": [
         "trip-angle",
@@ -20,21 +20,10 @@
       ]
     },
     {
-      "name": "ta-compliance",
-      "source": "./bundles/compliance",
-      "description": "Compliance & Jurídico: 0 skills, 1 agentes, 1 comandos, 1 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
-      "category": "compliance",
-      "keywords": [
-        "trip-angle",
-        "compliance"
-      ]
-    },
-    {
       "name": "ta-conteudo",
       "source": "./bundles/conteudo",
       "description": "Conteúdo & Social: 3 skills, 2 agentes, 3 comandos, 8 prompts, 1 frameworks da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "conteudo",
       "keywords": [
         "trip-angle",
@@ -44,8 +33,8 @@
     {
       "name": "ta-copy",
       "source": "./bundles/copy",
-      "description": "Copywriting: 3 skills, 0 agentes, 2 comandos, 9 prompts, 8 frameworks da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Copywriting: 3 skills, 0 agentes, 2 comandos, 10 prompts, 8 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "copy",
       "keywords": [
         "trip-angle",
@@ -55,8 +44,8 @@
     {
       "name": "ta-criativos",
       "source": "./bundles/criativos",
-      "description": "Criativos & Vídeo: 1 skills, 2 agentes, 0 comandos, 8 prompts, 2 frameworks da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Criativos & Vídeo: 1 skills, 2 agentes, 0 comandos, 12 prompts, 3 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "criativos",
       "keywords": [
         "trip-angle",
@@ -67,7 +56,7 @@
       "name": "ta-cro",
       "source": "./bundles/cro",
       "description": "CRO & Testes: 4 skills, 0 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "cro",
       "keywords": [
         "trip-angle",
@@ -78,7 +67,7 @@
       "name": "ta-design",
       "source": "./bundles/design",
       "description": "Design & Marca: 3 skills, 0 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "design",
       "keywords": [
         "trip-angle",
@@ -89,7 +78,7 @@
       "name": "ta-dev",
       "source": "./bundles/dev",
       "description": "Desenvolvimento Web: 3 skills, 0 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "dev",
       "keywords": [
         "trip-angle",
@@ -100,7 +89,7 @@
       "name": "ta-documentos",
       "source": "./bundles/documentos",
       "description": "Documentos: 1 skills, 0 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "documentos",
       "keywords": [
         "trip-angle",
@@ -111,7 +100,7 @@
       "name": "ta-ecommerce",
       "source": "./bundles/ecommerce",
       "description": "E-commerce & Loja: 0 skills, 0 agentes, 0 comandos, 5 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "ecommerce",
       "keywords": [
         "trip-angle",
@@ -121,8 +110,8 @@
     {
       "name": "ta-email-whatsapp",
       "source": "./bundles/email-whatsapp",
-      "description": "E-mail, WhatsApp & CRM: 1 skills, 1 agentes, 0 comandos, 1 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "E-mail, WhatsApp & CRM: 1 skills, 1 agentes, 0 comandos, 2 prompts da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "email-whatsapp",
       "keywords": [
         "trip-angle",
@@ -133,7 +122,7 @@
       "name": "ta-estrategia",
       "source": "./bundles/estrategia",
       "description": "Estratégia & Ofertas: 6 skills, 1 agentes, 0 comandos, 10 prompts, 2 frameworks da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "estrategia",
       "keywords": [
         "trip-angle",
@@ -143,8 +132,8 @@
     {
       "name": "ta-funil",
       "source": "./bundles/funil",
-      "description": "Funil & Páginas: 1 skills, 0 agentes, 0 comandos, 2 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Funil & Páginas: 1 skills, 0 agentes, 0 comandos, 3 prompts, 1 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "funil",
       "keywords": [
         "trip-angle",
@@ -154,8 +143,8 @@
     {
       "name": "ta-ia",
       "source": "./bundles/ia",
-      "description": "IA & Agentes: 3 skills, 0 agentes, 0 comandos, 2 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "IA & Agentes: 3 skills, 0 agentes, 0 comandos, 3 prompts, 2 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "ia",
       "keywords": [
         "trip-angle",
@@ -165,8 +154,8 @@
     {
       "name": "ta-pesquisa",
       "source": "./bundles/pesquisa",
-      "description": "Pesquisa & Espionagem: 4 skills, 3 agentes, 1 comandos, 7 prompts, 1 frameworks da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Pesquisa & Espionagem: 4 skills, 3 agentes, 1 comandos, 8 prompts, 1 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "pesquisa",
       "keywords": [
         "trip-angle",
@@ -176,8 +165,8 @@
     {
       "name": "ta-produtividade",
       "source": "./bundles/produtividade",
-      "description": "Produtividade & Claude Code: 1 skills, 0 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Produtividade & Claude Code: 1 skills, 0 agentes, 0 comandos, 4 frameworks da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "produtividade",
       "keywords": [
         "trip-angle",
@@ -188,7 +177,7 @@
       "name": "ta-produto",
       "source": "./bundles/produto",
       "description": "Produto & Entregáveis: 0 skills, 0 agentes, 0 comandos, 2 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "produto",
       "keywords": [
         "trip-angle",
@@ -198,8 +187,8 @@
     {
       "name": "ta-seo",
       "source": "./bundles/seo",
-      "description": "SEO & Busca: 2 skills, 3 agentes, 0 comandos da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "SEO & Busca: 2 skills, 3 agentes, 0 comandos, 1 prompts da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "seo",
       "keywords": [
         "trip-angle",
@@ -209,8 +198,8 @@
     {
       "name": "ta-trafego",
       "source": "./bundles/trafego",
-      "description": "Tráfego & Ads: 1 skills, 0 agentes, 1 comandos, 2 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "description": "Tráfego & Ads: 1 skills, 0 agentes, 1 comandos, 4 prompts da Central de IA Trip Angle.",
+      "version": "1.20261204.1503",
       "category": "trafego",
       "keywords": [
         "trip-angle",
@@ -221,7 +210,7 @@
       "name": "ta-vendas",
       "source": "./bundles/vendas",
       "description": "Vendas & Pós-venda: 2 skills, 1 agentes, 0 comandos, 2 prompts da Central de IA Trip Angle.",
-      "version": "1.20261115.1947",
+      "version": "1.20261204.1503",
       "category": "vendas",
       "keywords": [
         "trip-angle",

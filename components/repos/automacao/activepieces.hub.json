@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "activepieces/activepieces",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/activepieces/activepieces"
+  },
+  "author": "activepieces",
+  "addedAt": "2026-12-04"
+}

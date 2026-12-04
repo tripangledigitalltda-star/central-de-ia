@@ -1,0 +1,11 @@
+{
+  "url": "https://business-api.tiktok.com/portal/docs/how-to-connect-claude-to-tiktok-for-business-mcp-server/v1.3",
+  "title": "TikTok for Business MCP (oficial)",
+  "description": "MCP oficial do TikTok para Smart+, GMV Max, relatórios e catálogos. Login por OAuth, renovado a cada 30 dias.",
+  "tags": [
+    "mcp",
+    "tiktok ads",
+    "oficial"
+  ],
+  "pricing": "grátis"
+}

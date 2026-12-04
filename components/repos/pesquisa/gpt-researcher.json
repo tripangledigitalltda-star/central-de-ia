@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/assafelovic/gpt-researcher",
+  "title": "GPT Researcher",
+  "description": "GPT Researcher: agente de pesquisa profunda que lê dezenas de fontes e entrega relatório citado.",
+  "stars": 31063,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://gptr.dev",
+  "updatedAt": "2026-11-28T18:34:39Z",
+  "tags": [
+    "pesquisa",
+    "agente",
+    "relatório",
+    "agent",
+    "ai",
+    "automation",
+    "deepresearch",
+    "llms",
+    "mcp",
+    "mcp-server",
+    "python",
+    "research",
+    "search",
+    "webscraping"
+  ]
+}

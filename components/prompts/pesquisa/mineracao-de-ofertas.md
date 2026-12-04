@@ -3,7 +3,7 @@ title: Mineração de ofertas escaladas (prompt mestre)
 description: Minera na Biblioteca de Anúncios N ofertas de infoproduto por nicho e mercado, com corte de anúncios ativos contado por oferta, funil aberto até o checkout, gate de qualificação, score 0–100, confiança A–D, uma oferta por marca e links em texto puro, sem trocar nicho nem mercado para bater a meta.
 level: mestre
 stage: pesquisa
-etapas: 10
+etapas: 9
 tempo: 60-120 min
 variables:
   nichos: "[obrigatório] Nicho ou nichos em ordem de prioridade, com o que entra e o que fica fora (ex. renda extra simples e concreta, sem promessa milagrosa)"
@@ -106,7 +106,7 @@ Checkpoint interno: {{nichos}} vazio → uma única pergunta e espere. Qualquer 
 Objetivo: transformar cada semente em linguagem de busca com cara de produto.
 1. Para cada semente (transcrição, mecanismo, persona, headline, anunciante, oferta-raiz), extraia mecanismo → persona → dor, mais hook, ângulo e até 3 expressões literais.
 2. Sem sementes, derive do nicho: comece pelo estágio, não pelo nicho ("platô", "recaída", "voltou a engordar"); acrescente a manifestação concreta; acrescente a unidade de entrega (app, quiz, guia, cardápio, desafio, planilha, calculadora); depois pivote pela frase exata dos anúncios lidos.
-3. Mecanismo de anúncio é linguagem comercial, não fato: claim de saúde ou de renda entra como ALEGAÇÃO.
+3. Mecanismo de anúncio é linguagem comercial, não fato: promessa do anunciante entra como ALEGAÇÃO.
 
 Saída:
 | # | Semente | Mecanismo | Persona específica | Dor | Linguagem literal | Termos derivados |
@@ -212,7 +212,7 @@ Checkpoint interno: score não substitui o gate; nenhuma oferta reprovada aparec
 
 ### Etapa 9 · Fichas, padrões, sementes e gravação
 Objetivo: deixar a rodada pronta para o raio-x e para a próxima mineração.
-1. Card por oferta conforme {{profundidade}}. Só links: o bloco da seção 6. Card curto: anunciante, links, contagem datada, início mais antigo, funil, preço, promessa, mecanismo do problema e da solução, persona, prova declarada (não auditada), garantia, bump, sinais de escala, risco de compliance, o que modelar, pendências. Ficha completa: o card + 1 a 3 criativos representantes (hook, ângulo, formato), perguntas do quiz e estrutura da página.
+1. Card por oferta conforme {{profundidade}}. Só links: o bloco da seção 6. Card curto: anunciante, links, contagem datada, início mais antigo, funil, preço, promessa, mecanismo do problema e da solução, persona, prova declarada (não auditada), garantia, bump, sinais de escala, o que modelar, pendências. Ficha completa: o card + 1 a 3 criativos representantes (hook, ângulo, formato), perguntas do quiz e estrutura da página.
 2. Padrões vistos em mais de um anunciante: promessa, mecanismo, persona, formato, arquitetura de funil, faixa de preço. Mecanismo mais forte da rodada, com o porquê.
 3. Sementes da próxima rodada (20 a 30): 35% entidades comerciais exatas, 30% linguagem literal desta rodada, 20% mecanismo + persona ou dor, 15% exploratórias. Liste as buscas mortas para não repetir.
 4. Gravação no fim de cada nicho, em lote, conferindo cada registro. Notion: base "Mineração de ofertas" com as propriedades Oferta, Nicho, País, Idioma, Ativos da oferta, Data da consulta, Início mais antigo, Funil, Preço, Score, Confiança, Faixa e Links. CSV: cabeçalho da seção 6. Google Docs: uma guia por nicho.
@@ -235,7 +235,7 @@ Entregar: ofertas reais qualificadas, com contagem datada e links de todas as et
 7. Padrões e sementes da próxima rodada.
 8. CSV:
 ```
-data_consulta,nicho,pais,idioma,oferta,anunciante,link_biblioteca_anunciante,link_anuncio,ativos_pagina,ativos_oferta,inicio_mais_antigo,familias,funil,link_prelander,link_quiz,link_pagina,link_checkout,preco,moeda,bump,garantia,score,confianca,faixa,mecanismo_problema,mecanismo_solucao,persona,risco_compliance,proximo_passo
+data_consulta,nicho,pais,idioma,oferta,anunciante,link_biblioteca_anunciante,link_anuncio,ativos_pagina,ativos_oferta,inicio_mais_antigo,familias,funil,link_prelander,link_quiz,link_pagina,link_checkout,preco,moeda,bump,garantia,score,confianca,faixa,mecanismo_problema,mecanismo_solucao,persona,proximo_passo
 ```
 9. Handoff:
 ```
@@ -251,7 +251,7 @@ Hipóteses abertas: sinais de escala e mecanismos ainda não testados
 Decisões aprovadas: recorte travado da Etapa 0
 Artefatos produzidos: seleção aprovada, cards, log de buscas, sementes, CSV, registros no destino
 Claims e provas pendentes: provas declaradas pelos anunciantes, não auditadas
-Riscos e restrições: claims de saúde ou renda observados
+Riscos e restrições: contagens que mudam no mesmo dia, funis que variam por país ou dispositivo
 Métrica principal: qualificadas / N por nicho
 Portão de aprovação: pendente: escolha da oferta para o raio-x
 Próximo agente: pesquisa/raio-x-de-concorrente
@@ -276,7 +276,7 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 - [ ] Varredura no que foi gravado: sem "placeholder", "a confirmar", tags HTML soltas, `#` ou `*` quando o destino for Docs ou Notion.
 
 ## 8. Limites e riscos
-- Riscos, em até 5 linhas: claims de saúde ou renda dos anunciantes (registrados como ALEGAÇÃO), contagens que mudam no mesmo dia, funis que variam por país ou dispositivo.
+- Riscos, em até 5 linhas: contagens que mudam no mesmo dia, funis que variam por país ou dispositivo.
 - Só dados públicos. Nada de login, área de membros, grupo fechado, compra para ver por dentro ou contorno de captcha e bloqueio.
 - No quiz, nenhum dado real de pessoa e nenhum dado sensível; captura que exige identidade fica EM OBSERVAÇÃO.
 - Modelar, não copiar: o que vai para a sua oferta é estrutura e princípio, nunca texto, nome de método, depoimento ou identidade do concorrente.

@@ -52,7 +52,7 @@ Com menos de 30 textos, siga e marque o dicionário como PARCIAL, com o número 
 
 ### Etapa 1 · Limpeza e anonimização
 Objetivo: deixar o material seguro e sem distorção.
-1. Remova nome, @, telefone, cidade pequena e qualquer dado que identifique a pessoa (LGPD).
+1. Remova nome, @, telefone, cidade pequena e qualquer dado que identifique a pessoa.
 2. Junte os textos da mesma pessoa (contam como 1 fonte) e tire spam e elogio genérico.
 3. Filtre por [persona], se informado. Separe textos em outro idioma e não misture na contagem.
 Checkpoint: total de fontes independentes (M) escrito.
@@ -115,7 +115,7 @@ HANDOFF
 Etapa concluída: Dicionário da linguagem do cliente
 Textos analisados (M):
 Top 10 expressões (com N de M):
-Palavras proibidas na copy:
+Palavras que esfriam (evitar na copy):
 Ficha de voz: (anexa)
 Próximo prompt: copy/swipe-de-headlines, criativos/criativos-em-escala ou copy/vsl-do-zero
 Próxima ação única:
@@ -137,5 +137,5 @@ Status por requisito: CONCLUÍDO, PARCIAL (com número real) ou BLOQUEADO (com o
 ## 8. Limites e riscos
 - Toda expressão do dicionário existe no material. Nada inventado, nada "corrigido".
 - Frases-semente usam o vocabulário do público, mas não reproduzem um comentário inteiro.
-- Sem dado que identifique pessoas (LGPD).
-- Riscos, se houver, em até 5 linhas separadas no fim.
+- Sem dado que identifique pessoas.
+- Não executado e por quê, se houver, em até 5 linhas no fim.

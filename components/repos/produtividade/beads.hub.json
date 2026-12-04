@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "gastownhall/beads",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/gastownhall/beads"
+  },
+  "author": "gastownhall",
+  "addedAt": "2026-12-04"
+}

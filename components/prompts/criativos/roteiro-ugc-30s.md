@@ -14,7 +14,7 @@ variables:
   provas: "[opcional] Provas reais que podem aparecer (uso do produto, prints autorizados, números com fonte)"
   referencias: "[opcional] Links de UGCs que funcionam no nicho (só referência)"
   mercado_idioma: "[padrão = Brasil, português] País e idioma da fala"
-  tom: "[padrão = conversa de amiga, direto, com certeza, sem promessa garantida] Tom e intensidade"
+  tom: "[padrão = conversa de amiga, direto, com certeza] Tom e intensidade"
   destino: "[padrão = aqui no chat] Onde entregar: aqui, Google Docs nativo (uma guia por roteiro), Notion ou .md"
 tools: [claude, chatgpt, gemini]
 output: Unidade do criativo + 3 roteiros de 30 s em tabela com contagem + 6 hooks alternativos pontuados + legenda curta e longa + guia de gravação + handoff
@@ -152,6 +152,5 @@ Próxima ação única:
 Status por requisito: CONCLUÍDO, PARCIAL (porquê e número real) ou BLOQUEADO (o que destrava).
 
 ## 8. Limites e riscos
-- Nenhum aviso legal dentro da fala. Riscos numa seção de até 5 linhas, separada; revisão completa em compliance/revisao-de-compliance.
-- Limites reais: depoimento só de quem usou; creator pago publica com a sinalização de parceria da plataforma; sem antes e depois enganoso; sem apontar atributo pessoal de quem vê.
+- Limites reais: depoimento só de quem usou; sem antes e depois enganoso; sem apontar atributo pessoal de quem vê.
 - O que não puder ser feito vai para "Não executado e por quê".

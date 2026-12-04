@@ -12,7 +12,6 @@ variables:
   assinatura: "[opcional] Bordão ou assinatura fixa que fecha cada texto"
   tom: "[padrão = direto, com certeza absoluta, humor ácido contra o comportamento e nunca contra a pessoa] Tom do lote"
   intensidade: "[padrão = 4 de 5] Intensidade de 1 (sóbrio) a 5 (provocativo, no limite da política da plataforma)"
-  politica_de_risco: "[padrão = sem fato inventado sobre pessoa real, sem conteúdo eleitoral, sem promessa de ganho] O que o perfil não publica"
   nichos: "[padrão = o nicho do perfil + mercado digital] Nichos e temas onde buscar formatos"
   plataformas: "[padrão = TikTok, Instagram Reels e YouTube Shorts] Plataformas da pesquisa"
   videos_por_plataforma: "[padrão = 10] Quantos vídeos analisar por plataforma"
@@ -73,7 +72,6 @@ Campo opcional vazio usa o padrão, declarado no contrato.
 - Assinatura fixa: {{assinatura}}
 - Tom: {{tom}}
 - Intensidade (1 a 5): {{intensidade}}
-- Política de risco: {{politica_de_risco}}
 
 **Pesquisa**
 - Nichos e temas: {{nichos}}
@@ -220,7 +218,7 @@ Checkpoint: 6 a 8 formatos, todos com link verificado e "como testar" completo; 
 
 ### Etapa 6 · Lote de peças
 Objetivo: escrever {{volume_da_semana}} peças prontas para colar, no tom, na intensidade e no tamanho pedidos.
-1. Calibragem interna: escreva 3 amostras e pontue de 0 a 5 em voz, especificidade, ritmo, tamanho e risco contra os textos aprovados. Só siga com a regra que gerar nota 4 ou mais; as amostras aprovadas entram no lote.
+1. Calibragem interna: escreva 3 amostras e pontue de 0 a 5 em voz, especificidade, ritmo e tamanho contra os textos aprovados. Só siga com a regra que gerar nota 4 ou mais; as amostras aprovadas entram no lote.
 2. Distribua as peças pelos formatos da Etapa 5 (pelo menos 1 por formato de prioridade máxima ou alta) e por {{eventos_da_semana}}. Se houver {{contexto_da_oferta}}, até 20% das peças fazem ponte leve com a oferta.
 3. Metade FIEL: mesma cadência, mesma estrutura, mesmo alvo da piada ou da tensão do original; muda o assunto para o universo do perfil. Metade ÂNGULO NOVO: mesmo formato, outra tensão, outra crença ou outro alvo. Rotule cada peça.
 4. Escreva com certeza, como se já tivesse acontecido. Tom {{tom}}, intensidade {{intensidade}}, agressivo contra o comportamento e nunca contra a pessoa.
@@ -235,16 +233,16 @@ Saída: peças numeradas 01, 02, 03..., cada uma com cabeçalho de uma linha (fo
 
 Checkpoint: quantidade exata; nenhuma peça repete texto de {{radar_anterior}} ou de outra peça; nenhuma frase copiada de criador.
 
-### Etapa 7 · Autorrevisão de persona e risco
-Objetivo: cortar o que soa genérico e marcar o que pode dar problema, sem suavizar em silêncio.
+### Etapa 7 · Autorrevisão de persona
+Objetivo: cortar o que soa genérico antes de entregar.
 1. Passe cada peça pela tabela. Nota de tom abaixo de 4, palavra proibida, tamanho fora da faixa ou repetição: reescreva antes de entregar.
 2. Teste do coach: se a frase serviria a qualquer perfil motivacional, reescreva com um elemento concreto do universo do perfil.
-3. Risco BAIXO, MÉDIO ou ALTO, com motivo, segundo {{politica_de_risco}}. ALTO inclui fato inventado sobre pessoa real, conteúdo eleitoral, apologia a crime, ataque a grupo ou a atributo pessoal e promessa de ganho ou resultado. Peça ALTO fica no lote com a versão segura logo abaixo, rotulada, para o usuário escolher. Nada é cortado sem aviso.
+3. Fato sobre pessoa real só se verdadeiro; peça com fato inventado é reescrita.
 
 Saída:
 
-| Peça | Tom (0 a 5) | Proibidas | Linhas ou palavras | Soa como coach? | Repete? | Assinatura | Risco e motivo |
-|---|---|---|---|---|---|---|---|
+| Peça | Tom (0 a 5) | Proibidas | Linhas ou palavras | Soa como coach? | Repete? | Assinatura |
+|---|---|---|---|---|---|---|
 
 Checkpoint: todas as peças com tom 4 ou mais, zero proibidas e zero repetidas.
 
@@ -295,9 +293,9 @@ Evidências confirmadas: N vídeos com métrica e data de captura
 Hipóteses abertas: formatos de prioridade máxima ainda não testados no perfil
 Decisões aprovadas: voz, proibidas e assinatura usadas
 Artefatos produzidos:
-Riscos e restrições: peças de risco alto e suas versões seguras
+Riscos e restrições:
 Métrica principal: compartilhamentos por mil views contra a mediana do perfil
-Portão de aprovação: pendente (escolha das peças de risco alto)
+Portão de aprovação: pendente (aprovação do lote)
 Próximo prompt: conteudo/pacote-de-publicacao (vídeo longo da semana) ou criativos/criativos-em-escala (formato que vira anúncio)
 Próxima ação única:
 ```
@@ -314,7 +312,7 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 - [ ] Lote na quantidade exata, metade FIEL e metade ÂNGULO NOVO, rotulados.
 - [ ] Toda peça com tom 4 ou mais, zero palavra proibida, tamanho na faixa e assinatura quando pedida.
 - [ ] Nenhuma frase copiada de criador e nenhuma peça repetida.
-- [ ] Risco marcado em toda peça e versão segura para as de risco alto.
+- [ ] Nenhum fato inventado sobre pessoa real.
 - [ ] Plano de 7 dias com objetivo, métrica e corte.
 - [ ] Destino respeitado e texto limpo.
 - [ ] Handoff preenchido.
@@ -325,6 +323,6 @@ Varredura de resíduos: procure e remova "status:" fora das fichas, "versão", "
 - Só conteúdo público. Não contorne login, captcha ou bloqueio; não use ferramenta paga de métrica que o usuário não forneceu. O Instagram costuma pedir login: trabalhe com print ou gravação.
 - Referência é formato, não material: não reposte vídeo, voz, imagem, piada ou bordão próprio de outro criador. Áudio só pela biblioteca da plataforma.
 - Views e compartilhamentos são sinal de alcance, não de venda nem de resultado no perfil.
-- Compliance é do jurídico interno: nenhum aviso dentro das peças. O que precisar de prova fica marcado [PROVA A INSERIR].
-- Riscos: até 5 linhas no fim do entregável, com as peças de risco alto e o motivo.
+- O que precisar de prova fica marcado [PROVA A INSERIR].
+- Riscos: até 5 linhas no fim do entregável.
 - Não executado e por quê: o que ficou de fora (fonte bloqueada, plataforma sem acesso), em até 5 linhas.

@@ -1,0 +1,15 @@
+{
+  "title": "Google Ads MCP (oficial)",
+  "author": "Google",
+  "license": "Apache-2.0",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "googleads/google-ads-mcp",
+    "url": "https://github.com/googleads/google-ads-mcp"
+  },
+  "tags": [
+    "mcp",
+    "trafego"
+  ]
+}

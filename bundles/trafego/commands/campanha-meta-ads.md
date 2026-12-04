@@ -6,7 +6,7 @@ argument-hint: "[modo] [oferta] [economia] [o_que_mudou] [conta_e_aba] [dados] [
 <!-- Central de IA Trip Angle · prompt trafego/campanha-meta-ads -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: oferta (Oferta - nome, produto, URL da página, plataforma de checkout e preço de cada item (front, bumps, upsell)); economia (Ticket médio, taxas da plataforma e de pagamento, impostos, custo de entrega, reembolso médio e lucro desejado por venda, ou escreva calcular com o que eu passar); conta_e_aba (Conta de anúncios, perfil do navegador e aba a usar (nome ou ID visível, ou print), ou exportação se não houver acesso); tracking (Pixel ou conjunto de dados, CAPI (sim ou não, por qual ferramenta), evento de otimização, janela de atribuição e ferramenta de UTM ou atribuição); orcamento (Orçamento diário disponível e limite de perda do teste em reais). Opcionais: modo (O que fazer agora - planejar (subir campanha nova), diagnosticar (ler e decidir) ou escalar (aumentar volume do que já vende); padrão: diagnosticar); o_que_mudou (O que mudou desde a última leitura - produto, promessa, página, preço, criativos, pixel ou orçamento; padrão: nada mudou); dados (Métricas por campanha, conjunto e anúncio - export CSV, prints ou acesso de leitura ao Gerenciador; padrão: export CSV do Gerenciador); periodo (Janela de leitura e período de comparação; padrão: últimos 7 e 30 dias); vendas_reais (Vendas pagas na plataforma de checkout no mesmo período (fonte de verdade)); estrutura_atual (Estrutura atual ou desejada - campanhas, conjuntos, CBO ou ABO, tipo de lance, públicos, posicionamentos e nomes); criativos (Criativos disponíveis e quais já venderam, com nome ou ID); historico_testes (Testes e decisões anteriores (o que foi pausado, escalado ou trocado e por quê)); regras_proprias (Regras da casa que substituem as padrão - corte, criativos por conjunto, cadência de leitura); rota (Como montar - só plano, navegador (Gerenciador já logado pelo dono) ou API (token já definido pelo dono no ambiente); padrão: só plano); limites_de_acao (O que pode ser feito sem perguntar; padrão: criar rascunho pausado; ativar, publicar e mexer em orçamento, lance ou público exige sim no chat); mercado_idioma (País de veiculação e idioma dos anúncios; padrão: Brasil, português); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que foi enviado - CSV, prints, links); destino (Onde entregar - aqui no chat, Google Docs nativo (uma guia por item), Notion, CSV, .md ou HTML único; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: oferta (Oferta - nome, produto, URL da página, plataforma de checkout e preço de cada item (front, bumps, upsell)); economia (Ticket médio, taxas da plataforma e de pagamento, impostos, custo de entrega, reembolso médio e lucro desejado por venda, ou escreva calcular com o que eu passar); conta_e_aba (Conta de anúncios, perfil do navegador e aba a usar (nome ou ID visível, ou print), ou exportação se não houver acesso); tracking (Pixel ou conjunto de dados, CAPI (sim ou não, por qual ferramenta), evento de otimização, janela de atribuição e ferramenta de UTM ou atribuição); orcamento (Orçamento diário disponível e limite de perda do teste em reais). Opcionais: modo (O que fazer agora - planejar (subir campanha nova), diagnosticar (ler e decidir) ou escalar (aumentar volume do que já vende); padrão: diagnosticar); o_que_mudou (O que mudou desde a última leitura - produto, promessa, página, preço, criativos, pixel ou orçamento; padrão: nada mudou); dados (Métricas por campanha, conjunto e anúncio - export CSV, prints ou acesso de leitura ao Gerenciador; padrão: export CSV do Gerenciador); periodo (Janela de leitura e período de comparação; padrão: últimos 7 e 30 dias); vendas_reais (Vendas pagas na plataforma de checkout no mesmo período (fonte de verdade)); estrutura_atual (Estrutura atual ou desejada - campanhas, conjuntos, CBO ou ABO, tipo de lance, públicos, posicionamentos e nomes); criativos (Criativos disponíveis e quais já venderam, com nome ou ID); historico_testes (Testes e decisões anteriores (o que foi pausado, escalado ou trocado e por quê)); regras_proprias (Regras da casa que substituem as padrão - corte, criativos por conjunto, cadência de leitura); rota (Como montar - só plano, navegador (Gerenciador já logado pelo dono) ou API (token ou MCP oficial da Meta já conectado pelo dono); padrão: só plano); limites_de_acao (O que pode ser feito sem perguntar; padrão: criar rascunho pausado; ativar, publicar e mexer em orçamento, lance ou público exige sim no chat); mercado_idioma (País de veiculação e idioma dos anúncios; padrão: Brasil, português); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que foi enviado - CSV, prints, links); destino (Onde entregar - aqui no chat, Google Docs nativo (uma guia por item), Notion, CSV, .md ou HTML único; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # CAMPANHA NO META ADS · Prompt mestre Trip Angle
 
@@ -105,8 +105,8 @@ Depois do contrato, liste numa única vez o que falta (obrigatório ausente, ace
 **Objetivo:** saber se o número merece decisão.
 1. **Purchase:** dispara só em pagamento aprovado, nunca no clique em comprar nem em página de obrigado acessível sem pagar; valor e moeda corretos; Pix e boleto contam quando compensam.
 2. **Pixel e CAPI:** o mesmo evento chega pelos dois com a mesma identidade de evento (event_id) para deduplicar; domínio verificado; eventos aparecem no Gerenciador de Eventos.
-3. **UTMs:** padrão estável `utm_source=meta`, `utm_medium=paid_social`, `utm_campaign` = nome da campanha, `utm_content` = nome do anúncio, `utm_term` = nome do conjunto. Abra a URL final e confira se os parâmetros chegam até o checkout. Nada de e-mail, telefone ou CPF em URL.
-4. **Conciliação:** compras do Gerenciador contra vendas pagas de [vendas_reais], mesmo período, fuso, moeda e janela de atribuição de [tracking]. Diferença = (Gerenciador − checkout) ÷ checkout. Não "corrija" escolhendo a plataforma que parece melhor: o checkout conta o negócio, a Meta otimiza.
+3. **UTMs:** padrão da Central `utm_source=facebook`, `utm_medium=paid_social` (o GA4 só classifica como Paid Social quando a origem é uma rede social que ele reconhece; se a conta já usa outra grafia, mantenha até o fim do ciclo e não misture), `utm_campaign` = nome da campanha, `utm_content` = nome do anúncio, `utm_term` = nome do conjunto. Abra a URL final e confira se os parâmetros chegam até o checkout. Nada de e-mail, telefone ou CPF em URL.
+4. **Conciliação:** compras do Gerenciador contra vendas pagas de [vendas_reais], mesmo período, fuso, moeda e janela de atribuição de [tracking]. Diferença = (Gerenciador − checkout) ÷ checkout. Não "corrija" escolhendo a plataforma que parece melhor: o checkout conta o negócio, a Meta otimiza. Leitura padrão: 7 dias após o clique e 1 dia após a visualização. Desde 2026-01-12 a API de Insights não devolve mais 7 e 28 dias após a visualização; restam 1, 7 e 28 dias após o clique, 1 dia após a visualização e 1 dia após a visualização engajada (conferido em dez/2026; confira na fonte oficial antes de usar). Relatório antigo com janela longa de visualização não se compara com o atual.
 5. **Eventos intermediários:** visualização da página de destino e início de checkout existem? Sem eles a árvore da Etapa 4 para no clique.
 6. **Classifique** [padrão da casa]: DADOS CONFIÁVEIS (Purchase correto e diferença de até 15%), COM RESSALVA (diferença de 16% a 30% ou evento intermediário ausente), NÃO CONFIÁVEIS (diferença acima de 30%, Purchase no lugar errado ou contagem duplicada).
 
@@ -159,7 +159,7 @@ Depois do contrato, liste numa única vez o que falta (obrigatório ausente, ace
 | CPA marginal | Diferença de gasto ÷ diferença de compras entre dois lances ou dois períodos | Escala |
 
 2. **Volume mínimo** [padrão da casa]: não julgue métrica de topo com menos de 1.000 impressões no anúncio; não julgue anúncio sem compra antes de gastar 1× o CPA alvo; compare períodos equivalentes (7 contra 7, 30 contra 30).
-3. **Status calculado** (nunca pelo nome do anúncio): VENCEDOR (CPA até o alvo com 3 ou mais compras), PROMISSOR (CPA entre alvo e break-even, ou até o alvo com 1 a 2 compras), EM LEITURA (gasto abaixo de 1× CPA alvo), PERDEDOR (gasto de 2× CPA alvo sem compra, ou CPA acima do break-even com 3 ou mais compras).
+3. **Status calculado** (nunca pelo nome do anúncio): VENCEDOR (CPA até o alvo com 3 ou mais compras), PROMISSOR (CPA até o alvo com 1 a 2 compras, ou CPA entre o alvo e o break-even), EM LEITURA (sem compra e gasto abaixo de 2× CPA alvo, com alerta a partir de 1,5×; ou 1 compra com CPA acima do break-even e gasto abaixo de 2× CPA alvo), PERDEDOR (gasto de 2× CPA alvo ou mais sem compra; ou CPA acima do break-even com 2 ou mais compras ou com gasto de 2× CPA alvo ou mais).
 
 **Saída:**
 
@@ -183,7 +183,7 @@ Depois do contrato, liste numa única vez o que falta (obrigatório ausente, ace
 | Página | Conversão da página baixa | Quebra de promessa anúncio → página, prova fraca, oferta pouco clara | Primeira dobra contra o anúncio | funil/pagina-advertorial-e-quiz |
 | Checkout | Compras ÷ inícios baixo, Pix pago ÷ gerado baixo | Pagamento, preço surpresa, campos, confiança, Pix sem recuperação | Funil por método de pagamento | vendas/esteira-e-pos-venda |
 | Negócio | CPA dentro, contribuição ruim | Reembolso, ticket real menor, custos esquecidos | Financeiro por coorte | vendas/esteira-e-pos-venda |
-| Qualidade | Vende e reembolsa ou gera reclamação | Claim exagerado, público errado, onboarding falho | Motivos de reembolso | compliance/revisao-de-compliance |
+| Qualidade | Vende e reembolsa ou gera reclamação | Promessa maior que a entrega, público errado, onboarding falho | Motivos de reembolso | criativos/criativos-em-escala e vendas/esteira-e-pos-venda |
 
 3. As faixas da tabela são alerta, não meta. O histórico da própria conta manda quando existir.
 4. **Fadiga** só com deterioração conjunta no mesmo anúncio por 3 dias ou mais: frequência subindo, CTR caindo, CPM e CPA subindo. Frequência sozinha não prova fadiga.
@@ -211,7 +211,7 @@ CONTRAEVIDÊNCIA: <o que enfraquece a leitura>
 | Escalar | Portão de escala aprovado | Uma alavanca: lance, orçamento, horizontal ou criativa | CPA marginal acima de 0,9 × break-even em 2 leituras | Voltar ao baseline salvo |
 | Campanha nova | Produto, promessa ou oferta inteira mudou, ou o lance pede estrutura própria | Campanha nova, mesmo pixel e evento; a antiga pausada | Regras da Etapa 7 | Reativar a antiga pausada |
 
-2. **Portão de escala** (todos sim): tracking e deduplicação estáveis; pedidos pagos conciliados; CPA e reembolso dentro do aceitável por 2 leituras seguidas; volume mínimo atingido; criativo vencedor não depende de claim inseguro; página, checkout e suporte aguentam mais volume; caixa para atraso de recebimento e reembolso; plano com incremento, janela e reversão.
+2. **Portão de escala** (todos sim): tracking e deduplicação estáveis; pedidos pagos conciliados; CPA e reembolso dentro do aceitável por 2 leituras seguidas; volume mínimo atingido; página, checkout e suporte aguentam mais volume; caixa para atraso de recebimento e reembolso; plano com incremento, janela e reversão.
 3. **Produto novo pede campanha nova.** Se mudou só a mídia ou a copy com a mesma promessa, suba os novos anúncios no mesmo conjunto e pause os antigos depois da aprovação. Se mudou o produto ou a promessa central, crie campanha nova com o mesmo pixel, pause a antiga (não exclua) e recalcule o lance com o CPA validado do produto novo.
 4. Se [o_que_mudou] é "nada mudou" e existe decisão anterior, ela só muda se um número cruzou uma regra. Diga qual.
 
@@ -240,7 +240,7 @@ PRÓXIMA LEITURA: <data e janela>
 | 1-1-X com orçamento inflado | Orçamento bem acima do gasto esperado, bid cap limitando | Escala agressiva em que o lance, não o orçamento, decide; tática de operadores, não regra da Meta, com limite de gasto da campanha |
 | Teste de criativos | Custo mais baixo, 1 conjunto amplo, 3 a 5 criativos novos | Gerar sinal de compra antes de levar o criativo para bid cap |
 
-2. **CBO ou ABO:** ABO quando cada conjunto precisa ter chance real de gastar (escada de lance, teste de público); CBO quando o sistema deve distribuir entre conjuntos já comprovados.
+2. **CBO ou ABO:** ABO quando cada conjunto precisa ter chance real de gastar (escada de lance, teste de público); CBO quando o sistema deve distribuir entre conjuntos já comprovados. **Advantage+:** ASC e AAC deram lugar às campanhas Advantage+ de vendas, leads e app; a campanha é Advantage+ quando tem os três: posicionamentos Advantage+ sem exclusões, orçamento de campanha e público Advantage+ (ou só localização). ABO ou exclusão de posicionamento tira a campanha do Advantage+, como na escada 1-X-3; declare isso no plano (conferido em dez/2026; confira na fonte oficial antes de usar). Prática de operadores: uma campanha Advantage+ por oferta e país, com público amplo, e campanha separada opcional para testar criativos.
 3. **Lance:** bid cap ou cost cap inicial igual ao CPA alvo. Sem economia, sem lance.
 4. **Escada de bid cap** [padrão da casa]: 5 degraus de 0,8 × CPA alvo até 1,0 × break-even, com intervalos iguais e valores redondos, na estrutura 1-X-3 ABO, mesmo público amplo e mesmos 3 vencedores. Orçamento de cada degrau entre 1 e 2 × break-even por dia, para que o orçamento não seja o limite. Leia depois de 3 dias ou de 1× break-even gasto por degrau.
 5. **Leitura da escada:** a faixa de liquidez é onde o gasto sobe de forma relevante com CPA marginal até o CPA aceitável. Escolha o degrau de **maior lucro absoluto**, não o de menor CPA. Lucro do degrau = compras × (break-even − CPA).
@@ -269,7 +269,7 @@ Leitura: o degrau de R$ 28 dá o maior lucro; o de R$ 32 compra volume com CPA m
 
 | Objeto | Regra | Ação |
 |---|---|---|
-| Anúncio sem compra | Gasto de 2× CPA alvo | Pausar |
+| Anúncio sem compra | Gasto de 1,5× CPA alvo = alerta; 2× = pausar | Alertar em 1,5×; pausar em 2× |
 | Anúncio com compra | CPA acumulado acima do break-even com 3 ou mais compras | Pausar |
 | Conjunto | CPA acima de 1,2 × break-even por 3 dias, com gasto de 3× CPA alvo ou mais | Pausar ou descer o lance |
 | Campanha de teste | Perda acumulada (mídia − margem antes da mídia × compras) chega ao limite de perda | Pausar tudo e voltar ao diagnóstico |
@@ -285,10 +285,10 @@ Leitura: o degrau de R$ 28 dá o maior lucro; o de R$ 32 compra volume com CPA m
 1. **Rota de [rota]:**
    - só plano: passo a passo campo a campo para o dono montar;
    - navegador: Gerenciador já logado, na aba declarada; montar campanha, conjuntos e anúncios desativados e parar antes de Publicar, com print da revisão;
-   - API: plano em JSON, validação, simulação, criação com status pausado, conferência no Gerenciador e registro dos IDs. Erro da API vai para o dono, sem nova tentativa às cegas.
-2. **Plano de subida** por objeto: conta, página, pixel, domínio · campanha (nome, objetivo Vendas, categoria especial se houver, CBO ou ABO, orçamento, estratégia de lance) · conjunto (nome, evento Purchase, lance, público, posicionamentos, início) · anúncio (nome, mídia, texto, título, CTA, URL, parâmetros de URL).
+   - API: plano em JSON, validação, simulação, criação com status pausado, conferência no Gerenciador e registro dos IDs. Erro da API vai para o dono, sem nova tentativa às cegas. A API não cria mais ASC nem AAC legados desde a v25: crie Advantage+. O MCP oficial da Meta para anúncios (https://mcp.facebook.com/ads, beta), quando o dono já o conectou, segue as mesmas regras desta rota e não dá acesso à Biblioteca de Anúncios (conferido em dez/2026; confira na fonte oficial antes de usar).
+2. **Plano de subida** por objeto: conta, página, pixel, domínio · campanha (nome, objetivo Vendas, categoria especial se houver, CBO ou ABO, orçamento, estratégia de lance) · conjunto (nome, evento Purchase, lance, público, posicionamentos, início; para tirar ou limitar clientes atuais da aquisição, a estratégia de ciclo de vida do cliente, aberta a todos desde out/2026 (conferido em dez/2026; confira na fonte oficial antes de usar)) · anúncio (nome, mídia, texto, título, CTA, URL, parâmetros de URL).
 3. **Edição cirúrgica:** altere só o que a decisão pede; liste antes o que muda e o que fica; confirme depois que nada além disso mudou. Anúncio existente com troca de promessa vira cópia nova, não edição.
-4. **QA antes de pedir o sim:** Purchase só em pagamento aprovado · pixel e CAPI deduplicados · URL abre no celular com a mesma promessa do anúncio · UTMs em todos os anúncios · nomes no padrão · copy e criativo sem claim sensível pendente · orçamento diário total e stop-loss escritos · hipótese e critério de decisão registrados.
+4. **QA antes de pedir o sim:** Purchase só em pagamento aprovado · pixel e CAPI deduplicados · URL abre no celular com a mesma promessa do anúncio · UTMs em todos os anúncios · nomes no padrão · melhorias automáticas de criativo do Advantage+ (inclusive vídeo gerado a partir de imagem) revisadas ou desligadas · orçamento diário total e stop-loss escritos · hipótese e critério de decisão registrados.
 5. **Aguarda seu sim:**
 
 | # | Ação | Conta, campanha e ID | O que muda | Gasto diário | Impacto esperado | Como reverter |
@@ -316,7 +316,7 @@ Leitura: o degrau de R$ 28 dá o maior lucro; o de R$ 32 compra volume com CPA m
 | Critério de descarte | Só falha de tracking, erro de entrega ou amostra desequilibrada |
 | Decisão e próximo teste | Preenchidos na leitura |
 
-2. **Pedido de criativos** quando o gargalo for atenção, corpo ou resposta: ângulo e princípio vencedor, o que manter, 3 dimensões a variar (hook, formato, cenário, ângulo, paleta) e quantidade (ex.: 5 hooks novos sobre o mesmo corpo), para criativos/criativos-em-escala.
+2. **Pedido de criativos** quando o gargalo for atenção, corpo ou resposta: ângulo e princípio vencedor, o que manter, 3 dimensões a variar (hook, formato, cenário, ângulo, paleta) e quantidade (ex.: 5 hooks novos sobre o mesmo corpo), para criativos/criativos-em-escala. Hook novo é iteração; com o Andromeda (motor de seleção de anúncios da Meta), conceitos diferentes de ângulo, persona e formato alcançam pessoas diferentes. Se o gasto se concentra em quase-cópias, rode antes criativos/auditoria-de-diversidade-criativa.
 3. Marque a próxima leitura com data e janela.
 
 **Checkpoint:** sem janela e métrica definidas antes, é intenção de teste, não teste. Reescreva até fechar.
@@ -354,7 +354,7 @@ Claims e provas pendentes:
 Riscos e restrições:
 Métrica principal: CPA pago no checkout contra CPA alvo e break-even
 Portão de aprovação: pendente: <ações da lista aguarda sim>
-Próximo agente: <criativos/criativos-em-escala | funil/pagina-advertorial-e-quiz | vendas/esteira-e-pos-venda | compliance/revisao-de-compliance>
+Próximo agente: <criativos/criativos-em-escala | criativos/auditoria-de-diversidade-criativa | funil/pagina-advertorial-e-quiz | vendas/esteira-e-pos-venda | analytics/tracking-avancado>
 Próxima ação única:
 ```
 Destino ([destino]): Google Docs com uma guia por bloco (Diagnóstico, Economia, Decisão, Estrutura, Subida, Teste); Notion com uma página por rodada, com data; CSV com as tabelas das Etapas 3 e 8; .md ou HTML único com a mesma ordem. Sem `#` nem `*` soltos quando o destino for Docs ou Notion.
@@ -382,6 +382,5 @@ Status por requisito do contrato: CONCLUÍDO, PARCIAL (com o porquê e o número
 - Nada é ativado, publicado ou excluído, e nenhum orçamento, lance ou público de objeto ativo é alterado, sem "sim" no chat, ação por ação.
 - Credenciais nunca passam pelo chat. Login, captcha, 2FA, pagamento, forma de pagamento, BM e permissões ficam com o dono da conta.
 - Sem atalhos contra a revisão: nada de conta de terceiros ou "laranja", cloaking, troca de destino depois da aprovação, grafia ofuscada ou duplicação para escapar de restrição. Reprovação se resolve com evidência, correção e revisão oficial. Proteção legítima é ter dois administradores reais com 2FA, backup de ativos e dados fora da plataforma.
-- Claim de risco em anúncio vai para compliance/revisao-de-compliance; aqui só se aponta.
-- **Riscos** (até 5 linhas, separados): resultado não é garantido; atribuição diverge entre plataformas; escala muda o leilão; decisões com volume baixo têm incerteza declarada.
+- **Riscos** (até 5 linhas, separados): atribuição diverge entre plataformas; escala muda o leilão; decisões com volume baixo têm incerteza declarada.
 - O que não puder ser feito vai para "Não executado e por quê", com o que destrava.

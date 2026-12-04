@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "GoogleCloudPlatform/genmedia-creative-studio",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio"
+  },
+  "author": "GoogleCloudPlatform",
+  "addedAt": "2026-12-04"
+}

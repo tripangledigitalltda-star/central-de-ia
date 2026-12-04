@@ -83,7 +83,7 @@ Passos:
 | Mercado | 80% ou mais das fontes de [mercado_idioma] | proporção no registro |
 | Personas | até [quantidade_personas], cada uma com 5 ou mais evidências próprias | fichas e códigos citados |
 | Dores pontuadas | 20 ou mais com Opportunity Score e top 10 ranqueado | tabela da Etapa 11 |
-| Ângulos | 3 a 5 por persona, priorizados de 0 a 8 | tabela da Etapa 11 |
+| Ângulos | 3 a 5 por persona, priorizados de 0 a 6 | tabela da Etapa 11 |
 
 4. Se faltar insumo obrigatório, liste tudo o que falta numa única pergunta. O que não depende dele começa já.
 
@@ -300,7 +300,7 @@ Passos:
    - Opportunity Score = 5 × (Importância + o maior valor entre Importância − S e 0), numa escala de 0 a 100.
 2. Ranqueie o top 10, com o cálculo visível.
 3. Derive de 3 a 5 territórios de ângulo por persona, entre: erro invisível, tentativa anterior, nova causa, inimigo, identidade, comparação, descoberta, futuro temido, futuro desejado, quebra de crença, prova, oportunidade. Para cada um: dor de origem, crença explorada, emoção, mecanismo, por que a persona pararia e 1 hook de exemplo com o vocabulário do banco.
-4. Priorize os ângulos de 0 a 8: evidência (0 a 2), relevância para a persona (0 a 2), diferenciação diante das promessas saturadas (0 a 2) e risco invertido (0 a 2, em que 2 é risco baixo de política e de claim).
+4. Priorize os ângulos de 0 a 6: evidência (0 a 2), relevância para a persona (0 a 2) e diferenciação diante das promessas saturadas (0 a 2).
 5. Liste as lacunas e até 10 perguntas para fechá-las (enquete de stories, pesquisa com compradores, entrevista). Nunca pergunte "você compraria?".
 
 Saídas:
@@ -308,8 +308,8 @@ Saídas:
 | # | Dor | Persona | F | I | Importância | S | Opportunity Score | N de M | Confiança |
 |---|---|---|---|---|---|---|---|---|---|
 
-| Ângulo | Persona | Dor de origem | Crença | Emoção | Mecanismo | Hook de exemplo | Evidência | Relevância | Diferenciação | Risco invertido | Total /8 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ângulo | Persona | Dor de origem | Crença | Emoção | Mecanismo | Hook de exemplo | Evidência | Relevância | Diferenciação | Total /6 |
+|---|---|---|---|---|---|---|---|---|---|---|
 
 | Lacuna | Por que importa | Pergunta para fechar | Onde perguntar |
 |---|---|---|---|
@@ -375,14 +375,12 @@ Corrija o que falhar antes de entregar. Status por requisito: CONCLUÍDO, PARCIA
 10. Uma única persona primária no ranking, com o porquê.
 11. Matriz persona × mensagem sem lead incompatível com a consciência.
 12. Top 10 dores com o cálculo do Opportunity Score visível.
-13. Ângulos priorizados de 0 a 8, cada um ligado a uma dor ou crença.
+13. Ângulos priorizados de 0 a 6, cada um ligado a uma dor ou crença.
 14. Links em texto puro, um por linha; nenhuma URL inventada; o que não foi verificado aparece como "NÃO VERIFICADO — motivo".
 15. Varredura de resíduos: sem "status", "versão", "placeholder", "a confirmar", "lorem", `<td`, `</tr>`; sem `#` e `*` soltos quando o destino for Google Docs ou Notion; handoff preenchido.
 
 ## 8. Limites e riscos
-- Compliance é do jurídico interno: nenhum aviso dentro do dossiê ou dos hooks de exemplo. Riscos em até 5 linhas, numa seção "Riscos" separada.
 - Limites reais: não inventar frase, número, estudo ou depoimento; não copiar texto de concorrente para a voz do cliente; não abrir grupo fechado, área de membros ou conteúdo atrás de login; não criar conta; não comprar produto para ver por dentro.
-- LGPD: nenhum dado que identifique quem comentou; material próprio do cliente é anonimizado antes de entrar no banco.
-- Saúde, emagrecimento, renda e espiritualidade: dor e desejo entram como o público fala; alegação de resultado fica marcada para compliance/revisao-de-compliance.
+- Dados pessoais: nenhum dado que identifique quem comentou; material próprio do cliente é anonimizado antes de entrar no banco.
 - Sem estereótipo étnico, religioso, de gênero ou de classe. Persona descreve situação, não rótulo.
 - O que não puder ser feito vai para "Não executado e por quê", com o que destrava.

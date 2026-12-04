@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "langgenius/dify",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/langgenius/dify"
+  },
+  "author": "langgenius",
+  "addedAt": "2026-12-04"
+}

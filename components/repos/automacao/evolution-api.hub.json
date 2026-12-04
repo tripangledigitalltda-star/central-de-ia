@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "evolution-foundation/evolution-api",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/evolution-foundation/evolution-api"
+  },
+  "author": "evolution-foundation",
+  "addedAt": "2026-12-04"
+}

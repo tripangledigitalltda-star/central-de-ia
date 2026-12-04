@@ -1,0 +1,10 @@
+{
+  "description": "Cria e audita tags, acionadores e variáveis do Google Tag Manager pelo Claude, e publica a versão. Servidor hospedado pela Stape: depois de instalar, rode /mcp no Claude Code e entre com a conta Google.",
+  "mcpServers": {
+    "gtm-mcp-server": {
+      "description": "Cria e audita tags, acionadores e variáveis do Google Tag Manager pelo Claude, e publica a versão. Servidor hospedado pela Stape: depois de instalar, rode /mcp no Claude Code e entre com a conta Google.",
+      "type": "http",
+      "url": "https://gtm-mcp.stape.io/mcp"
+    }
+  }
+}

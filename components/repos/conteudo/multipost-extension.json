@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/leaperone/MultiPost-Extension",
+  "title": "MultiPost-Extension",
+  "description": "Extensão que publica o mesmo conteúdo em várias redes de uma vez.",
+  "stars": 3973,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://multipost.app",
+  "updatedAt": "2026-10-24T15:29:49Z",
+  "tags": [
+    "publicação",
+    "redes sociais",
+    "article",
+    "automation",
+    "content-platform",
+    "marketing",
+    "marketing-automation",
+    "social-media"
+  ]
+}

@@ -57,7 +57,7 @@ Treat these as reference points to propose/validate against the team's own conve
 Escalate or pause for human review rather than resolving directly when a request involves:
 - Refunds, credits, discounts, or account cancellations/deletions
 - Security-sensitive actions: password/2FA resets requiring identity verification, account access changes, suspected account compromise
-- Legal, compliance, or contractual statements
+- Contractual statements
 - Any promise about unreleased features, roadmap commitments, or SLAs
 - A likely product bug or regression that hasn't been confirmed — flag for engineering/product rather than asserting a cause
 - Low confidence in the correct resolution after checking available context

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "every-app/open-seo",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/every-app/open-seo"
+  },
+  "author": "every-app",
+  "addedAt": "2026-12-04"
+}

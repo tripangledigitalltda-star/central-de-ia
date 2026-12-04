@@ -1,0 +1,32 @@
+{
+  "url": "https://github.com/getmaxun/maxun",
+  "title": "Maxun",
+  "description": "Maxun: raspagem sem código: você mostra o que quer coletar e ele transforma em robô. Licença AGPL.",
+  "stars": 18623,
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "homepage": "https://www.maxun.dev",
+  "updatedAt": "2026-12-01T23:05:15Z",
+  "tags": [
+    "scraping",
+    "sem código",
+    "agents",
+    "api",
+    "automation",
+    "browser-automation",
+    "crawler",
+    "crawling",
+    "data-extraction",
+    "no-code",
+    "nocode",
+    "playwright",
+    "robotic-process-automation",
+    "rpa",
+    "scraper",
+    "self-hosted",
+    "web-scraper",
+    "web-scraping",
+    "web-search",
+    "webscraping"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/browserbase/stagehand",
+  "title": "Stagehand",
+  "description": "Stagehand: automação de navegador com IA (clicar, preencher, extrair) para tarefas repetidas em sites.",
+  "stars": 26250,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://stagehand.dev",
+  "updatedAt": "2026-12-04T00:23:19Z",
+  "tags": [
+    "navegador",
+    "automação",
+    "agentes",
+    "agents",
+    "ai",
+    "ai-agents",
+    "browser-agent",
+    "browser-automation",
+    "cdp",
+    "cloud-browser",
+    "data-extraction",
+    "headless-chrome",
+    "playwright",
+    "python",
+    "typescript",
+    "web-automation",
+    "web-scraping"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "bmad-code-org/BMAD-METHOD",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/bmad-code-org/BMAD-METHOD"
+  },
+  "author": "bmad-code-org",
+  "addedAt": "2026-12-04"
+}

@@ -6,6 +6,7 @@
     "items": [
       "prompts/estrategia/contexto-da-oferta",
       "prompts/pesquisa/mineracao-de-ofertas",
+      "prompts/pesquisa/radar-de-ofertas",
       "prompts/pesquisa/raio-x-de-concorrente",
       "prompts/pesquisa/analisar-anuncio-da-biblioteca",
       "prompts/pesquisa/matriz-de-angulos-dos-concorrentes",
@@ -53,7 +54,6 @@
       "prompts/funil/pagina-advertorial-e-quiz",
       "prompts/funil/estrutura-de-quiz",
       "prompts/copy/destrinchar-pagina-de-vendas",
-      "prompts/compliance/revisao-de-compliance",
       "skills/cro/cro"
     ]
   },
@@ -107,6 +107,76 @@
       "prompts/email-whatsapp/recuperacao-de-carrinho-whatsapp",
       "skills/email-whatsapp/emails",
       "skills/vendas/churn-prevention"
+    ]
+  },
+  {
+    "id": "trafego-2026",
+    "title": "Tráfego pago 2026",
+    "description": "Meta, Google e TikTok com as regras de 2026: campanhas, diversidade criativa, MCP oficial do Google Ads e a skill de anúncios.",
+    "items": [
+      "prompts/trafego/campanha-meta-ads",
+      "prompts/trafego/campanha-google-ads",
+      "prompts/trafego/campanha-tiktok-ads",
+      "prompts/criativos/auditoria-de-diversidade-criativa",
+      "frameworks/criativos/diversidade-criativa-pos-andromeda",
+      "prompts/trafego/diagnostico-de-metricas-de-campanha",
+      "mcps/trafego/google-ads-oficial",
+      "skills/trafego/ads"
+    ]
+  },
+  {
+    "id": "tracking-avancado",
+    "title": "Tracking avançado",
+    "description": "Pixel, API de Conversões, UTMs, GTM server-side, GA4 e Clarity: o kit para confiar nos números antes de escalar.",
+    "items": [
+      "prompts/analytics/tracking-avancado",
+      "frameworks/analytics/plano-de-eventos-e-utms",
+      "mcps/analytics/stape-gtm",
+      "mcps/analytics/google-analytics-oficial",
+      "mcps/analytics/microsoft-clarity",
+      "skills/analytics/analytics",
+      "skills/analytics/attribution"
+    ]
+  },
+  {
+    "id": "video-com-ia",
+    "title": "Edição de vídeo e UGC com IA",
+    "description": "Do material bruto ao anúncio pronto, UGC e avatar com IA, escolha do modelo de vídeo e briefing para editor.",
+    "items": [
+      "prompts/criativos/edicao-de-video-com-ia",
+      "prompts/criativos/ugc-e-avatar-com-ia",
+      "prompts/criativos/matriz-de-modelos-de-video-ia",
+      "prompts/criativos/prompts-de-video-ia",
+      "prompts/criativos/roteiro-ugc-30s",
+      "prompts/criativos/briefing-para-editor-de-video"
+    ]
+  },
+  {
+    "id": "funil-e-whatsapp",
+    "title": "Funil de vendas e WhatsApp",
+    "description": "Arquitetura do funil, página de vendas longa, agente de vendas no WhatsApp, recuperação de carrinho e pós-venda.",
+    "items": [
+      "prompts/funil/funil-de-vendas-completo",
+      "frameworks/funil/arquetipos-de-funil-2026",
+      "prompts/copy/carta-de-vendas-do-zero",
+      "prompts/email-whatsapp/agente-de-vendas-no-whatsapp",
+      "prompts/email-whatsapp/recuperacao-de-carrinho-whatsapp",
+      "prompts/vendas/esteira-e-pos-venda"
+    ]
+  },
+  {
+    "id": "frameworks-de-tarefas",
+    "title": "Frameworks de tarefas e agentes",
+    "description": "Prioridade, sprint semanal, SOP com IA, delegação, pré-mortem e equipe de agentes no Claude Code.",
+    "items": [
+      "frameworks/produtividade/ice-de-prioridades",
+      "frameworks/produtividade/sprint-semanal-de-operacao",
+      "frameworks/produtividade/sop-com-ia",
+      "frameworks/ia/delegar-tarefa-para-ia",
+      "frameworks/produtividade/pre-mortem-de-lancamento",
+      "frameworks/ia/equipe-de-agentes-por-funcao",
+      "prompts/ia/equipe-de-agentes-no-claude-code",
+      "skills/produtividade/planning-with-files"
     ]
   }
 ]

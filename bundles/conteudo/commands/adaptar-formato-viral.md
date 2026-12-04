@@ -108,10 +108,10 @@ Saída: variações numeradas 01, 02, 03..., cada uma com cabeçalho de uma linh
 ### Etapa 5 · Autorrevisão
 1. Passe cada peça pela tabela. Nota de tom abaixo de 4, proibida, tamanho fora da faixa ou repetição: reescreva antes de entregar.
 2. Teste do coach: se serviria a qualquer perfil motivacional, reescreva com um elemento concreto do nicho.
-3. Risco BAIXO, MÉDIO ou ALTO, com motivo (fato inventado sobre pessoa real, conteúdo eleitoral, ataque a grupo ou atributo pessoal, promessa de ganho). Peça ALTO fica com a versão segura logo abaixo, rotulada.
+3. Fato sobre pessoa real só se verdadeiro; peça com fato inventado é reescrita.
 
-| Peça | Tom (0 a 5) | Proibidas | Tamanho | Repete? | Assinatura | Risco e motivo |
-|---|---|---|---|---|---|---|
+| Peça | Tom (0 a 5) | Proibidas | Tamanho | Repete? | Assinatura |
+|---|---|---|---|---|---|
 
 ### Etapa 6 · Teste
 1. Indique a peça para publicar primeiro e por quê, em uma linha.
@@ -131,11 +131,11 @@ Handoff em 4 linhas: formato identificado · peça recomendada para o primeiro t
 - [ ] Quantidade exata, metade FIEL e metade ÂNGULO NOVO.
 - [ ] Toda peça com tom 4 ou mais, zero proibidas, tamanho na faixa, assinatura quando pedida.
 - [ ] Nada repetido de [ja_entregues] nem frase copiada do criador.
-- [ ] Risco marcado e versão segura nas de risco alto.
+- [ ] Nenhum fato inventado sobre pessoa real.
 Status por item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO. Varredura: remova asteriscos em texto para colar, "placeholder", "a confirmar" e comentários sobre o processo.
 
 ## 8. Limites e riscos
 - Não reposte nem reuse vídeo, voz, imagem ou piada própria de outra pessoa. Bordão de uso comum na plataforma pode; bordão de um criador, não.
 - Áudio em alta só pela biblioteca da própria plataforma; conta comercial tem biblioteca mais restrita.
 - Views são sinal de alcance, não de venda.
-- Compliance é do jurídico interno: nenhum aviso dentro das peças; o que precisar de prova fica [PROVA A INSERIR]. Riscos em até 5 linhas no fim.
+- O que precisar de prova fica [PROVA A INSERIR].

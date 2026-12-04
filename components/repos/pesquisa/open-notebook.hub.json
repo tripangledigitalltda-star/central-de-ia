@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "lfnovo/open-notebook",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/lfnovo/open-notebook"
+  },
+  "author": "lfnovo",
+  "addedAt": "2026-12-04"
+}

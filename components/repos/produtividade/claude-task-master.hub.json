@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "eyaltoledano/claude-task-master",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/eyaltoledano/claude-task-master"
+  },
+  "author": "eyaltoledano",
+  "addedAt": "2026-12-04"
+}

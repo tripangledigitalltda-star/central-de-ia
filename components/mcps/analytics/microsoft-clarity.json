@@ -1,0 +1,14 @@
+{
+  "description": "Traz para o Claude os dados de mapas de calor e gravações de sessão do Clarity para achar onde a página perde gente.",
+  "mcpServers": {
+    "clarity": {
+      "description": "Traz para o Claude os dados de mapas de calor e gravações de sessão do Clarity para achar onde a página perde gente.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "--prefer-online",
+        "@microsoft/clarity-mcp-server@latest"
+      ]
+    }
+  }
+}

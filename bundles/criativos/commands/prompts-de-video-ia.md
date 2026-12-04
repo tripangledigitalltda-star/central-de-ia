@@ -6,7 +6,7 @@ argument-hint: "[contexto_da_oferta] [roteiro_ou_conceito] [duracao] [ferramenta
 <!-- Central de IA Trip Angle · prompt criativos/prompts-de-video-ia -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: roteiro_ou_conceito (Roteiro com fala e tempos, ou conceito do vídeo). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); duracao (Duração total, proporção e resolução; padrão: 15 s em 9:16, 1080×1920, 30 fps); ferramenta (Ferramenta e modelo de vídeo (Kling, Veo, Runway ou outra); padrão: Kling); personagem (Personagem a manter (idade aparente, traços, roupa) ou foto de referência autorizada); produto (Produto que aparece, com fotos reais e detalhes que não podem mudar); estilo (Estilo visual; padrão: UGC realista de celular); referencias_visuais (Anexos com o papel de cada um (IMAGEM 1 = rosto, IMAGEM 2 = produto)); formato_prompt (ou texto com principal, negativo e configuração; padrão: JSON por cena); mercado_idioma (Idioma da fala; padrão: Brasil, português); destino (Onde entregar: aqui, Google Docs nativo, Notion ou .md; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: roteiro_ou_conceito (Roteiro com fala e tempos, ou conceito do vídeo). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); duracao (Duração total, proporção e resolução; padrão: 15 s em 9:16, 1080×1920, 30 fps); ferramenta (Ferramenta e modelo de vídeo (Kling, Seedance, Veo no Google Flow, Runway ou outra; o Sora foi descontinuado em 2026); padrão: Kling); personagem (Personagem a manter (idade aparente, traços, roupa) ou foto de referência autorizada); produto (Produto que aparece, com fotos reais e detalhes que não podem mudar); estilo (Estilo visual; padrão: UGC realista de celular); referencias_visuais (Anexos com o papel de cada um (IMAGEM 1 = rosto, IMAGEM 2 = produto)); formato_prompt (ou texto com principal, negativo e configuração; padrão: JSON por cena); mercado_idioma (Idioma da fala; padrão: Brasil, português); destino (Onde entregar: aqui, Google Docs nativo, Notion ou .md; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # Prompts de vídeo com IA cena a cena · Módulo Trip Angle
 
@@ -41,7 +41,7 @@ Profissional, nesta tarefa, é:
 ## 4. Contrato de entrega e pré-checagem
 ### Etapa 0 · Inventário, viabilidade e contrato
 1. Liste o que recebeu ("RECEBIDO X/N") e o mapa de imagens com o que preservar em cada uma.
-2. Viabilidade: diga o que a ferramenta faz de verdade nesta tarefa (lip-sync, áudio nativo, imagem para vídeo, duração por geração). O que ela não faz vira plano alternativo (fala em locução sobre B-roll, por exemplo).
+2. Viabilidade: diga o que a ferramenta faz de verdade nesta tarefa (lip-sync, áudio nativo, imagem para vídeo, duração por geração). O que ela não faz vira plano alternativo (fala em locução sobre B-roll, por exemplo). Se o usuário não escolheu a ferramenta (ficou o padrão Kling), confira a escolha na matriz criativos/matriz-de-modelos-de-video-ia.
 3. Abra com o contrato:
 
 | Critério | Meta | Como vou medir |

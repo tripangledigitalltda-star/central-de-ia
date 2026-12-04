@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "OpenCut-app/OpenCut",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/OpenCut-app/OpenCut"
+  },
+  "author": "OpenCut-app",
+  "addedAt": "2026-12-04"
+}

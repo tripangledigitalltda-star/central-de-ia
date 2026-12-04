@@ -1,0 +1,24 @@
+{
+  "url": "https://github.com/every-app/open-seo",
+  "title": "Open SEO",
+  "description": "Open SEO: alternativa de código aberto ao Semrush para palavras-chave e auditoria.",
+  "stars": 29627,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://openseo.so",
+  "updatedAt": "2026-12-01T20:42:58Z",
+  "tags": [
+    "seo",
+    "palavras-chave",
+    "backlink-analysis",
+    "google-search-console-mcp",
+    "keyword-research",
+    "mcp",
+    "seo-agent",
+    "seo-audit",
+    "seo-automation",
+    "seo-skills",
+    "seo-tools",
+    "site-audit"
+  ]
+}

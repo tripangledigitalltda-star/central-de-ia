@@ -90,12 +90,6 @@
     "description": "Backend, upsell, retenção, churn, indicação e atendimento."
   },
   {
-    "id": "compliance",
-    "label": "Compliance & Jurídico",
-    "icon": "§",
-    "description": "Políticas de anúncios, CDC, LGPD, termos e revisão de claims."
-  },
-  {
     "id": "design",
     "label": "Design & Marca",
     "icon": "◐",

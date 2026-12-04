@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "title": "BMAD Method",
+  "description": "BMAD Method: equipe de agentes com papéis (analista, PM, arquiteto, Chief of Staff). Os módulos Founder (preço, pitch, modelo financeiro) e Creative (roteiros, decks) servem para quem não é desenvolvedor.",
+  "stars": 56177,
+  "language": "Python",
+  "license": "Other",
+  "homepage": null,
+  "updatedAt": "2026-12-04T07:10:16Z",
+  "tags": [
+    "tarefas",
+    "agentes",
+    "planejamento",
+    "método",
+    "agile",
+    "ai",
+    "context-engineering",
+    "sdlc",
+    "spec-driven-development"
+  ]
+}

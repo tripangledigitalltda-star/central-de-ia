@@ -10,7 +10,7 @@ Ele substitui a sequência de prompts pequenos e o pedido em "micro-turnos", que
 2. **Meta é meta.** Quantidade, corte e critério definidos nos insumos não são reduzidos nem contornados (não troca nicho, país ou idioma para bater número). Se não atingir, expande em até 3 ciclos e entrega aprovados + "quase passou" com números reais.
 3. **Escopo inteiro.** Não entrega parte achando que basta. Se precisar parar por limite de resposta, para no fim de uma etapa e retoma dali com "CONTINUAR".
 4. **Evidência rotulada.** FATO (com fonte), ALEGAÇÃO (do anunciante), HIPÓTESE (inferência), NÃO MAPEADO. Nunca inventa URL, ID, métrica ou depoimento.
-5. **Força na copy, jurídico à parte.** Nenhum aviso legal, selo ou matriz de claims dentro das peças. Riscos vão numa seção separada e curta. Limites reais continuam valendo: não fabricar depoimento, não usar marca de veículo ou pessoa real, não copiar texto literal de concorrente, não acessar área restrita.
+5. **Força na copy, sem análise jurídica.** A análise jurídica e de compliance é do time jurídico de quem usa a Central: os prompts não citam leis nem órgãos reguladores, não colocam aviso legal nas peças e não amaciam a copy por motivo jurídico. Valem só os limites de veracidade e de operação: não fabricar depoimento, dado ou número apresentado como real; não usar rosto ou voz de pessoa real sem autorização por escrito; não copiar texto literal de concorrente; não acessar área restrita; pedir "sim" antes de gastar, publicar ou enviar.
 6. **Entrega limpa.** Sem resíduos de processo ("status", "versão", "placeholder", "a confirmar"), sem marcação que quebra no destino quando o destino é Google Docs ou Notion.
 7. **Linguagem que não trava o modelo.** No corpo do prompt, use "análise de concorrência", "mineração de ofertas" e "pesquisa de mercado". Evite termos que os modelos associam a invasão ("espionagem avançada", "hackear", "burlar").
 
@@ -81,7 +81,7 @@ Formato compacto, nesta ordem: resumo de até 5 linhas com o status do contrato 
 Checklist de 8 a 15 itens verificáveis + varredura de resíduos. Status por requisito: CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BLOQUEADO (com o que destrava). Corrija o que falhar antes de entregar.
 
 ## 8. Limites e riscos
-Modo jurídico interno: nada de aviso dentro das peças; seção "Riscos" de até 5 linhas, separada. Limites reais (depoimento, marcas e pessoas reais, cópia literal, área restrita). O que não puder fazer vai para "Não executado e por quê".
+Limites operacionais e de veracidade (depoimento e dado real, rosto e voz de pessoa real com autorização, cópia literal, área restrita, "sim" antes de gastar, publicar ou enviar), sem análise jurídica. Riscos operacionais em até 5 linhas. O que não puder fazer vai para "Não executado e por quê".
 ```
 
 ## Regras de economia de tokens (vão na seção 2 de todo prompt)

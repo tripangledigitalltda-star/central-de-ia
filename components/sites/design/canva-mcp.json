@@ -1,0 +1,10 @@
+{
+  "url": "https://www.canva.dev/docs/mcp/",
+  "title": "Canva MCP",
+  "description": "Conecta o Claude ao Canva para gerar e editar designs.",
+  "tags": [
+    "mcp",
+    "design"
+  ],
+  "pricing": "grátis com conta Canva"
+}

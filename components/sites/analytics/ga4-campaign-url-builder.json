@@ -1,0 +1,10 @@
+{
+  "url": "https://ga-dev-tools.google/campaign-url-builder/",
+  "title": "Construtor de UTM do Google",
+  "description": "Monta links com UTM no padrão do GA4.",
+  "tags": [
+    "utm",
+    "tracking"
+  ],
+  "pricing": "grátis"
+}

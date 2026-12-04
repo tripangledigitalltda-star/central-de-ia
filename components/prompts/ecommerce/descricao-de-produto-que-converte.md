@@ -1,6 +1,6 @@
 ---
 title: Descrição de produto que converte
-description: Escreve o cadastro completo de um produto físico a partir de uma ficha com fonte - pesquisa de palavras-chave sem volume inventado, títulos pontuados com base segura e versão por canal, 5 bullets de benefício, descrição longa em blocos e versões prontas para loja própria, Mercado Livre, Shopee, Amazon e TikTok Shop, com revisão de claims e consistência.
+description: Escreve o cadastro completo de um produto físico a partir de uma ficha com fonte - pesquisa de palavras-chave sem volume inventado, títulos pontuados com base segura e versão por canal, 5 bullets de benefício, descrição longa em blocos e versões prontas para loja própria, Mercado Livre, Shopee, Amazon e TikTok Shop, com revisão de provas e consistência.
 level: modulo
 stage: copy
 etapas: 7
@@ -20,8 +20,8 @@ variables:
   saida: "[padrão = executar aqui] executar aqui ou gerar prompt para preencher a planilha de cadastro em massa do canal"
   destino: "[padrão = aqui no chat] Onde entregar: aqui no chat, Google Docs nativo (uma guia por canal), Notion, CSV ou .md"
 tools: [claude, chatgpt, gemini]
-output: Ficha de atributos com fonte + mapa de palavras-chave + 10 títulos pontuados com base segura + 5 bullets + descrição longa + versões para loja, Mercado Livre, Shopee, Amazon e TikTok Shop + revisão de claims e consistência + handoff
-next: [ecommerce/pagina-de-produto-e-loja, criativos/tiktok-shop, compliance/revisao-de-compliance]
+output: Ficha de atributos com fonte + mapa de palavras-chave + 10 títulos pontuados com base segura + 5 bullets + descrição longa + versões para loja, Mercado Livre, Shopee, Amazon e TikTok Shop + revisão de provas e consistência + handoff
+next: [ecommerce/pagina-de-produto-e-loja, criativos/tiktok-shop]
 tags: [e-commerce, descrição de produto, título de anúncio, palavras-chave, mercado livre, shopee, amazon, tiktok shop, módulo]
 author: Trip Angle
 ---
@@ -74,7 +74,7 @@ Sem {{regras_do_canal}}: confira na central do vendedor ou na página oficial de
 | Bullets | 5, cada um com benefício e característica | Etapa 4 |
 | Descrição | 250 a 500 palavras em blocos | contagem de palavras |
 | Canais | uma versão completa por canal de {{canais}} | Etapa 6 |
-| Conformidade | 0 claim sem prova; 0 marca de terceiro | Etapa 7 |
+| Revisão | 0 claim sem prova; 0 marca de terceiro | Etapa 7 |
 
 ## 5. Etapas
 
@@ -139,10 +139,10 @@ Escreva a versão completa de cada canal de {{canais}}, com os campos do canal n
 Saída: um bloco por canal, com o nome de cada campo em cima e a contagem de caracteres nos campos com limite.
 Checkpoint: nenhuma versão copiada de outra sem adaptar campos e limites.
 
-### Etapa 7 · Revisão de claims e consistência
-1. Claims: saúde, eficácia, "o melhor", "100%", "garantido", resultado corporal ou estético: prova de {{provas}} ou sai. O que restar com risco vai para compliance/revisao-de-compliance.
+### Etapa 7 · Revisão de provas e consistência
+1. Provas: todo número, desempenho ou resultado afirmado tem prova em {{provas}} ou na ficha; sem prova, sai do texto ou fica [PROVA A INSERIR].
 2. Consistência: medidas, cores, nomes de variação e o que vem na caixa idênticos em todos os canais e na página.
-3. Regulatório: número de registro, notificação, certificação ou homologação incluído onde o canal pede, conferido na consulta pública do órgão.
+3. Campos do canal: número de registro, certificação ou homologação incluído onde o canal pede, igual ao da ficha.
 4. Nada de marca de terceiro, foto de concorrente ou texto copiado de outro anúncio.
 
 Saída: `Item | Canal | Problema | Correção | Status (OK, CORRIGIDO, PENDENTE)`
@@ -176,7 +176,7 @@ Destino ({{destino}}): Google Docs com uma guia por canal; CSV com uma linha por
 Status por requisito: CONCLUÍDO, PARCIAL ou BLOQUEADO, com o motivo.
 
 ## 8. Limites e riscos
-- Texto com força e sem aviso legal dentro do cadastro; claim sem prova sai, não ganha ressalva.
+- Texto com força; claim sem prova sai do texto.
 - Limites reais: não inventar atributo, desempenho, certificação ou avaliação; não usar marca, foto ou texto de concorrente; não usar palavra-chave de marca de terceiro.
 - Regras de canal mudam e variam por categoria: só valem com fonte e data; sem conferência, vale a base segura.
-- Riscos (até 5 linhas): anúncio pode ser recusado ou perder exposição por atributo incompleto ou regra mudada; claim de saúde ou eficácia derruba anúncio e gera problema com órgão regulador; divergência de medida entre canais gera devolução.
+- Riscos (até 5 linhas): anúncio pode ser recusado ou perder exposição por atributo incompleto ou regra mudada; claim de saúde ou eficácia sem prova derruba o anúncio; divergência de medida entre canais gera devolução.

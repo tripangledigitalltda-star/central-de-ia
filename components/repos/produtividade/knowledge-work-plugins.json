@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/anthropics/knowledge-work-plugins",
+  "title": "Knowledge Work Plugins",
+  "description": "Plugins oficiais da Anthropic para trabalho do conhecimento (Claude Cowork e Claude Code): marketing, vendas, produto, atendimento e pequenas empresas.",
+  "stars": 37606,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": null,
+  "updatedAt": "2026-12-04T07:28:55Z",
+  "tags": [
+    "plugins",
+    "claude",
+    "marketing",
+    "oficial"
+  ]
+}

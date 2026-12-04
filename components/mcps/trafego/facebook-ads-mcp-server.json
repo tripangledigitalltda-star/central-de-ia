@@ -1,8 +1,8 @@
 {
-  "description": "This project provides an MCP server acting as an interface to the Meta Ads, enabling programmatic access to Meta Ads data and management features.",
+  "description": "Comunitário (não oficial). Para o servidor da própria plataforma, veja Meta Ads MCP (oficial). This project provides an MCP server acting as an interface to the Meta Ads, enabling programmatic access to Meta Ads data and management features.",
   "mcpServers": {
     "fb-ads-mcp-server": {
-      "description": "This project provides an MCP server acting as an interface to the Meta Ads, enabling programmatic access to Meta Ads data and management features.",
+      "description": "Comunitário (não oficial). Para o servidor da própria plataforma, veja Meta Ads MCP (oficial). This project provides an MCP server acting as an interface to the Meta Ads, enabling programmatic access to Meta Ads data and management features.",
       "command": "python",
       "args": [
         "/path/to/your/fb-ads-mcp-server/server.py",

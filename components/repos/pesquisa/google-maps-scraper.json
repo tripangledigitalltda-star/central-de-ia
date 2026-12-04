@@ -1,0 +1,24 @@
+{
+  "url": "https://github.com/gosom/google-maps-scraper",
+  "title": "Google Maps Scraper",
+  "description": "Coleta empresas do Google Maps (nome, telefone, site, avaliações) para prospecção de negócios locais.",
+  "stars": 8618,
+  "language": "Go",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-11-28T11:14:41Z",
+  "tags": [
+    "leads",
+    "google-maps",
+    "prospecção",
+    "agent-skills",
+    "claude-skills",
+    "codex-skills",
+    "distributed-scraper",
+    "distributed-scraping",
+    "golang",
+    "google-maps-scraping",
+    "web-scraper",
+    "web-scraping"
+  ]
+}

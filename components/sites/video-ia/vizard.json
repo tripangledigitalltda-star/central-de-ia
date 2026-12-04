@@ -1,0 +1,11 @@
+{
+  "url": "https://vizard.ai",
+  "title": "Vizard",
+  "description": "Transforma vídeo longo (live, aula, podcast) em cortes curtos com legenda.",
+  "tags": [
+    "cortes",
+    "shorts",
+    "reels"
+  ],
+  "pricing": "freemium: 60 créditos, 720p com marca d'água; API só paga"
+}

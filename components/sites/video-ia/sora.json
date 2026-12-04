@@ -1,10 +1,10 @@
 {
-  "url": "https://openai.com/sora/",
-  "title": "Sora",
-  "description": "Geração de vídeo com áudio (app Sora e API).",
+  "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+  "title": "Sora (descontinuado)",
+  "description": "A OpenAI descontinuou o app e a API do Sora em 2026 (a página oficial agora leva ao aviso de encerramento). Para vídeo com IA em anúncios, use Veo, Kling, Seedance ou Higgsfield, que estão nesta Central.",
   "tags": [
-    "ferramenta comercial",
+    "descontinuado",
     "Vídeo e edição"
   ],
-  "pricing": "pago ou freemium"
+  "pricing": "descontinuado"
 }

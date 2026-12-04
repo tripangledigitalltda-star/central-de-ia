@@ -295,6 +295,5 @@ Varredura de resíduos: procure e remova asteriscos, "#" fora das hashtags finai
 - Rosto, nome e perfil só de quem está no conteúdo e foi informado em {{participantes}}. Sem foto da pessoa, a thumbnail não inventa um rosto parecido.
 - Thumbnail e título não prometem o que o conteúdo não mostra: miniatura enganosa derruba retenção e pode ferir a política da plataforma.
 - Sem número, resultado ou depoimento inventado: o que precisar de prova fica [PROVA A INSERIR].
-- Compliance é do jurídico interno: nenhum aviso legal dentro das peças.
 - Riscos: até 5 linhas no fim do entregável.
 - Não executado e por quê: o que ficou de fora (imagem sem mapa, conteúdo sem minutagem), em até 5 linhas.

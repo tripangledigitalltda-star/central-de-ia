@@ -46,6 +46,18 @@ def build(check_only=False, quiet=False):
             if passo.get("principal") not in ids:
                 passo["principal"] = None
         journeys.append(j)
+    # Em alta: tendências do mercado com os itens da Central para cada uma (trends.json)
+    bruto = hc.load_json(hc.ROOT / "trends.json", {}) or {}
+    em_alta = {"atualizadoEm": bruto.get("atualizadoEm"), "tendencias": []}
+    for tdc in bruto.get("tendencias", []) or []:
+        for ref in tdc.get("itens", []):
+            if ref not in ids:
+                warnings.append(f"em alta {tdc.get('id')}: item não existe {ref}")
+        ruins = [u for u in tdc.get("fontes", []) if not hc._url_ok(u)]
+        for u in ruins:
+            warnings.append(f"em alta {tdc.get('id')}: fonte inválida {u}")
+        em_alta["tendencias"].append(dict(tdc, itens=[r for r in tdc.get("itens", []) if r in ids],
+                                          fontes=[u for u in tdc.get("fontes", []) if hc._url_ok(u)]))
     for it in items:
         if it["type"] == "prompts" and it.get("level") == "mestre":
             faltam = [n for n in range(1, 9) if n not in it.get("secoes", [])]
@@ -81,7 +93,7 @@ def build(check_only=False, quiet=False):
     if aviso and not check_only:
         (hc.ROOT / "THIRD_PARTY_NOTICES.md").write_text(aviso + "\n", encoding="utf-8")
     write_marketplace(cfg, cats, items, bundles, version)
-    catalog = write_dist(cfg, cats, items, bundles, collections, journeys)
+    catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta)
     for w in warnings:
         log("aviso:", w)
     counts = ", ".join(f"{t['label']} {catalog['counts'].get(t['id'], 0)}" for t in hc.TYPES)
@@ -244,7 +256,7 @@ def write_marketplace(cfg, cats, items, bundles, version):
 
 # ---------------------------------------------------------------- dist
 
-def write_dist(cfg, cats, items, bundles, collections=(), journeys=()):
+def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=None):
     dist = hc.DIST
     if dist.exists():
         shutil.rmtree(dist)
@@ -276,6 +288,7 @@ def write_dist(cfg, cats, items, bundles, collections=(), journeys=()):
         "bundles": bundles,
         "collections": list(collections),
         "journeys": list(journeys),
+        "emAlta": em_alta or {"tendencias": []},
         "items": sorted(items, key=lambda x: (x["type"], x["category"], x["name"])),
     }
     api = dist / "api"

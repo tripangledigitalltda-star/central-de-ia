@@ -19,7 +19,7 @@ variables:
   ficha_de_voz: "[opcional] Como o apresentador fala: expressões, ritmo, bordão e palavras proibidas"
   provas: "[opcional] Casos autorizados, prints, dados próprios e demonstrações que podem aparecer no vídeo"
   identidade_visual: "[opcional] Paleta e estilo das thumbnails do canal, para o conceito de thumbnail"
-  tom: "[padrão = direto, específico e com energia de conversa, sem promessa de ganho garantido] Tom do roteiro"
+  tom: "[padrão = direto, específico e com energia de conversa] Tom do roteiro"
   decisoes_travadas: "[opcional] Nomes, ofertas, links, palavras vetadas e tudo o que não pode mudar"
   contexto_da_oferta: "[opcional] Bloco gerado pelo prompt estrategia/contexto-da-oferta, quando o vídeo leva a uma oferta"
   anexos: "[opcional] Lista do que foi enviado junto (transcrições, prints do YouTube Studio, roteiros)"
@@ -82,7 +82,7 @@ O que separa a entrega profissional da amadora nesta missão:
 - Formato de gravação: {{formato_de_gravacao}} (padrão: apresentador falando para a câmera, com B-roll e gravação de tela)
 - Ficha de voz: {{ficha_de_voz}}
 - Identidade visual das thumbnails: {{identidade_visual}}
-- Tom: {{tom}} (padrão: direto, específico e com energia de conversa, sem promessa de ganho garantido)
+- Tom: {{tom}} (padrão: direto, específico e com energia de conversa)
 - Mercado e idioma: {{mercado_idioma}} (padrão: Brasil, português)
 
 **Material de referência (só estrutura, nunca texto) × material do canal**
@@ -325,6 +325,5 @@ Antes de entregar, marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o 
 - **Pacote honesto:** título e thumbnail não prometem o que o vídeo não mostra; miniatura enganosa derruba retenção e pode ferir a política da plataforma.
 - **Referência é estrutura:** não copie frase, história, piada, nome de quadro ou roteiro de outro canal, nem reutilize trecho de vídeo de terceiros sem licença.
 - **Pessoas e marcas:** rosto, nome e voz só de quem aparece no canal; nada de pessoa real ou marca de terceiros como endosso.
-- **Compliance é do jurídico interno:** nenhum aviso legal dentro da fala. Em nicho sensível (saúde, renda, finanças), a força fica e a promessa sem prova vai para "Riscos" (até 5 linhas) com versão segura.
 - **Crescimento limpo:** sem compra de views, inscritos ou comentários e sem troca de comentários entre canais.
 - O que não puder ser feito vai para "Não executado e por quê", em até 5 linhas.

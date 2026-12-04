@@ -3,7 +3,7 @@ title: Montar uma oferta irresistível
 description: Reconstrói o stack pela equação de valor, transformando cada obstáculo do avatar em entregável ou bônus com objeção nomeada, corta o que não mexe em nenhuma alavanca, dá valor de referência com base, define 3 opções de garantia, ancoragem honesta, urgência real e nome pontuado, e escreve o texto de apresentação da oferta.
 level: modulo
 stage: oferta
-etapas: 8
+etapas: 7
 tempo: 20-35 min
 variables:
   produto: "[obrigatório] Produto e promessa principal"
@@ -110,7 +110,7 @@ Checkpoint: soma do valor de referência ao lado do preço; nenhum bônus "de vo
 
 ### Etapa 5 · Garantia, ancoragem e urgência
 Objetivo: reduzir o risco certo e dar um motivo real para agir agora.
-1. Garantia em 3 opções: (A) incondicional de {{garantia_base}}, lembrando que no Brasil a compra online já tem 7 dias de arrependimento pelo art. 49 do CDC; (B) incondicional estendida, de 15 a 30 dias; (C) condicional de ação ("aplique X por Y dias; sem Z, devolvemos").
+1. Garantia em 3 opções: (A) incondicional de {{garantia_base}}; (B) incondicional estendida, de 15 a 30 dias; (C) condicional de ação ("aplique X por Y dias; sem Z, devolvemos").
 
 | Garantia | Risco do comprador que cobre | Risco para a operação | Texto curto |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Checkpoint: vencedor com 4 ou mais em especificidade.
 ### Etapa 7 · Texto de apresentação da oferta
 Objetivo: a peça que apresenta a oferta na página ou no fim da VSL.
 Estrutura, de 180 a 300 palavras, em texto corrido e com força: o que é e para quem → o que a pessoa recebe (stack com o valor de cada item) → bônus e a objeção que cada um derruba → soma do valor diante do preço → garantia recomendada → urgência real (ou custo de esperar) → CTA com a próxima ação.
-Onde faltar prova, deixe [PROVA A INSERIR]. Sem aviso legal dentro do texto.
+Onde faltar prova, deixe [PROVA A INSERIR].
 Checkpoint: contagem de palavras informada; nenhum número sem fonte.
 
 ## 6. Entregável final
@@ -168,6 +168,6 @@ Próxima ação única:
 Status por requisito: CONCLUÍDO, PARCIAL (com número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Não prometer resultado garantido nem garantia que a operação não cumpre.
+- Não oferecer garantia que a operação não cumpre; promessa sem prova leva [PROVA A INSERIR].
 - Não inventar escassez, contador falso, depoimento ou preço "de" que nunca existiu.
-- Compliance é do jurídico interno: nenhum aviso dentro do texto de apresentação; riscos, se houver, em até 5 linhas separadas no fim.
+- Não executado e por quê, se houver, em até 5 linhas no fim.

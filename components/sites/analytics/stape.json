@@ -1,0 +1,11 @@
+{
+  "url": "https://stape.io",
+  "title": "Stape",
+  "description": "Hospedagem de GTM server-side e gateway de API de Conversões. Tem MCP.",
+  "tags": [
+    "server-side",
+    "capi",
+    "tracking"
+  ],
+  "pricing": "freemium: grátis até 10 mil requisições por mês; Pro a partir de US$ 17/mês"
+}

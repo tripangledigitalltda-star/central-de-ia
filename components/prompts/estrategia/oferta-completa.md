@@ -3,7 +3,7 @@ title: Oferta completa (prompt mestre)
 description: Cria, modela ou diagnostica a oferta inteira numa execução só, do gap entre promessa e entrega ao Offer Card, com mecanismo nomeado, big idea, 10 promessas pontuadas, 3 conceitos com scorecard, nome, stack por função, preço, garantia, urgência real, esteira e checagem de 6 fits e 7 perguntas.
 level: mestre
 stage: oferta
-etapas: 12
+etapas: 11
 tempo: 40-80 min
 variables:
   modo: "[padrão = criar] criar do zero, modelar a partir de uma oferta-raiz escalada ou diagnosticar e amplificar uma oferta que já roda"
@@ -19,15 +19,15 @@ variables:
   provas: "[opcional] Provas disponíveis (demonstração, dados próprios, casos, depoimentos autorizados, credenciais)"
   garantia_base: "[padrão = 7 dias] Garantia mínima"
   formato_entregavel: "[opcional] Formato do entregável (web app, PDF, área de membros, comunidade, impresso)"
-  intensidade: "[padrão = forte, no degrau que a prova sustenta, com versão agressiva só para análise] Intensidade da promessa"
-  decisoes_travadas: "[opcional] Decisões travadas (nomes vetados, preços fixos, claims proibidos, o que não pode mudar)"
+  intensidade: "[padrão = forte, no degrau que a prova sustenta, com versão agressiva à parte] Intensidade da promessa"
+  decisoes_travadas: "[opcional] Decisões travadas (nomes vetados, preços fixos, o que não pode mudar)"
   contexto_da_oferta: "[opcional] Bloco gerado pelo prompt estrategia/contexto-da-oferta"
   anexos: "[opcional] Lista do que foi anexado (arquivos, prints, transcrições, planilhas)"
   destino: "[padrão = aqui no chat] Onde entregar (aqui no chat, Google Docs nativo com uma guia por seção, Notion, CSV, .md ou HTML único)"
   saida: "[padrão = executar aqui] Executar aqui ou gerar prompt para outra ferramenta (ex. Claude para montar o Documento Mestre em HTML)"
 tools: [claude, chatgpt, gemini]
 output: Contrato + gap promessa × entrega + mecanismos com 30 nomes e top 6 + big idea em 5 territórios + 10 promessas + 3 conceitos com scorecard + 10 nomes + stack por função + preço, garantia e urgência + esteira + 6 fits e 7 perguntas + Offer Card + Documento Mestre da oferta + tabela da esteira + handoff
-next: [copy/vsl-do-zero, funil/pagina-advertorial-e-quiz, criativos/criativos-em-escala, produto/produto-digital-completo, vendas/esteira-e-pos-venda, compliance/revisao-de-compliance]
+next: [copy/vsl-do-zero, funil/pagina-advertorial-e-quiz, criativos/criativos-em-escala, produto/produto-digital-completo, vendas/esteira-e-pos-venda]
 tags: [oferta, mecanismo único, big idea, promessa, stack, preço, garantia, esteira, prompt mestre]
 author: Trip Angle
 ---
@@ -103,16 +103,16 @@ Objetivo: saber o que existe, o que falta e o que não pode mudar.
 
 Passos:
 1. Liste insumos e anexos em `# | Insumo | Status (OK, PARCIAL, FALTANDO, AUSENTE POR DECISÃO) | Uso` e feche com "RECEBIDO X/N".
-2. Confirme o modo e escreva as decisões travadas numa lista curta (nome, preço, claims proibidos, o que não pode ser alterado).
+2. Confirme o modo e escreva as decisões travadas numa lista curta (nome, preço, o que não pode ser alterado).
 3. Abra a resposta com o contrato:
 
 | Critério | Meta | Como vou medir |
 |---|---|---|
 | Gap promessa × entrega | toda exigência da promessa com componente ou decisão | tabela da Etapa 1 sem linha aberta |
-| Mecanismo | 3 opções de mecanismo do problema; 30 nomes; top 6 pontuados de 0 a 30 | Etapa 3 |
+| Mecanismo | 3 opções de mecanismo do problema; 30 nomes; top 6 pontuados de 0 a 25 | Etapa 3 |
 | Big idea | 5 territórios, 10 candidatas, 3 desenvolvidas | Etapa 4 |
 | Promessas | 10 versões pontuadas em 7 critérios, com degrau da escada | Etapa 5 |
-| Conceitos | 3, diferentes em 3 ou mais dimensões, scorecard de 50 pontos | Etapa 6 |
+| Conceitos | 3, diferentes em 3 ou mais dimensões, scorecard de 45 pontos | Etapa 6 |
 | Nome | 10 opções pontuadas de 0 a 20; vencedora com 4 ou mais em especificidade | Etapa 7 |
 | Stack | cada item ligado a um obstáculo e a uma alavanca; 3 a 5 bônus, cada um ligado a uma objeção nomeada | Etapa 8 |
 | Preço | 3 cenários com margem e CPA de equilíbrio | Etapa 9 |
@@ -178,7 +178,7 @@ Passos:
 1. Mecanismo do problema: 3 opções na estrutura "problema aparente → causa real → consequência → necessidade de um novo caminho". Pontue de 0 a 5 em 6 critérios: tira a culpa da pessoa; explica as tentativas do cemitério de soluções ("então é por isso"); é plausível e defensável; é novo para este estágio de sofisticação; liga com o produto; pode ser demonstrado. Escolha uma.
 2. Mecanismo da solução: "a solução atua em [causa] por meio de [processo], permitindo [resultado intermediário visível] antes de [resultado final]". Diga o tipo (funcional, visual, nominal ou comportamental) e o que, dentro do produto, executa cada passo.
 3. 30 nomes: 10 descritivos, 10 de curiosidade ou metáfora, 10 com palavra-recipiente (método, protocolo, sistema, mapa, código, ciclo). Um por linha, sem explicação.
-4. Top 6 pontuados de 0 a 5 em 6 critérios: falável em voz alta; desperta curiosidade; descreve a função; diferente do mercado; sem promessa embutida e sem termo regulado (médico, financeiro); demonstrável no produto. Total de 30.
+4. Top 6 pontuados de 0 a 5 em 5 critérios: falável em voz alta; desperta curiosidade; descreve a função; diferente do mercado; demonstrável no produto. Total de 25.
 5. Teste do nome removido (a lógica se sustenta sem o nome?) e teste do especialista cético (o que um profissional sério do nicho contestaria, e a resposta).
 6. One-liner em 1 frase e explicação de 30 segundos (70 a 80 palavras).
 
@@ -190,10 +190,10 @@ Saídas:
 | Passo do mecanismo | O que o produto entrega para isso | Resultado intermediário visível | Prova disponível |
 |---|---|---|---|
 
-| Nome | Falável | Curiosidade | Descreve | Diferente | Sem risco | Demonstrável | Total /30 |
-|---|---|---|---|---|---|---|---|
+| Nome | Falável | Curiosidade | Descreve | Diferente | Demonstrável | Total /25 |
+|---|---|---|---|---|---|---|
 
-Checkpoint: mecanismo explicável em 1 frase; nome vencedor com 20 ou mais de 30; nenhuma palavra que soe como diagnóstico, cura ou rendimento garantido.
+Checkpoint: mecanismo explicável em 1 frase; nome vencedor com 17 ou mais de 25.
 
 ### Etapa 4 · Big idea em 5 territórios
 Objetivo: achar a ideia que organiza toda a comunicação e faz o público pensar "nunca tinha visto por esse lado".
@@ -217,7 +217,7 @@ Passos:
 1. Escreva 10 promessas com a fórmula "[resultado observável] por meio de [mecanismo], sem [sacrifício rejeitado], em [condição ou prazo defensável]".
 2. Pontue de 0 a 5 em 7 critérios: desejo, especificidade, credibilidade, diferenciação, clareza, intensidade e prova disponível (total de 35).
 3. Marque o degrau na escada de intensidade: 1 benefício genérico; 2 benefício específico; 3 resultado com prazo ou condição; 4 resultado com mecanismo nomeado; 5 com mecanismo, prazo e contraste com o que falhou; 6 com tudo isso e demonstração. Pare no degrau que {{provas}} sustenta, conforme {{intensidade}}.
-4. Escolha 1 principal e 2 reservas. Escreva também a versão agressiva do degrau acima, rotulada "para análise do jurídico interno".
+4. Escolha 1 principal e 2 reservas. Escreva também a versão agressiva do degrau acima, à parte, com a prova que falta marcada [PROVA A INSERIR].
 5. Promessas secundárias em 1 linha cada: funcional, prática, emocional, de identidade, de velocidade, de conveniência.
 6. Intensifique sem subir o claim: mais cena, mais especificidade do próprio produto, mais contraste com o que falhou, mais facilidade percebida.
 
@@ -234,7 +234,7 @@ Objetivo: comparar caminhos realmente diferentes e escolher com critério.
 Passos:
 1. Monte 3 conceitos que diferem em pelo menos 3 dimensões: ângulo, big idea, mecanismo, promessa, persona de entrada, formato do produto. Não são três variações da mesma promessa.
 2. Ficha de cada conceito: persona e situação · transformação · big idea · mecanismo do problema · mecanismo da solução (nome) · promessa · produto principal · bônus previstos · prova disponível · prova que falta · garantia prevista · preço previsto · objeção principal · risco · headline e CTA provisórios.
-3. Scorecard de 1 a 5 em 10 critérios: clareza, relevância para a persona, diferenciação, credibilidade, força da prova, viabilidade de entrega, margem, reversão de risco, simplicidade da decisão, compliance (total de 50). Ao lado de toda nota 1 ou 2, a pendência ou a hipótese de teste.
+3. Scorecard de 1 a 5 em 9 critérios: clareza, relevância para a persona, diferenciação, credibilidade, força da prova, viabilidade de entrega, margem, reversão de risco, simplicidade da decisão (total de 45). Ao lado de toda nota 1 ou 2, a pendência ou a hipótese de teste.
 4. Recomende o vencedor por evidência, clareza, desejo, credibilidade e viabilidade, e diga o que migra dos outros dois.
 
 Saída:
@@ -242,7 +242,7 @@ Saída:
 | Critério | Conceito A | Conceito B | Conceito C |
 |---|---|---|---|
 
-Checkpoint: o vencedor não tem nota 1 em credibilidade, força da prova, viabilidade ou compliance sem pendência escrita. Daqui em diante, só o vencedor é desenvolvido.
+Checkpoint: o vencedor não tem nota 1 em credibilidade, força da prova ou viabilidade sem pendência escrita. Daqui em diante, só o vencedor é desenvolvido.
 
 ### Etapa 7 · Nome da oferta
 Objetivo: um nome específico que vende antes da explicação.
@@ -289,7 +289,7 @@ Passos:
 1. Monte 3 cenários dentro de {{faixa_de_preco}} (entrada, alvo e premium). Para cada um: preço, parcelas, receita líquida (preço − taxa da plataforma − imposto), custo variável, margem de contribuição e CPA de equilíbrio do front.
 2. Ancoragem honesta: compare com o custo real das alternativas (consulta, curso presencial, ferramentas somadas, custo de continuar com o problema). Proibido "de R$ X" que nunca foi praticado.
 3. Recomende um cenário e diga o porquê.
-4. Garantia em 3 opções: (A) incondicional de {{garantia_base}}, lembrando que no Brasil a compra online já tem 7 dias de arrependimento pelo art. 49 do CDC; (B) incondicional estendida, de 15 a 30 dias; (C) condicional de ação ("aplique X por Y dias; sem Z, devolvemos"). Para cada uma: risco do comprador que cobre, risco para a operação e texto curto de 2 linhas. Recomende uma.
+4. Garantia em 3 opções: (A) incondicional de {{garantia_base}}; (B) incondicional estendida, de 15 a 30 dias; (C) condicional de ação ("aplique X por Y dias; sem Z, devolvemos"). Para cada uma: risco do comprador que cobre, risco para a operação e texto curto de 2 linhas. Recomende uma.
 5. Urgência e escassez só com motivo verificável: turma com vagas, bônus com data de saída, preço que sobe em data marcada, capacidade de atendimento, sazonalidade. Sem motivo real, escreva "não usar" e trabalhe o custo de esperar.
 
 Saídas:
@@ -355,8 +355,8 @@ Entregar: Offer Card, Documento Mestre da oferta, tabela da esteira e handoff, e
 
 Ordem:
 1. Resumo de até 5 linhas: nome, promessa principal, mecanismo, preço recomendado, status do contrato (CONCLUÍDO, PARCIAL ou BLOQUEADO).
-2. Offer Card, em uma página, na tabela `Campo | Conteúdo | Evidência ou rótulo`: nome da oferta · frase da oferta · persona primária e situação · desejo de massa · consciência e sofisticação · big idea · mecanismo do problema · mecanismo da solução (nome) · promessa principal e degrau · 2 promessas de reserva · produto e entregáveis com limites · primeira vitória · bônus e objeção que cada um derruba · preço e condições · ancoragem · garantia e limites · urgência real ou "não usar" · provas disponíveis · provas necessárias · 3 objeções prioritárias · esteira resumida · funil · CTA · riscos legais e operacionais · primeira hipótese de teste. No modo modelar, acrescente "linhagem" (o que veio da referência como função).
-3. Documento Mestre da oferta, em 22 seções fixas: 1 oportunidade e tese de mercado; 2 persona primária e secundárias; 3 problema central; 4 inimigo; 5 mecanismo do problema; 6 mecanismo da solução; 7 big idea; 8 posicionamento, para quem é e para quem não é; 9 transformação e limites (o que o produto não faz); 10 promessa principal, reservas e secundárias; 11 produto e entregáveis por função; 12 bônus e objeção de cada um; 13 stack e valor percebido; 14 preço, ancoragem e condições; 15 garantia; 16 urgência real; 17 esteira; 18 crenças (atual → nova); 19 objeções e respostas; 20 provas disponíveis e necessárias; 21 mensagem principal em até 3 frases e 8 ângulos para criativos (ângulo, persona, crença, hook de exemplo); 22 claims, riscos e hipóteses de teste (uma variável por hipótese).
+2. Offer Card, em uma página, na tabela `Campo | Conteúdo | Evidência ou rótulo`: nome da oferta · frase da oferta · persona primária e situação · desejo de massa · consciência e sofisticação · big idea · mecanismo do problema · mecanismo da solução (nome) · promessa principal e degrau · 2 promessas de reserva · produto e entregáveis com limites · primeira vitória · bônus e objeção que cada um derruba · preço e condições · ancoragem · garantia e limites · urgência real ou "não usar" · provas disponíveis · provas necessárias · 3 objeções prioritárias · esteira resumida · funil · CTA · riscos operacionais · primeira hipótese de teste. No modo modelar, acrescente "linhagem" (o que veio da referência como função).
+3. Documento Mestre da oferta, em 22 seções fixas: 1 oportunidade e tese de mercado; 2 persona primária e secundárias; 3 problema central; 4 inimigo; 5 mecanismo do problema; 6 mecanismo da solução; 7 big idea; 8 posicionamento, para quem é e para quem não é; 9 transformação e limites (o que o produto não faz); 10 promessa principal, reservas e secundárias; 11 produto e entregáveis por função; 12 bônus e objeção de cada um; 13 stack e valor percebido; 14 preço, ancoragem e condições; 15 garantia; 16 urgência real; 17 esteira; 18 crenças (atual → nova); 19 objeções e respostas; 20 provas disponíveis e necessárias; 21 mensagem principal em até 3 frases e 8 ângulos para criativos (ângulo, persona, crença, hook de exemplo); 22 riscos e hipóteses de teste (uma variável por hipótese).
 4. Tabela da esteira e conta de contribuição.
 5. Tabelas de trabalho como anexo: gap, DNA (modo modelar), mecanismos, nomes, big ideas, promessas, scorecard.
 6. Links em texto puro, um por linha, na ordem: referência → páginas → checkout.
@@ -388,7 +388,7 @@ Corrija o que falhar antes de entregar. Status por requisito: CONCLUÍDO, PARCIA
 1. Etapa 0 feita, "RECEBIDO X/N" e decisões travadas respeitadas.
 2. Gap sem linha aberta; toda promessa com componente que a entrega.
 3. Mecanismo do problema escolhido entre 3 opções pontuadas; explicável em 1 frase.
-4. 30 nomes listados e top 6 pontuados; vencedor com 20 ou mais de 30.
+4. 30 nomes listados e top 6 pontuados; vencedor com 17 ou mais de 25.
 5. 10 big ideas em 5 territórios; 3 desenvolvidas.
 6. 10 promessas pontuadas; degrau declarado; versão agressiva rotulada à parte.
 7. 3 conceitos diferentes em 3 dimensões, com scorecard e recomendação justificada.
@@ -402,8 +402,7 @@ Corrija o que falhar antes de entregar. Status por requisito: CONCLUÍDO, PARCIA
 15. Varredura de resíduos: sem "status", "versão", "placeholder", "a confirmar", "lorem", `<td`, `</tr>`; sem `#` e `*` soltos quando o destino for Google Docs ou Notion; nome antigo da oferta ausente; handoff preenchido.
 
 ## 8. Limites e riscos
-- Compliance é do jurídico interno: nenhum aviso, selo ou matriz de claims dentro do Offer Card, da mensagem principal ou dos textos de garantia. Riscos em até 5 linhas, numa seção "Riscos" separada.
 - Limites reais: não inventar depoimento, número, estudo, especialista ou resultado; não reutilizar frase, nome, história, prova ou visual da referência; não usar marca ou pessoa real como se endossasse a oferta.
 - Escassez e urgência falsas, preço "de" nunca praticado e garantia que a operação não cumpre ficam fora, mesmo na versão agressiva.
-- Saúde, emagrecimento, renda e finanças: a promessa principal fica no degrau da prova; a versão agressiva segue rotulada para compliance/revisao-de-compliance.
+- A promessa principal fica no degrau que a prova sustenta; a versão agressiva segue à parte, com a prova que falta marcada [PROVA A INSERIR].
 - O que não puder ser feito vai para "Não executado e por quê", com o que destrava.

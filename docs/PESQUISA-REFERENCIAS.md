@@ -267,7 +267,6 @@ Inspiração: versionamento git do PromptHub e rollback do Snippets AI e do Prom
 
 **Extras baratos que não entraram no top 12:**
 - Botões "Abrir no Gemini" e "Abrir no Perplexity".
-- Campo `risco` (saúde, renda, antes e depois) que adiciona automaticamente um rodapé de compliance aos prompts de copy.
 - Página "Para quem" (afiliado, produtor, copywriter, gestor de tráfego, editor), no estilo das páginas "for" do God of Prompt.
 
 ---
@@ -289,7 +288,6 @@ A coluna "Categoria atual" indica onde cada etapa se encaixa no `categories.json
 | `funil` | Funil e páginas | `funil` | pré-lander, advertorial, quiz, página de VSL, checkout, bump e upsell, obrigado | `pre-lander`, `quiz`, `pagina-vsl`, `pagina-de-vendas`, `checkout`, `order-bump`, `upsell`, `downsell`, `pagina-obrigado`, `cro` |
 | `trafego` | Tráfego | `trafego` | estrutura de campanha, públicos, teste de criativo, leitura de métricas, escala, tracking | `meta-ads`, `google-ads`, `tiktok-ads`, `estrutura-de-campanha`, `publicos`, `teste-de-criativos`, `escala`, `metricas`, `utm`, `pixel-capi` |
 | `pos-venda` | Pós-venda e backend | `vendas` / `email-whatsapp` | onboarding, recuperação, Pix e boleto, reembolso, ascensão, retenção | `onboarding`, `recuperacao-carrinho`, `pix-boleto`, `reducao-reembolso`, `ascensao`, `whatsapp`, `email`, `upsell-pos-compra`, `depoimentos` |
-| `compliance` | Compliance | `compliance` | políticas de anúncio, claims, LGPD, versão segura | `politicas-meta`, `cdc`, `conar`, `anvisa`, `lgpd`, `claims`, `disclaimer`, `versao-segura`, `antes-depois` |
 
 ### Eixos secundários (facetas para filtro e ⌘K)
 
@@ -305,7 +303,6 @@ A coluna "Categoria atual" indica onde cada etapa se encaixa no `categories.json
 | `insumo` | link-anuncio, transcricao-vsl, url-pagina, prints, metricas, comentarios, nenhum | Diz o que a pessoa precisa ter em mãos antes de usar |
 | `saida` | lista, tabela, roteiro, analise, copy-pronta, plano, checklist | Mostra o tipo de entrega |
 | `nivel` | iniciante, intermediario, avancado | Trilha de aprendizado |
-| `risco` | baixo, medio, alto (com motivo: saude, renda, antes-depois, garantia) | Dispara o rodapé de compliance |
 | `status` | rascunho, testado, controle | Selo de maturidade (Top 12, item 5) |
 | `tools` | claude, chatgpt, gemini, perplexity | Já existe: botões "abrir no modelo" |
 

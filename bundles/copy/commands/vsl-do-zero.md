@@ -6,7 +6,7 @@ argument-hint: "[modo] [produto] [promessa_e_mecanismo] [avatar] [preco_bonus_ga
 <!-- Central de IA Trip Angle · prompt copy/vsl-do-zero -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: produto (Produto e entregáveis: nome, formato, o que a pessoa recebe, em quanto tempo e como acessa); promessa_e_mecanismo (Promessa principal, big idea, mecanismo do problema e mecanismo da solução (ou o Offer Card do prompt estrategia/oferta-completa)); avatar (Avatar por situação: circunstância, dores, desejos, tentativas que falharam, objeções e frases reais (ou o dossiê do prompt estrategia/avatar-e-pesquisa-de-publico)); preco_bonus_garantia (Preço e parcelas, ancoragem permitida, bônus, garantia e o motivo real de urgência (se houver)). Opcionais: modo (Criar do zero, modelar a partir de uma VSL de referência ou reescrever uma VSL que já roda; padrão: criar do zero); provas (Provas reais disponíveis: depoimentos autorizados, prints, dados próprios, demonstrações, credenciais, história verdadeira do criador); nivel_de_consciencia (Nível de consciência do tráfego que vai assistir; padrão: diagnosticar pelos insumos); sofisticacao (Estágio de sofisticação do mercado (1 a 5); padrão: diagnosticar pelos insumos); duracao (Duração alvo (mini VSL de 4 a 8 min, VSL padrão de 10 a 15 min, longa de 20 a 40 min); padrão: 10 min); formato_e_narrador (Formato e quem fala (expert em câmera, slides, narração com B-roll, UGC, avatar de IA); padrão: narração em primeira pessoa com B-roll e texto na tela); tipo_de_lead (Tipo de lead que você quer testar primeiro, se já tiver preferência; padrão: escolher pela matriz); anuncios (Anúncios que vão levar tráfego para a VSL (transcrição ou texto, numerados), para checar a congruência); vsl_base (Modo modelar, raio-X ou transcrição da VSL de referência. Modo reescrever, transcrição da VSL atual); retencao (Modo reescrever, curva de retenção da VSL atual (% por minuto e % que chega ao pitch)); player (Player onde a VSL vai rodar, para configurar o segundo do botão; padrão: Vturb); tom (Tom e intensidade; padrão: intenso e humanizado, agressivo contra o problema e nunca contra a pessoa, sem promessa de ganho garantido); decisoes_travadas (Nomes, preços, promessas, palavras vetadas e tudo o que não pode mudar); contexto_da_oferta (Bloco de contexto gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que foi enviado junto (arquivos, links, transcrições)); mercado_idioma (Mercado e idioma da VSL; padrão: Brasil, português); destino (Onde entregar: aqui, Google Docs nativo (uma guia por item), Notion, .md ou HTML único; padrão: aqui no chat); saida (Executar aqui ou gerar prompt completo para outra IA escrever (Claude, ChatGPT, Gemini); padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: produto (Produto e entregáveis: nome, formato, o que a pessoa recebe, em quanto tempo e como acessa); promessa_e_mecanismo (Promessa principal, big idea, mecanismo do problema e mecanismo da solução (ou o Offer Card do prompt estrategia/oferta-completa)); avatar (Avatar por situação: circunstância, dores, desejos, tentativas que falharam, objeções e frases reais (ou o dossiê do prompt estrategia/avatar-e-pesquisa-de-publico)); preco_bonus_garantia (Preço e parcelas, ancoragem permitida, bônus, garantia e o motivo real de urgência (se houver)). Opcionais: modo (Criar do zero, modelar a partir de uma VSL de referência ou reescrever uma VSL que já roda; padrão: criar do zero); provas (Provas reais disponíveis: depoimentos autorizados, prints, dados próprios, demonstrações, credenciais, história verdadeira do criador); nivel_de_consciencia (Nível de consciência do tráfego que vai assistir; padrão: diagnosticar pelos insumos); sofisticacao (Estágio de sofisticação do mercado (1 a 5); padrão: diagnosticar pelos insumos); duracao (Duração alvo (mini VSL de 4 a 8 min, VSL padrão de 10 a 15 min, longa de 20 a 40 min); padrão: 10 min); formato_e_narrador (Formato e quem fala (expert em câmera, slides, narração com B-roll, UGC, avatar de IA); padrão: narração em primeira pessoa com B-roll e texto na tela); tipo_de_lead (Tipo de lead que você quer testar primeiro, se já tiver preferência; padrão: escolher pela matriz); anuncios (Anúncios que vão levar tráfego para a VSL (transcrição ou texto, numerados), para checar a congruência); vsl_base (Modo modelar, raio-X ou transcrição da VSL de referência. Modo reescrever, transcrição da VSL atual); retencao (Modo reescrever, curva de retenção da VSL atual (% por minuto e % que chega ao pitch)); player (Player onde a VSL vai rodar, para configurar o segundo do botão; padrão: Vturb); tom (Tom e intensidade; padrão: intenso e humanizado, agressivo contra o problema e nunca contra a pessoa); decisoes_travadas (Nomes, preços, promessas, palavras vetadas e tudo o que não pode mudar); contexto_da_oferta (Bloco de contexto gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que foi enviado junto (arquivos, links, transcrições)); mercado_idioma (Mercado e idioma da VSL; padrão: Brasil, português); destino (Onde entregar: aqui, Google Docs nativo (uma guia por item), Notion, .md ou HTML único; padrão: aqui no chat); saida (Executar aqui ou gerar prompt completo para outra IA escrever (Claude, ChatGPT, Gemini); padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # VSL do zero · Prompt mestre Trip Angle
 
@@ -52,7 +52,7 @@ O que separa a entrega profissional da amadora nesta missão:
 - Formato e narrador: [formato_e_narrador] (padrão: narração em primeira pessoa com B-roll e texto na tela)
 - Tipo de lead preferido: [tipo_de_lead] (padrão: escolher pela matriz)
 - Player: [player] (padrão: Vturb)
-- Tom: [tom] (padrão: intenso e humanizado, agressivo contra o problema e nunca contra a pessoa, sem promessa de ganho garantido)
+- Tom: [tom] (padrão: intenso e humanizado, agressivo contra o problema e nunca contra a pessoa)
 
 **Material de referência (só função, nunca texto) × material da oferta**
 - Anúncios que levam tráfego (são da oferta): [anuncios]
@@ -90,7 +90,7 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 | Destino | [destino] | gravação confirmada |
 
 4. **Pergunta única:** se faltar insumo obrigatório (produto, promessa e mecanismo, avatar, preço, bônus e garantia), liste tudo o que falta num só bloco e pare. É o único ponto em que você para. O resto começa já, com premissas declaradas.
-5. **Decisões travadas:** nome, preço, promessa, mercado, idioma, duração e o que vier em [decisoes_travadas] não mudam. Se uma decisão travada enfraquecer a VSL, diga isso em até 3 linhas na seção de riscos e siga com ela.
+5. **Decisões travadas:** nome, preço, promessa, mercado, idioma, duração e o que vier em [decisoes_travadas] não mudam. Se uma decisão travada enfraquecer a VSL, diga isso em até 3 linhas em "Riscos e restrições" do handoff e siga com ela.
 
 **Checkpoint interno:** todos os N insumos estão listados e lidos? O contrato tem metas numéricas? Sem isso, não avance.
 
@@ -104,7 +104,7 @@ Campo vazio ou que chegar ainda com o nome entre chaves duplas usa o padrão ent
 3. **Desejo de massa e ângulo.** Qual desejo que já existe a VSL canaliza; o recorte (ângulo) e o inimigo (método antigo, crença, indústria), nunca uma pessoa.
 4. **Big idea:** uma frase, uma ideia só (Regra do Um de Masterson e Forde).
 5. **Mecanismos.** Mecanismo do problema (por que tudo o que a pessoa tentou falhou, sem culpá-la) e mecanismo da solução (como o produto ataca essa causa). Teste do nome removido: a lógica se sustenta sem o nome bonito?
-6. **Promessa.** Suba a escada de intensidade (1 benefício genérico · 2 resultado concreto · 3 com prazo ou condição · 4 com mecanismo nomeado · 5 com contraste com o que falhou · 6 com demonstração). Escreva no degrau mais alto que a oferta comporta; o que depender de prova ausente leva `[PROVA A INSERIR]` e ganha versão segura na tabela de claims.
+6. **Promessa.** Suba a escada de intensidade (1 benefício genérico · 2 resultado concreto · 3 com prazo ou condição · 4 com mecanismo nomeado · 5 com contraste com o que falhou · 6 com demonstração). Escreva no degrau mais alto que a oferta comporta; o que depender de prova ausente leva `[PROVA A INSERIR]` e entra na lista de provas a produzir.
 7. **Mudança central de crença:** "Hoje acredita que ___. Ao final da VSL, acredita que ___." E a transformação de identidade: "Não quer só ___. Quer deixar de ser ___ e passar a ser ___."
 8. **Escada de crenças:** 5 a 7 degraus, do problema reconhecido até "agir agora é a decisão óbvia", cada um com o bloco onde acontece e a prova que precisa.
 9. **Objeções:** a dominante e mais 4, cada uma com o bloco que a responde.
@@ -217,24 +217,21 @@ B-roll: [cenas, uma por troca visual]
 
 **Checkpoint interno:** preço, garantia e bônus batem palavra por palavra com os insumos? Existem pelo menos 2 CTAs falados? Alguma urgência sem motivo real?
 
-### Etapa 6 · Revisão de ritmo, contagem e claims
-**Objetivo:** garantir que o roteiro cabe na duração e que nada promete sem sustentação.
+### Etapa 6 · Revisão de ritmo, contagem e provas
+**Objetivo:** garantir que o roteiro cabe na duração e que nenhuma prova foi inventada.
 
 1. Conte as palavras reais de cada bloco. Desvio acima de 10% da meta: reescreva o bloco até entrar na faixa. Não ajuste mexendo na meta.
 2. Confira: lead até 225 palavras; pitch na marcação; todos os loops fechados; um mecanismo de cada tipo; CTA pelo menos 2 vezes.
 3. Leia como quem grava: corte frase que trava, palavra difícil de pronunciar e repetição em sequência.
 4. Revisão de copy: a abertura isola a persona; a promessa é específica; a prova está perto do claim; a fala é com "você"; cada bloco termina puxando o próximo; a ação pedida é uma só.
-5. Monte a tabela de claims.
+5. Toda promessa tem a prova de [provas] por perto ou o marcador `[PROVA A INSERIR: tipo]`, listado em provas a produzir.
 
 **Saída:**
 
 | Bloco | Meta | Real | Desvio | Ajuste feito |
 |---|---|---|---|---|
 
-| Claim | Bloco | Prova disponível | Status | Versão segura se a prova não vier |
-|---|---|---|---|---|
-
-**Checkpoint interno:** todos os blocos dentro de 10%? Toda linha da tabela de claims com status?
+**Checkpoint interno:** todos os blocos dentro de 10%? Toda promessa com prova ou marcador?
 
 ### Etapa 7 · Cortes derivados
 **Objetivo:** tirar do mesmo corpo as versões curtas para tráfego e página.
@@ -269,7 +266,7 @@ Nesta ordem, sem preâmbulo:
 4. **3 leads** A, B e C, com a tabela-resumo (Etapa 2).
 5. **Tabela de blocos** com minutagem e a marcação do pitch (Etapa 3).
 6. **Roteiro completo**, blocos 1 a 14, com o lead A no bloco 1 (Etapas 4 e 5).
-7. **Contagem e tabela de claims** (Etapa 6).
+7. **Contagem e revisão** (Etapa 6).
 8. **Cortes** de 2 a 4 min e de 60 a 90 s (Etapa 7).
 9. **Congruência**, headline da página e provas a produzir (Etapa 8).
 10. **Links** citados, em texto puro, um por linha.
@@ -285,7 +282,7 @@ Entradas utilizadas:
 Evidências confirmadas:
 Hipóteses abertas:
 Decisões aprovadas: lead A, mecanismos, preço, minuto do pitch
-Artefatos produzidos: roteiro, 3 leads, cortes, tabela de claims (com o local de gravação)
+Artefatos produzidos: roteiro, 3 leads, cortes (com o local de gravação)
 Claims e provas pendentes:
 Riscos e restrições:
 Métrica principal: retenção no segundo do pitch e cliques no CTA ÷ chegadas ao pitch
@@ -314,7 +311,6 @@ Antes de entregar, marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o 
 **Varredura de resíduos** (no roteiro, nos leads e nos cortes; as tabelas de controle ficam como estão): remova `<td`, `</tr>`, "status", "versão", "placeholder", "lorem", "a confirmar", "em definição", "exemplo de frase", notas internas na fala. Em Google Docs e Notion, remova também `#`, `*` e travessão usado como separador. Os únicos marcadores permitidos no roteiro são `[PROVA A INSERIR]` e `[HISTÓRIA REAL A INSERIR]`.
 
 ## 8. Limites e riscos
-- **Compliance é do jurídico interno.** Nenhum aviso legal, selo ou ressalva dentro do roteiro. Riscos vão numa seção "Riscos" de até 5 linhas, separada, com a peça, o motivo e a versão segura. A revisão completa é a missão `compliance/revisao-de-compliance`.
-- **Limites reais que continuam valendo:** não inventar depoimento, caso, número, estudo, autoridade ou escassez; não usar nome, imagem ou voz de pessoa real nem marca de veículo de imprensa sem autorização; não copiar frase, história ou nome de mecanismo da VSL de referência.
-- **Nichos sensíveis** (saúde, emagrecimento, renda, finanças, relacionamento, espiritualidade): a intensidade fica; a promessa sem prova vai para a tabela de claims com versão segura.
+- **Limites reais:** não inventar depoimento, caso, número, estudo, autoridade ou escassez; não usar nome, imagem ou voz de pessoa real sem consentimento por escrito, nem marca de veículo de imprensa sem autorização; não copiar frase, história ou nome de mecanismo da VSL de referência.
+- **Prova a inserir:** promessa sem prova disponível fica no roteiro com `[PROVA A INSERIR]` e entra na lista de provas a produzir; nunca é sustentada por prova inventada.
 - O que não puder ser feito vai para "Não executado e por quê", em até 5 linhas.

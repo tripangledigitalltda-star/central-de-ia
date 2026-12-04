@@ -20,7 +20,7 @@ variables:
   duracao: "[padrão = 60–90 s, 150–225 palavras] Duração dos roteiros de vídeo"
   formatos: "[padrão = notícia, fofoca, tela dividida, caixinha de pergunta, novelinha, desafio, UGC] Formatos aceitos; a matriz escolhe entre eles"
   estaticos: "[padrão = 1 por ângulo da matriz] Peças em imagem além dos vídeos"
-  tom: "[padrão = agressivo contra o comportamento, nunca contra a pessoa, sem promessa de ganho garantido] Tom e intensidade"
+  tom: "[padrão = agressivo contra o comportamento, nunca contra a pessoa] Tom e intensidade"
   piloto: "[padrão = interno] interno (faz 1 peça completa, autoavalia e segue o lote) ou parar no piloto (entrega matriz e piloto e espera CONTINUAR)"
   historico_da_conta: "[opcional] Médias da conta (hook rate, hold rate, CTR, CPA) para calibrar os cortes"
   regra_de_leitura: "[padrão = Test Card da casa, 100 cliques por braço ou 7 dias, vencedor com +20% na métrica principal sem piora acima de 10% nas secundárias] Regra para declarar vencedor"
@@ -34,7 +34,7 @@ variables:
   saida: "[padrão = executar aqui] ou gerar prompt para outra ferramenta (Claude, Gemini, Kling, Veo)"
 tools: [claude, chatgpt, gemini, kling, veo]
 output: Contrato de entrega + desmontagem dos vencedores + 30+ hooks pontuados + matriz com checagem de diferença + Creative Cards + roteiros 60–90 s + estáticos + prompts de IA Feed e Stories + pacote do editor + plano de ondas + handoff
-next: [trafego/campanha-meta-ads, compliance/revisao-de-compliance, criativos/variacoes-de-criativo-vencedor, criativos/briefing-para-editor-de-video]
+next: [trafego/campanha-meta-ads, criativos/variacoes-de-criativo-vencedor, criativos/briefing-para-editor-de-video]
 tags: [criativos, hooks, roteiros, matriz de ângulos, prompts de ia, ugc, creative cards, prompt mestre]
 author: Trip Angle
 ---
@@ -332,7 +332,6 @@ Marque cada item antes de entregar; corrija o que falhar.
 Status por requisito: CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Jurídico interno: nenhum aviso legal, selo ou matriz de claims dentro das peças. Riscos ficam numa seção "Riscos" de até 5 linhas, separada, no fim. Revisão completa no prompt compliance/revisao-de-compliance.
 - Limites reais: não fabricar depoimento, resultado, número ou especialista; persona de IA não se passa por cliente nem dá depoimento de resultado; notícia e fofoca com veículo e pessoas fictícios; sem rosto, voz ou marca de terceiros sem autorização; sem imitar botão, notificação ou interface do sistema; música e imagem só com licença.
 - Modelar é copiar o princípio, nunca texto, cena, personagem ou promessa reconhecível do concorrente.
 - O que não puder ser feito vai para "Não executado e por quê", em até 5 linhas.

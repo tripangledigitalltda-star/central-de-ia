@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/knadh/listmonk",
+  "title": "Listmonk",
+  "description": "Listmonk: newsletter e e-mail em massa self-hosted, alternativa barata aos serviços pagos.",
+  "stars": 24563,
+  "language": "Go",
+  "license": "AGPL-3.0",
+  "homepage": "https://listmonk.app",
+  "updatedAt": "2026-12-04T12:28:17Z",
+  "tags": [
+    "e-mail",
+    "newsletter",
+    "self-hosted",
+    "campaign",
+    "campaign-management",
+    "email-marketing",
+    "email-subscription",
+    "listmonk",
+    "mailing-list",
+    "newsletter-management",
+    "newsletter-software",
+    "sms-gateway",
+    "smtp",
+    "transactional-emails"
+  ]
+}

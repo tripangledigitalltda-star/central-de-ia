@@ -25,7 +25,7 @@ variables:
   destino: "[padrão = aqui no chat] Onde entregar - aqui no chat, Google Docs nativo (uma guia por material), Notion, .md, HTML único ou PDF diagramado"
 tools: [claude, chatgpt, gemini]
 output: Contrato de entrega + transformação e primeira vitória + mapa obstáculo e componente + módulos e aulas + bônus por objeção + materiais completos + área de membros + identidade visual + roadmap + matriz promessa contra produto + QA + prompt para Lovable opcional + handoff
-next: [vendas/esteira-e-pos-venda, compliance/revisao-de-compliance, funil/pagina-advertorial-e-quiz, estrategia/oferta-completa]
+next: [vendas/esteira-e-pos-venda, funil/pagina-advertorial-e-quiz, estrategia/oferta-completa]
 tags: [produto digital, entregável, área de membros, bônus, ebook, lovable, prompt mestre]
 author: Trip Angle
 ---
@@ -304,7 +304,7 @@ Claims e provas pendentes: <linhas AJUSTAR COPY da matriz>
 Riscos e restrições:
 Métrica principal: acesso em 48 h e primeira vitória concluída
 Portão de aprovação: pendente: revisão do operador e do especialista
-Próximo agente: <vendas/esteira-e-pos-venda | compliance/revisao-de-compliance>
+Próximo agente: <vendas/esteira-e-pos-venda | funil/pagina-advertorial-e-quiz>
 Próxima ação única:
 ```
 Destino ({{destino}}): Google Docs com uma guia por material; Notion com uma página por módulo e subpáginas por material; .md ou HTML único na ordem de uso; PDF diagramado com capa e sumário. Texto limpo, sem `#` ou `*` soltos quando o destino for Docs ou Notion.

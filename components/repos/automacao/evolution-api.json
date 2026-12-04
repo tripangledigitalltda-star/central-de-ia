@@ -1,0 +1,27 @@
+{
+  "url": "https://github.com/evolution-foundation/evolution-api",
+  "title": "Evolution API",
+  "description": "Evolution API: API de WhatsApp muito usada no Brasil para automação e agentes. Não é oficial da Meta: risco de banimento do número. Para escala, prefira a API oficial (Cloud API).",
+  "stars": 10264,
+  "language": "TypeScript",
+  "license": "Other",
+  "homepage": "https://evolutionfoundation.com.br",
+  "updatedAt": "2026-12-02T19:20:46Z",
+  "tags": [
+    "whatsapp",
+    "api",
+    "automação",
+    "chatbot",
+    "chatwoot",
+    "cloud-api",
+    "dify",
+    "evolution",
+    "n8n",
+    "openai",
+    "pusher",
+    "rabbitmq",
+    "typebot",
+    "whatsapp-api",
+    "whatsapp-bot"
+  ]
+}

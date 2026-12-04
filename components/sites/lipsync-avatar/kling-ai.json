@@ -1,10 +1,10 @@
 {
   "url": "https://klingai.com",
   "title": "Kling AI",
-  "description": "Gerador de vídeo da Kuaishou com recursos de lip sync e avatar falante.",
+  "description": "Gerador de vídeo da Kuaishou, um dos mais usados em anúncios no Brasil. Versão 3.0 (fev/2026) e 4.0 (out/2026, clipes de até 30 s), com controle de movimento, lip sync e avatar falante.",
   "tags": [
     "ferramenta comercial",
     "Lip sync e avatar"
   ],
-  "pricing": "pago ou freemium"
+  "pricing": "freemium: créditos grátis por mês com marca d'água; planos pagos"
 }

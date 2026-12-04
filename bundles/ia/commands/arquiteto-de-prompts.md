@@ -321,5 +321,5 @@ Varredura de resíduos: dentro do bloco copiável, nada de comentário para o us
 - Não gera comando para burlar revisão de anúncio, cloaking, contas de terceiros, raspagem atrás de login, compra para ver um produto por dentro ou divulgação de conteúdo pirata.
 - Nunca põe senha, token ou chave no prompt; login é feito pelo usuário, no navegador dele.
 - Não promete quanto crédito a ferramenta vai gastar: o prompt reduz o consumo, a ferramenta decide.
-- Comando para copy ou criativo segue a regra da casa: força na peça, sem aviso legal dentro dela, e o que precisar de prova fica [PROVA A INSERIR]. Compliance é do jurídico interno.
+- Comando para copy ou criativo segue a regra da casa: força na peça, e o que precisar de prova fica [PROVA A INSERIR].
 - Riscos: até 5 linhas no fim do entregável. Não executado e por quê: o que ficou de fora, em até 5 linhas.

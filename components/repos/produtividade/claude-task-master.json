@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/eyaltoledano/claude-task-master",
+  "title": "Task Master AI",
+  "description": "Task Master AI: quebra um documento de requisitos (PRD) em tarefas com dependências e acompanha a execução pelo MCP. Ex.: o plano de um lançamento vira checklist que o agente executa. Licença MIT com Commons Clause (não pode ser revendido).",
+  "stars": 28602,
+  "language": "JavaScript",
+  "license": "Other",
+  "homepage": "https://tryhamster.com",
+  "updatedAt": "2026-12-02T00:17:04Z",
+  "tags": [
+    "tarefas",
+    "mcp",
+    "planejamento",
+    "claude-code",
+    "ai",
+    "cursor",
+    "cursor-ai",
+    "cursorai",
+    "lovable",
+    "lovable-dev",
+    "roocode",
+    "task-manager",
+    "tasks",
+    "tasks-list",
+    "windsurf",
+    "windsurf-ai"
+  ]
+}

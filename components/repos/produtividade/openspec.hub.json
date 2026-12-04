@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "Fission-AI/OpenSpec",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/Fission-AI/OpenSpec"
+  },
+  "author": "Fission-AI",
+  "addedAt": "2026-12-04"
+}

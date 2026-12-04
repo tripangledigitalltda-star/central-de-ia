@@ -1,0 +1,15 @@
+{
+  "title": "Google Analytics MCP (oficial)",
+  "author": "Google",
+  "license": "Apache-2.0",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "googleanalytics/google-analytics-mcp",
+    "url": "https://github.com/googleanalytics/google-analytics-mcp"
+  },
+  "tags": [
+    "mcp",
+    "analytics"
+  ]
+}

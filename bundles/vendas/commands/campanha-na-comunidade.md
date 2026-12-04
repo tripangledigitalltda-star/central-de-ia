@@ -187,7 +187,7 @@ Regras por tipo:
 - PO: primeira linha forte, 4 a 8 linhas de corpo, CTA de [cta_padrao] ou link na bio.
 - ST: 3 a 6 telas em 1080×1920, com texto de cada tela e sticker (enquete, caixinha, contagem regressiva, link).
 - LV: roteiro de 45 a 60 min em blocos com minutagem: abertura e promessa da live (0 a 5), conteúdo com vitória rápida (5 a 25), virada para o problema maior (25 a 32), oferta completa com garantia [garantia] (32 a 42), perguntas e objeções ao vivo (42 a 55), fechamento com prazo real (55 a 60).
-- WhatsApp, Telegram e e-mail em texto puro, sem asterisco de negrito; nenhum aviso legal dentro das peças.
+- WhatsApp, Telegram e e-mail em texto puro, sem asterisco de negrito.
 
 Saída: peças agrupadas por fase; cada uma com código, canal, data, segmento e o texto em bloco copiável.
 
@@ -244,7 +244,7 @@ Objetivo: zero divergência entre peças antes de qualquer envio.
 1. Tabela CTA → link → produto → preço → prazo, sem lacuna. Link ausente: NÃO INFORMADO, e a peça usa a palavra-chave ou o link na bio.
 2. Varredura: preço, data, nome do produto e garantia iguais em todas as peças.
 3. Escassez: cada menção a prazo ou vaga aponta para [escassez_real].
-4. Risco por peça: promessa de ganho ou resultado, depoimento sem prova, comparação com pessoa real.
+4. Prova por peça: nenhum depoimento, número ou resultado sem prova nos insumos.
 
 Saída:
 
@@ -273,7 +273,7 @@ Destino ([destino]):
 - CSV: uma linha por peça (código, fase, canal, data, horário, segmento, texto).
 - .md ou HTML único: um arquivo com as seções na ordem acima.
 
-Saída alternativa: se [saida] pedir o agente de DM, entregue também um prompt completo para um agente de atendimento: papel, oferta e preços travados, segmentos, as 8 perguntas na ordem, respostas às objeções, regra de parar no 3º toque, quando passar para um humano de [atendimento], nunca prometer resultado e nunca enviar link antes de a pessoa aceitar.
+Saída alternativa: se [saida] pedir o agente de DM, entregue também um prompt completo para um agente de atendimento: papel, oferta e preços travados, segmentos, as 8 perguntas na ordem, respostas às objeções, regra de parar no 3º toque, quando passar para um humano de [atendimento], nunca inventar preço, prazo ou resultado e nunca enviar link antes de a pessoa aceitar.
 
 ```text
 HANDOFF DO PROJETO
@@ -289,7 +289,7 @@ Claims e provas pendentes: itens marcados [PROVA A INSERIR]
 Riscos e restrições:
 Métrica principal: vendas por segmento e conversão de DM
 Portão de aprovação: pendente (aprovação das peças antes do primeiro envio)
-Próximo prompt: vendas/esteira-e-pos-venda (recuperação e onboarding) e compliance/revisao-de-compliance (revisão antes de enviar)
+Próximo prompt: vendas/esteira-e-pos-venda (recuperação e onboarding)
 Próxima ação única:
 ```
 
@@ -313,9 +313,8 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 Varredura de resíduos: procure e remova "placeholder", "lorem", "a confirmar", "em definição", "TBD", preço divergente, data divergente, asteriscos em texto de WhatsApp e qualquer comentário sobre o processo dentro das peças.
 
 ## 8. Limites e riscos
-- WhatsApp só com opt-in e por ferramenta oficial ou autorizada; disparo em massa por ferramenta não oficial arrisca banir o número. E-mail sempre com descadastro visível. Dados da base tratados conforme a LGPD, sem expor ninguém nas peças.
+- WhatsApp só com opt-in e por ferramenta oficial ou autorizada; disparo em massa por ferramenta não oficial arrisca banir o número. E-mail sempre com descadastro visível. Ninguém da base é exposto nas peças.
 - Escassez e urgência só verdadeiras; o aviso de encerramento confirma o prazo.
-- Sem promessa de ganho financeiro ou de resultado; depoimento só real e autorizado, senão [PROVA A INSERIR].
+- Depoimento só real e autorizado, senão [PROVA A INSERIR].
 - Reembolso dentro da garantia não é dificultado nem condicionado a outra oferta.
-- Compliance é do jurídico interno: nenhum aviso legal dentro das peças. Revisão completa no prompt compliance/revisao-de-compliance.
 - Riscos: até 5 linhas no fim do entregável. Não executado e por quê: o que ficou de fora, em até 5 linhas.

@@ -1,12 +1,12 @@
 ---
 description: "Numa execução, coleta vídeos curtos por plataforma com métricas normalizadas, separa o viral da semana do alcance histórico, escolhe 6 a 8 formatos com link e plano de teste e escreve o lote de textos e roteiros da semana já no tom do perfil, revisado e com plano de 7 dias."
-argument-hint: "[perfil] [ficha_de_voz] [textos_aprovados] [assinatura] [tom] [intensidade] [politica_de_risco] [nichos] [plataformas] [videos_por_plataforma] [janela] [mercado_idioma] [referencias] [radar_anterior] [formato_de_producao] [tipo_de_peca] [volume_da_semana] [objetivo] [eventos_da_semana] [metricas_do_perfil] [contexto_da_oferta] [anexos] [destino] [saida]"
+argument-hint: "[perfil] [ficha_de_voz] [textos_aprovados] [assinatura] [tom] [intensidade] [nichos] [plataformas] [videos_por_plataforma] [janela] [mercado_idioma] [referencias] [radar_anterior] [formato_de_producao] [tipo_de_peca] [volume_da_semana] [objetivo] [eventos_da_semana] [metricas_do_perfil] [contexto_da_oferta] [anexos] [destino] [saida]"
 ---
 
 <!-- Central de IA Trip Angle · prompt conteudo/radar-viral-semanal -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: perfil (Perfil que vai publicar: @ ou link de cada rede, nicho e quem aparece nos vídeos); ficha_de_voz (Como o perfil fala: traços de personalidade, vocabulário do nicho, temas, palavras proibidas e o que nunca dizer). Opcionais: textos_aprovados (5 a 10 textos ou roteiros já publicados que funcionaram, com views ou resultado); assinatura (Bordão ou assinatura fixa que fecha cada texto); tom (Tom do lote; padrão: direto, com certeza absoluta, humor ácido contra o comportamento e nunca contra a pessoa); intensidade (Intensidade de 1 (sóbrio) a 5 (provocativo, no limite da política da plataforma); padrão: 4 de 5); politica_de_risco (O que o perfil não publica; padrão: sem fato inventado sobre pessoa real, sem conteúdo eleitoral, sem promessa de ganho); nichos (Nichos e temas onde buscar formatos; padrão: o nicho do perfil + mercado digital); plataformas (Plataformas da pesquisa; padrão: TikTok, Instagram Reels e YouTube Shorts); videos_por_plataforma (Quantos vídeos analisar por plataforma; padrão: 10); janela (Janela de coleta; padrão: 10 dias para viral agora e 90 dias para alcance histórico); mercado_idioma (Mercado e idioma; padrão: Brasil em português, referências internacionais marcadas); referencias (Prints, gravações ou links de vídeos que você já separou (o Instagram costuma pedir login; prefira print ou gravação)); radar_anterior (Radar da semana anterior e textos já entregues, para não repetir); formato_de_producao (O que o perfil consegue gravar e editar nesta semana; padrão: foto ou vídeo próprio com texto na tela, até 10 s); tipo_de_peca (Tipo e tamanho das peças (texto de sobreposição, roteiro de 15 a 30 s, roteiro de 60 a 90 s, legenda); padrão: texto de sobreposição de 3 a 5 linhas); volume_da_semana (Quantas peças entregar no lote; padrão: 10); objetivo (Objetivo da semana (alcance, seguidores, visitas ao perfil, DMs, venda); padrão: alcance e seguidores); eventos_da_semana (Temas e eventos da semana (lançamento, live, data sazonal, notícia do nicho)); metricas_do_perfil (Views, compartilhamentos e retenção dos últimos 10 a 20 posts do perfil); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta, quando o conteúdo apoia uma oferta); anexos (Lista do que foi enviado junto (prints, gravações, planilhas)); destino (Onde entregar (aqui no chat, Google Docs nativo com uma guia por bloco, Notion, CSV, .md ou HTML único); padrão: aqui no chat); saida (Executar o radar aqui ou gerar o prompt de uma tarefa agendada semanal para outra ferramenta; padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: perfil (Perfil que vai publicar: @ ou link de cada rede, nicho e quem aparece nos vídeos); ficha_de_voz (Como o perfil fala: traços de personalidade, vocabulário do nicho, temas, palavras proibidas e o que nunca dizer). Opcionais: textos_aprovados (5 a 10 textos ou roteiros já publicados que funcionaram, com views ou resultado); assinatura (Bordão ou assinatura fixa que fecha cada texto); tom (Tom do lote; padrão: direto, com certeza absoluta, humor ácido contra o comportamento e nunca contra a pessoa); intensidade (Intensidade de 1 (sóbrio) a 5 (provocativo, no limite da política da plataforma); padrão: 4 de 5); nichos (Nichos e temas onde buscar formatos; padrão: o nicho do perfil + mercado digital); plataformas (Plataformas da pesquisa; padrão: TikTok, Instagram Reels e YouTube Shorts); videos_por_plataforma (Quantos vídeos analisar por plataforma; padrão: 10); janela (Janela de coleta; padrão: 10 dias para viral agora e 90 dias para alcance histórico); mercado_idioma (Mercado e idioma; padrão: Brasil em português, referências internacionais marcadas); referencias (Prints, gravações ou links de vídeos que você já separou (o Instagram costuma pedir login; prefira print ou gravação)); radar_anterior (Radar da semana anterior e textos já entregues, para não repetir); formato_de_producao (O que o perfil consegue gravar e editar nesta semana; padrão: foto ou vídeo próprio com texto na tela, até 10 s); tipo_de_peca (Tipo e tamanho das peças (texto de sobreposição, roteiro de 15 a 30 s, roteiro de 60 a 90 s, legenda); padrão: texto de sobreposição de 3 a 5 linhas); volume_da_semana (Quantas peças entregar no lote; padrão: 10); objetivo (Objetivo da semana (alcance, seguidores, visitas ao perfil, DMs, venda); padrão: alcance e seguidores); eventos_da_semana (Temas e eventos da semana (lançamento, live, data sazonal, notícia do nicho)); metricas_do_perfil (Views, compartilhamentos e retenção dos últimos 10 a 20 posts do perfil); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta, quando o conteúdo apoia uma oferta); anexos (Lista do que foi enviado junto (prints, gravações, planilhas)); destino (Onde entregar (aqui no chat, Google Docs nativo com uma guia por bloco, Notion, CSV, .md ou HTML único); padrão: aqui no chat); saida (Executar o radar aqui ou gerar o prompt de uma tarefa agendada semanal para outra ferramenta; padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # Radar viral semanal · Prompt mestre Trip Angle
 
@@ -45,7 +45,6 @@ Campo opcional vazio usa o padrão, declarado no contrato.
 - Assinatura fixa: [assinatura]
 - Tom: [tom]
 - Intensidade (1 a 5): [intensidade]
-- Política de risco: [politica_de_risco]
 
 **Pesquisa**
 - Nichos e temas: [nichos]
@@ -192,7 +191,7 @@ Checkpoint: 6 a 8 formatos, todos com link verificado e "como testar" completo; 
 
 ### Etapa 6 · Lote de peças
 Objetivo: escrever [volume_da_semana] peças prontas para colar, no tom, na intensidade e no tamanho pedidos.
-1. Calibragem interna: escreva 3 amostras e pontue de 0 a 5 em voz, especificidade, ritmo, tamanho e risco contra os textos aprovados. Só siga com a regra que gerar nota 4 ou mais; as amostras aprovadas entram no lote.
+1. Calibragem interna: escreva 3 amostras e pontue de 0 a 5 em voz, especificidade, ritmo e tamanho contra os textos aprovados. Só siga com a regra que gerar nota 4 ou mais; as amostras aprovadas entram no lote.
 2. Distribua as peças pelos formatos da Etapa 5 (pelo menos 1 por formato de prioridade máxima ou alta) e por [eventos_da_semana]. Se houver [contexto_da_oferta], até 20% das peças fazem ponte leve com a oferta.
 3. Metade FIEL: mesma cadência, mesma estrutura, mesmo alvo da piada ou da tensão do original; muda o assunto para o universo do perfil. Metade ÂNGULO NOVO: mesmo formato, outra tensão, outra crença ou outro alvo. Rotule cada peça.
 4. Escreva com certeza, como se já tivesse acontecido. Tom [tom], intensidade [intensidade], agressivo contra o comportamento e nunca contra a pessoa.
@@ -207,16 +206,16 @@ Saída: peças numeradas 01, 02, 03..., cada uma com cabeçalho de uma linha (fo
 
 Checkpoint: quantidade exata; nenhuma peça repete texto de [radar_anterior] ou de outra peça; nenhuma frase copiada de criador.
 
-### Etapa 7 · Autorrevisão de persona e risco
-Objetivo: cortar o que soa genérico e marcar o que pode dar problema, sem suavizar em silêncio.
+### Etapa 7 · Autorrevisão de persona
+Objetivo: cortar o que soa genérico antes de entregar.
 1. Passe cada peça pela tabela. Nota de tom abaixo de 4, palavra proibida, tamanho fora da faixa ou repetição: reescreva antes de entregar.
 2. Teste do coach: se a frase serviria a qualquer perfil motivacional, reescreva com um elemento concreto do universo do perfil.
-3. Risco BAIXO, MÉDIO ou ALTO, com motivo, segundo [politica_de_risco]. ALTO inclui fato inventado sobre pessoa real, conteúdo eleitoral, apologia a crime, ataque a grupo ou a atributo pessoal e promessa de ganho ou resultado. Peça ALTO fica no lote com a versão segura logo abaixo, rotulada, para o usuário escolher. Nada é cortado sem aviso.
+3. Fato sobre pessoa real só se verdadeiro; peça com fato inventado é reescrita.
 
 Saída:
 
-| Peça | Tom (0 a 5) | Proibidas | Linhas ou palavras | Soa como coach? | Repete? | Assinatura | Risco e motivo |
-|---|---|---|---|---|---|---|---|
+| Peça | Tom (0 a 5) | Proibidas | Linhas ou palavras | Soa como coach? | Repete? | Assinatura |
+|---|---|---|---|---|---|---|
 
 Checkpoint: todas as peças com tom 4 ou mais, zero proibidas e zero repetidas.
 
@@ -267,9 +266,9 @@ Evidências confirmadas: N vídeos com métrica e data de captura
 Hipóteses abertas: formatos de prioridade máxima ainda não testados no perfil
 Decisões aprovadas: voz, proibidas e assinatura usadas
 Artefatos produzidos:
-Riscos e restrições: peças de risco alto e suas versões seguras
+Riscos e restrições:
 Métrica principal: compartilhamentos por mil views contra a mediana do perfil
-Portão de aprovação: pendente (escolha das peças de risco alto)
+Portão de aprovação: pendente (aprovação do lote)
 Próximo prompt: conteudo/pacote-de-publicacao (vídeo longo da semana) ou criativos/criativos-em-escala (formato que vira anúncio)
 Próxima ação única:
 ```
@@ -286,7 +285,7 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 - [ ] Lote na quantidade exata, metade FIEL e metade ÂNGULO NOVO, rotulados.
 - [ ] Toda peça com tom 4 ou mais, zero palavra proibida, tamanho na faixa e assinatura quando pedida.
 - [ ] Nenhuma frase copiada de criador e nenhuma peça repetida.
-- [ ] Risco marcado em toda peça e versão segura para as de risco alto.
+- [ ] Nenhum fato inventado sobre pessoa real.
 - [ ] Plano de 7 dias com objetivo, métrica e corte.
 - [ ] Destino respeitado e texto limpo.
 - [ ] Handoff preenchido.
@@ -297,6 +296,6 @@ Varredura de resíduos: procure e remova "status:" fora das fichas, "versão", "
 - Só conteúdo público. Não contorne login, captcha ou bloqueio; não use ferramenta paga de métrica que o usuário não forneceu. O Instagram costuma pedir login: trabalhe com print ou gravação.
 - Referência é formato, não material: não reposte vídeo, voz, imagem, piada ou bordão próprio de outro criador. Áudio só pela biblioteca da plataforma.
 - Views e compartilhamentos são sinal de alcance, não de venda nem de resultado no perfil.
-- Compliance é do jurídico interno: nenhum aviso dentro das peças. O que precisar de prova fica marcado [PROVA A INSERIR].
-- Riscos: até 5 linhas no fim do entregável, com as peças de risco alto e o motivo.
+- O que precisar de prova fica marcado [PROVA A INSERIR].
+- Riscos: até 5 linhas no fim do entregável.
 - Não executado e por quê: o que ficou de fora (fonte bloqueada, plataforma sem acesso), em até 5 linhas.

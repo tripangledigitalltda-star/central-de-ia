@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "SuperClaude-Org/SuperClaude_Framework",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/SuperClaude-Org/SuperClaude_Framework"
+  },
+  "author": "SuperClaude-Org",
+  "addedAt": "2026-12-04"
+}

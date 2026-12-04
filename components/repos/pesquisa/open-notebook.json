@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/lfnovo/open-notebook",
+  "title": "Open Notebook",
+  "description": "Open Notebook: alternativa de código aberto ao NotebookLM (hoje Gemini Notebook) para estudar transcrições, pesquisas e documentos com IA.",
+  "stars": 42447,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://www.open-notebook.ai",
+  "updatedAt": "2026-12-04T11:03:24Z",
+  "tags": [
+    "notebooklm",
+    "pesquisa",
+    "estudo",
+    "assistant",
+    "learning",
+    "note-taking",
+    "notebook",
+    "notes-app",
+    "self-learning"
+  ]
+}

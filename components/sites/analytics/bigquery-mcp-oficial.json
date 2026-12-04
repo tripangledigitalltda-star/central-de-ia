@@ -1,0 +1,12 @@
+{
+  "url": "https://cloud.google.com/bigquery/docs/use-bigquery-mcp",
+  "title": "BigQuery MCP (oficial)",
+  "description": "MCP oficial do Google Cloud para consultar o BigQuery (por exemplo, a exportação do GA4) pelo Claude. Login OAuth, até 3.000 linhas por resultado.",
+  "tags": [
+    "mcp",
+    "bigquery",
+    "ga4",
+    "oficial"
+  ],
+  "pricing": "grátis (paga o uso do BigQuery acima do sandbox)"
+}

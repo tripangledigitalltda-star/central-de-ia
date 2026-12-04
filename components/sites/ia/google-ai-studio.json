@@ -1,0 +1,11 @@
+{
+  "url": "https://aistudio.google.com",
+  "title": "Google AI Studio (Gemini e Nano Banana)",
+  "description": "Usa os modelos do Google de graça no navegador: Gemini para texto e análise, Nano Banana 2 para imagens de anúncio e edição de fotos.",
+  "tags": [
+    "gemini",
+    "nano banana",
+    "imagem"
+  ],
+  "pricing": "freemium: uso grátis com limites"
+}

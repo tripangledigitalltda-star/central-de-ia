@@ -89,7 +89,7 @@ Saída:
    - Retenção: manter a base ativa e comprando de novo.
 2. Repertório de partida, ajustável: erro comum, mito × verdade, tutorial em 3 passos, lista de ferramentas, comparação, reação a conteúdo do nicho, POV, história pessoal, bastidores, opinião contrária, estudo de caso, checklist salvável, caixinha de perguntas, desafio de 7 dias, objeção respondida, oferta direta, depoimento autorizado, live com perguntas, tour do produto, "antes de comprar X, veja isso", notícia do nicho comentada, prova de processo, dia na rotina. Acrescente os formatos nativos de cada plataforma de {{plataformas}}.
 3. Para cada formato: como funciona, estrutura em tempos (vídeo) ou em slides (carrossel), gancho modelo, pauta específica do nicho, plataforma ideal, métrica principal com corte, dificuldade de 1 a 3 e se o perfil consegue fazer agora.
-4. Com {{contexto_da_oferta}}, os formatos de conversão levam à oferta pelo mecanismo ou pelo problema, nunca por promessa de resultado.
+4. Com {{contexto_da_oferta}}, os formatos de conversão levam à oferta pelo mecanismo ou pelo problema.
 
 Saída (uma tabela por objetivo):
 
@@ -140,7 +140,6 @@ Handoff em 4 linhas: top 3 formatos · mediana usada · rotação da semana · p
 Status por item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO. Varredura: remova "placeholder", "a confirmar" e comentários sobre o processo.
 
 ## 8. Limites e riscos
-- Depoimento só de cliente real e com autorização; criança ou cliente nunca identificável sem consentimento.
-- Pautas sem promessa de resultado garantido; o que precisar de prova fica [PROVA A INSERIR].
+- Depoimento só de cliente real e com autorização; ninguém identificável sem consentimento.
+- O que precisar de prova fica [PROVA A INSERIR].
 - Formato de outro criador é referência de estrutura, nunca de texto, rosto ou cenário.
-- Compliance é do jurídico interno; riscos em até 5 linhas no fim.

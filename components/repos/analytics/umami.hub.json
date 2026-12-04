@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "umami-software/umami",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/umami-software/umami"
+  },
+  "author": "umami-software",
+  "addedAt": "2026-12-04"
+}

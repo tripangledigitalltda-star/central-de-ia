@@ -1,10 +1,10 @@
 {
   "url": "https://seed.bytedance.com/en/seedance",
   "title": "Seedance",
-  "description": "Modelos de vídeo da ByteDance (texto/imagem→vídeo, multi-shot) via app e API.",
+  "description": "Modelos de vídeo da ByteDance (texto e imagem para vídeo, várias cenas). O Seedance 2.0 chegou ao CapCut e ao Dreamina em mar/2026, com o Brasil entre os primeiros países; API pela BytePlus.",
   "tags": [
     "ferramenta comercial",
     "Vídeo e edição"
   ],
-  "pricing": "pago ou freemium"
+  "pricing": "freemium: créditos diários grátis no Dreamina, com marca d'água"
 }

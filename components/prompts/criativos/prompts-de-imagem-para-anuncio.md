@@ -20,7 +20,7 @@ variables:
   destino: "[padrão = aqui no chat] Onde entregar: aqui, Google Docs nativo (uma guia por conceito), Notion ou .md"
 tools: [claude, chatgpt, gemini, midjourney, ideogram]
 output: Mapa de imagens + bíblia visual VB-01 e NEG-BASE + conceitos visuais + headlines pontuadas + prompts Feed e Stories + ordem de atenção e teste de 2 s + recomendação de teste + checklist + handoff
-next: [criativos/criativos-em-escala, criativos/prompts-de-video-ia, compliance/revisao-de-compliance]
+next: [criativos/criativos-em-escala, criativos/prompts-de-video-ia]
 tags: [ia de imagem, gemini, midjourney, ideogram, gpt image, criativos estáticos, prompt de imagem]
 author: Trip Angle
 ---
@@ -152,7 +152,6 @@ Próxima ação única:
 Status por requisito: CONCLUÍDO, PARCIAL (porquê e número real) ou BLOQUEADO (o que destrava).
 
 ## 8. Limites e riscos
-- Nenhum aviso legal dentro da arte. Riscos numa seção de até 5 linhas, separada.
 - Sem pessoa real, celebridade, marca de terceiros ou artista vivo como referência de estilo; formato notícia com portal fictício.
 - Sem antes e depois corporal, botão falso, notificação ou interface que imite a Meta, o WhatsApp ou o sistema.
 - O que não puder ser feito vai para "Não executado e por quê".

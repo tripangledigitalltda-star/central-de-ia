@@ -1,0 +1,11 @@
+{
+  "url": "https://cloud.google.com/bigquery/docs/sandbox",
+  "title": "BigQuery sandbox",
+  "description": "Guarda os dados brutos do GA4 para análise sem cartão de crédito.",
+  "tags": [
+    "ga4",
+    "dados",
+    "bigquery"
+  ],
+  "pricing": "grátis: 10 GiB, 1 TiB de consultas por mês, tabelas expiram em 60 dias"
+}

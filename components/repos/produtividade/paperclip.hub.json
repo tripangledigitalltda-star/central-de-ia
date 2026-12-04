@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "paperclipai/paperclip",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/paperclipai/paperclip"
+  },
+  "author": "paperclipai",
+  "addedAt": "2026-12-04"
+}

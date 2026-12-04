@@ -1,0 +1,10 @@
+{
+  "url": "https://tagmanager.google.com",
+  "title": "Google Tag Manager",
+  "description": "Gerencia pixels e tags sem mexer no código; base do tracking avançado (inclusive server-side).",
+  "tags": [
+    "tracking",
+    "gtm"
+  ],
+  "pricing": "grátis (hospedagem server-side é paga)"
+}

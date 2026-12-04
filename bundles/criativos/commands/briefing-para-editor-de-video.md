@@ -123,7 +123,6 @@ Próxima ação única: enviar o briefing ao editor
 Status por requisito: CONCLUÍDO, PARCIAL (porquê e número real) ou BLOQUEADO (o que destrava).
 
 ## 8. Limites e riscos
-- O briefing não acrescenta aviso legal à peça. Riscos numa seção de até 5 linhas, separada.
 - Sem música, imagem, fonte ou rosto sem licença ou autorização; sem imitar interface do sistema.
-- Não altere fala ou claim do roteiro aprovado; dúvida sobre claim vai para compliance/revisao-de-compliance.
+- Não altere fala ou claim do roteiro aprovado; dúvida vai para as pendências da Etapa 5, com quem resolve.
 - O que não puder ser feito vai para "Não executado e por quê".

@@ -1,9 +1,9 @@
 ---
 title: Destrinchar uma página de vendas
-description: Analisa uma página de vendas dobra a dobra com nota de 0 a 3, teste dos 5 segundos, progressão de crenças, provas, objeções, claims e caminho até o checkout, e entrega o que modelar e as 5 correções de maior impacto em ordem.
+description: Analisa uma página de vendas dobra a dobra com nota de 0 a 3, teste dos 5 segundos, progressão de crenças, provas, objeções, promessas sem prova e caminho até o checkout, e entrega o que modelar e as 5 correções de maior impacto em ordem.
 level: modulo
 stage: copy
-etapas: 6
+etapas: 5
 tempo: 20-40 min
 variables:
   pagina: "[obrigatório] Link da página de vendas ou texto completo, com prints de celular e desktop se o link não abrir"
@@ -16,8 +16,8 @@ variables:
   contexto_da_oferta: "[opcional] Bloco do prompt estrategia/contexto-da-oferta"
   destino: "[padrão = aqui no chat] Onde entregar - aqui no chat, Google Docs nativo, Notion ou arquivo .md"
 tools: [claude, chatgpt, gemini]
-output: Teste dos 5 segundos + dobra a dobra com notas + progressão de crenças + provas, objeções e claims + caminho até o checkout + 5 correções por impacto + o que modelar + handoff
-next: [funil/pagina-advertorial-e-quiz, copy/vsl-do-zero, compliance/revisao-de-compliance]
+output: Teste dos 5 segundos + dobra a dobra com notas + progressão de crenças + provas, objeções e promessas sem prova + caminho até o checkout + 5 correções por impacto + o que modelar + handoff
+next: [funil/pagina-advertorial-e-quiz, copy/vsl-do-zero]
 tags: [página de vendas, análise de copy, cro, modelagem]
 author: Trip Angle
 ---
@@ -84,18 +84,18 @@ Saída:
 
 Checkpoint interno: títulos que são rótulos ("Benefícios", "Depoimentos") em vez de argumento perdem ponto.
 
-### Etapa 3 · Provas, objeções e claims
+### Etapa 3 · Provas, objeções e promessas sem prova
 Objetivo: medir se a página sustenta o que promete.
 1. Provas: quantas, de que tipo (demonstração, dado, caso, depoimento, autoridade, mídia), se são específicas e verificáveis.
 2. Objeções típicas do nicho (tempo, dinheiro, já tentei, não funciona para mim, confiança, dificuldade): respondida ou não, onde e como melhorar.
-3. Claims de risco (resultado garantido, antes e depois, depoimento sem contexto, escassez falsa, preço "de" que nunca existiu): onde estão e a lacuna de prova.
+3. Promessas sem prova (resultado sem demonstração, depoimento sem contexto, escassez sem motivo real, preço "de" que nunca existiu): onde estão e a lacuna de prova.
 
 Saída:
 | Objeção | Respondida? | Onde | Como melhorar |
 |---|---|---|---|
 
-| Claim (resumo) | Onde | Prova apresentada | Lacuna | Risco (baixo, médio, alto) |
-|---|---|---|---|---|
+| Promessa (resumo) | Onde | Prova apresentada | Lacuna de prova |
+|---|---|---|---|
 
 ### Etapa 4 · Caminho até o checkout
 Objetivo: achar atrito entre a decisão e o pagamento.
@@ -128,7 +128,7 @@ Saída:
 ```
 HANDOFF DO PROJETO
 Etapa concluída: Leitura de página de vendas · página · data
-Artefatos produzidos: dobra a dobra, objeções, claims, checkout, plano de ação
+Artefatos produzidos: dobra a dobra, objeções, promessas sem prova, checkout, plano de ação
 Hipóteses abertas: impacto das correções
 Próximo agente: funil/pagina-advertorial-e-quiz
 Próxima ação única: aplicar a correção nº 1
@@ -144,6 +144,6 @@ Próxima ação única: aplicar a correção nº 1
 - [ ] Status de cada item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Riscos, em até 5 linhas: claims de alto risco da página que a sua versão não deve herdar e a versão segura sugerida.
+- Promessa da página analisada que não tem prova só passa para a sua versão com a sua prova ou com o marcador `[PROVA A INSERIR]`.
 - Não chute conversão: sem números, fale de risco.
 - Não executado e por quê: partes da página que não abriram e o que destrava.

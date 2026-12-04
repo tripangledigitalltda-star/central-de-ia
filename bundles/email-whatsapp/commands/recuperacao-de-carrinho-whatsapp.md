@@ -46,7 +46,7 @@ Sem [objecoes]: use as 6 mais comuns (preço, "vou pensar", "é seguro?", "não 
 | Toques | No máximo 3 por situação, com saída | Contagem por situação |
 | Textos | Todos escritos, primeiro toque com até 300 caracteres | Contagem de caracteres |
 | Objeções | Resposta pronta para cada uma | Tabela da Etapa 4 |
-| Conformidade | Opt-in, canal oficial, horário e saída | Checklist da Etapa 6 |
+| Regras do canal | Opt-in, canal oficial, horário e saída | Checklist da Etapa 6 |
 
 ## 5. Etapas
 
@@ -94,7 +94,7 @@ Uma resposta curta por objeção, que resolve a dúvida e devolve o link, sem pr
 ### Etapa 5 · Mensagem de acesso e pós-pagamento
 Escreva a mensagem enviada assim que o pagamento é confirmado: acesso liberado, onde entrar, primeiro passo de 10 a 15 minutos e como chamar o suporte. Ela encerra qualquer régua de recuperação ainda ativa.
 
-### Etapa 6 · Conformidade do canal
+### Etapa 6 · Regras do canal
 - [ ] Só envia para quem informou o número no checkout e aceitou contato
 - [ ] Toda régua oferece saída ("responda SAIR para não receber mais")
 - [ ] Disparo pela API oficial ou ferramenta autorizada, com modelos aprovados quando a empresa inicia a conversa
@@ -113,7 +113,7 @@ Etapa concluída: Recuperação no WhatsApp · <data>
 Artefatos produzidos: <régua e textos, com códigos>
 Claims e provas pendentes: <garantia ou prova citada nas respostas>
 Métrica principal: Pix e boleto pagos sobre gerados e carrinhos recuperados
-Próximo agente: <vendas/esteira-e-pos-venda | compliance/revisao-de-compliance>
+Próximo agente: vendas/esteira-e-pos-venda
 Próxima ação única:
 ```
 Destino ([destino]): no Google Docs ou Notion, uma seção por situação, texto limpo; em CSV, a tabela de mensagens.
@@ -135,4 +135,4 @@ Status por requisito: CONCLUÍDO, PARCIAL ou BLOQUEADO, com o motivo.
 - Nada de pressão sobre situação pessoal ("sei que você está precisando").
 - Disparo em massa por ferramenta não oficial arrisca o banimento do número.
 - Nenhum disparo é ativado sem "sim" do dono da operação.
-- **Riscos** (até 5 linhas): prazo de Pix e boleto varia por plataforma; mensagens repetidas por duas ferramentas irritam e geram denúncia; a revisão de claims das respostas fica com compliance/revisao-de-compliance.
+- **Riscos** (até 5 linhas): prazo de Pix e boleto varia por plataforma; mensagens repetidas por duas ferramentas irritam e geram denúncia.

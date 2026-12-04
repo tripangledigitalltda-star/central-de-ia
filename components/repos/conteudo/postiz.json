@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/gitroomhq/postiz-app",
+  "title": "Postiz",
+  "description": "Postiz: agenda e publica conteúdo em várias redes, com agentes de IA. Licença AGPL.",
+  "stars": 43049,
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "homepage": "https://postiz.com",
+  "updatedAt": "2026-12-04T10:37:42Z",
+  "tags": [
+    "agendamento",
+    "redes sociais",
+    "conteúdo",
+    "agents",
+    "ai-agents",
+    "cli",
+    "mcp",
+    "nextjs",
+    "open-source",
+    "open-source-social-media-scheduling-tool",
+    "oss",
+    "postiz-cloud",
+    "postiz-hosted",
+    "redis",
+    "scheduling-tool",
+    "social-media-scheduling-tool",
+    "typescript"
+  ]
+}

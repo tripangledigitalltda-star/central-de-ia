@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "github/spec-kit",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/github/spec-kit"
+  },
+  "author": "github",
+  "addedAt": "2026-12-04"
+}

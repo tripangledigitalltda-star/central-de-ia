@@ -1,6 +1,6 @@
 # Central de IA Trip Angle
 
-Tudo de IA que um projeto digital precisa, num lugar só, grátis e sem login: **prompts mestres**, **frameworks**, skills, agentes, comandos, servidores MCP, hooks, plugins, templates, **repositórios do GitHub** e ferramentas, organizados em **jornadas por objetivo** (direct response, e-commerce, pesquisa de público, base de copy, criativos e vídeo com IA, produto, conteúdo e YouTube, stack de IA). Tem site com a identidade Trip Angle, instalador de um comando, kits para o Claude Code, montador de prompt, painel admin para alimentar o catálogo e importadores de GitHub, pastas locais, aitmpl.com e da central de repositórios de IA.
+Tudo de IA que um projeto digital precisa, num lugar só, grátis e sem login: **prompts mestres**, **frameworks**, skills, agentes, comandos, servidores MCP, hooks, plugins, templates, **repositórios do GitHub** e ferramentas, organizados em **jornadas por objetivo** (direct response, e-commerce, pesquisa de público, base de copy, criativos e vídeo com IA, produto, conteúdo e YouTube, stack de IA, tráfego pago e tracking, funil de vendas e Claude Code para marketing) e numa seção **Em alta** com o que o mercado está buscando agora. Tem site com a identidade Trip Angle, instalador de um comando, kits para o Claude Code, montador de prompt, painel admin para alimentar o catálogo e importadores de GitHub, pastas locais, aitmpl.com e da central de repositórios de IA.
 
 *Mercado real. Execução real.*
 
@@ -32,7 +32,6 @@ A biblioteca segue o [padrão de prompt mestre Trip Angle](docs/PADRAO-PROMPT-ME
 | Conteúdo | `conteudo/radar-viral-semanal`, `conteudo/pacote-de-publicacao` |
 | Tráfego | `trafego/campanha-meta-ads` |
 | Vendas | `vendas/esteira-e-pos-venda`, `vendas/campanha-na-comunidade` |
-| Compliance | `compliance/revisao-de-compliance` |
 | Produto | `produto/produto-digital-completo` |
 | IA | `ia/arquiteto-de-prompts` (gera o comando completo para Lovable, Manus, Claude, Codex…) |
 
@@ -40,7 +39,9 @@ Os 33 módulos (partes de missão feitas sozinhas) seguem o mesmo esqueleto. `py
 
 ## Recursos do site
 
-- **Comece aqui: jornadas por objetivo** (`#/jornadas`, dados em `journeys.json`): 8 jornadas com a sequência certa de passos. Cada passo traz o prompt principal, o apoio (frameworks, skills, MCPs, repositórios e ferramentas), a entrega e o que levar ao passo seguinte. Progresso salvo no navegador e botão para pôr a jornada inteira na stack.
+- **Em alta** (`#/em-alta`, dados em `trends.json`): as tendências do mercado digital com fontes datadas e os itens da Central para cada uma. Também aparece na página inicial.
+- **Filtro de preço** em Ferramentas & Sites (grátis, tem plano grátis, pago), com selo "Grátis" nos cards.
+- **Comece aqui: jornadas por objetivo** (`#/jornadas`, dados em `journeys.json`): 11 jornadas com a sequência certa de passos. Cada passo traz o prompt principal, o apoio (frameworks, skills, MCPs, repositórios e ferramentas), a entrega e o que levar ao passo seguinte. Progresso salvo no navegador e botão para pôr a jornada inteira na stack.
 - **Central de repositórios de IA**: cerca de 360 repositórios do GitHub (vídeo, áudio e voz, lip sync e avatares, MCPs) com ficha técnica completa (função, melhor uso, roda no Mac, hardware, licenças, uso comercial, status) e filtros por subcategoria, Mac e uso comercial, mais as ferramentas comerciais equivalentes. Atualize com `python3 tools/importar_catalogo_repos.py <pasta-dados>`.
 - **Montador de prompt mestre** (`#/montador`): o membro preenche missão, insumos e etapas e o prompt sai no padrão da Central, com o guia "como formular prompts" ao lado. Copia ou baixa o `.md`.
 - **Favoritos** (`#/favoritos`): estrela em qualquer item, lista própria e botão para pôr tudo na stack.

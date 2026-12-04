@@ -3,7 +3,7 @@ title: Extrair dores de comentários e reviews
 description: Transforma comentários públicos, reviews e reclamações num mapa de dores, desejos, medos, objeções, tentativas frustradas, vilões e momentos de luta, com frequência, intensidade, confiança e um banco de frases do próprio público para usar na copy.
 level: modulo
 stage: avatar
-etapas: 6
+etapas: 5
 tempo: 15-30 min
 variables:
   comentarios: "[obrigatório] Comentários, reviews ou reclamações colados, separados por bloco de fonte"
@@ -138,7 +138,7 @@ Próxima ação única:
 - [ ] Status de cada item: CONCLUÍDO, PARCIAL (com o número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Riscos, em até 5 linhas: amostra enviesada por uma só fonte; temas de saúde ou renda que pedem cuidado na copy.
+- Riscos, em até 5 linhas: amostra enviesada por uma só fonte.
 - Frases do público entram como pesquisa, nunca como depoimento sem autorização da pessoa.
-- LGPD: nada de nome, perfil, foto ou dado pessoal no resultado.
+- Dados pessoais: nada de nome, perfil, foto ou dado pessoal no resultado.
 - Não executado e por quê: blocos ilegíveis e o que destrava.

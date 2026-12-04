@@ -1,0 +1,27 @@
+{
+  "url": "https://github.com/activepieces/activepieces",
+  "title": "Activepieces",
+  "description": "Activepieces: alternativa de código aberto ao Zapier, com cerca de 400 integrações e MCPs.",
+  "stars": 25873,
+  "language": "TypeScript",
+  "license": "Other",
+  "homepage": "https://www.activepieces.com",
+  "updatedAt": "2026-12-04T15:49:42Z",
+  "tags": [
+    "automação",
+    "zapier",
+    "mcp",
+    "ai-agent",
+    "ai-agent-tools",
+    "ai-agents",
+    "ai-agents-framework",
+    "mcp-server",
+    "mcp-tools",
+    "mcps",
+    "n8n-alternative",
+    "no-code-automation",
+    "workflow",
+    "workflow-automation",
+    "workflows"
+  ]
+}

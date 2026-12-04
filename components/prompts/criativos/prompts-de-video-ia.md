@@ -9,7 +9,7 @@ variables:
   contexto_da_oferta: "[opcional] Bloco gerado pelo prompt estrategia/contexto-da-oferta"
   roteiro_ou_conceito: "[obrigatório] Roteiro com fala e tempos, ou conceito do vídeo"
   duracao: "[padrão = 15 s em 9:16, 1080×1920, 30 fps] Duração total, proporção e resolução"
-  ferramenta: "[padrão = Kling] Ferramenta e modelo de vídeo (Kling, Veo, Runway ou outra)"
+  ferramenta: "[padrão = Kling] Ferramenta e modelo de vídeo (Kling, Seedance, Veo no Google Flow, Runway ou outra; o Sora foi descontinuado em 2026)"
   personagem: "[opcional] Personagem a manter (idade aparente, traços, roupa) ou foto de referência autorizada"
   produto: "[opcional] Produto que aparece, com fotos reais e detalhes que não podem mudar"
   estilo: "[padrão = UGC realista de celular] Estilo visual"
@@ -19,7 +19,7 @@ variables:
   destino: "[padrão = aqui no chat] Onde entregar: aqui, Google Docs nativo, Notion ou .md"
 tools: [claude, chatgpt, gemini, kling, veo, runway]
 output: Viabilidade + ficha fixa + tabela de planos + imagem inicial e prompt de vídeo por cena (texto ou JSON) + piloto de 10 s + plano de montagem + critérios de revisão + handoff
-next: [criativos/briefing-para-editor-de-video, criativos/storyboard-de-anuncio, criativos/tiktok-shop]
+next: [criativos/briefing-para-editor-de-video, criativos/storyboard-de-anuncio, criativos/tiktok-shop, criativos/matriz-de-modelos-de-video-ia]
 tags: [vídeo com ia, kling, veo, runway, criativos, json, prompt de vídeo]
 author: Trip Angle
 ---
@@ -56,7 +56,7 @@ Profissional, nesta tarefa, é:
 ## 4. Contrato de entrega e pré-checagem
 ### Etapa 0 · Inventário, viabilidade e contrato
 1. Liste o que recebeu ("RECEBIDO X/N") e o mapa de imagens com o que preservar em cada uma.
-2. Viabilidade: diga o que a ferramenta faz de verdade nesta tarefa (lip-sync, áudio nativo, imagem para vídeo, duração por geração). O que ela não faz vira plano alternativo (fala em locução sobre B-roll, por exemplo).
+2. Viabilidade: diga o que a ferramenta faz de verdade nesta tarefa (lip-sync, áudio nativo, imagem para vídeo, duração por geração). O que ela não faz vira plano alternativo (fala em locução sobre B-roll, por exemplo). Se o usuário não escolheu a ferramenta (ficou o padrão Kling), confira a escolha na matriz criativos/matriz-de-modelos-de-video-ia.
 3. Abra com o contrato:
 
 | Critério | Meta | Como vou medir |

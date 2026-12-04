@@ -1,0 +1,11 @@
+{
+  "url": "https://help.descript.com/api-and-mcp/mcp",
+  "title": "Descript MCP (oficial)",
+  "description": "Edita vídeo por texto e usa o Underlord da Descript a partir do Claude (servidor api.descript.com/v2/mcp, login OAuth).",
+  "tags": [
+    "mcp",
+    "edição",
+    "oficial"
+  ],
+  "pricing": "usa os minutos e créditos do seu plano Descript"
+}

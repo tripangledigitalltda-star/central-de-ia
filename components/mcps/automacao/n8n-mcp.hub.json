@@ -1,0 +1,15 @@
+{
+  "title": "n8n MCP",
+  "author": "czlonkowski",
+  "license": "MIT",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "czlonkowski/n8n-mcp",
+    "url": "https://github.com/czlonkowski/n8n-mcp"
+  },
+  "tags": [
+    "mcp",
+    "automacao"
+  ]
+}

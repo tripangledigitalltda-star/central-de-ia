@@ -1,0 +1,234 @@
+{
+  "atualizadoEm": "2026-12-04",
+  "tendencias": [
+    {
+      "id": "claude-code-marketing",
+      "icone": "▣",
+      "segmento": "Gestores, editores e infoprodutores",
+      "titulo": "Claude Code como equipe de marketing",
+      "resumo": "Usar o Claude Code para pesquisar, escrever, editar vídeo, montar páginas e ler campanhas na pasta do projeto, com comandos e skills instalados.",
+      "porque": "Foi o termo de IA que mais cresceu nas buscas do Brasil em 2026 (Google Trends), e os tutoriais em português de edição de vídeo e agentes com Claude Code passaram de 200 mil visualizações.",
+      "comoUsar": "Comece pela jornada Claude Code para marketing: monte a equipe, instale os prompts mestres como /comandos e transforme as tarefas repetidas em SOPs.",
+      "itens": [
+        "prompts/ia/equipe-de-agentes-no-claude-code",
+        "frameworks/ia/delegar-tarefa-para-ia",
+        "frameworks/produtividade/sop-com-ia",
+        "prompts/criativos/edicao-de-video-com-ia",
+        "repos/produtividade/knowledge-work-plugins",
+        "skills/ia/central-trip-angle"
+      ],
+      "fontes": [
+        "https://trends.google.com/trends/explore?date=today%2012-m&geo=BR&q=agente%20de%20ia,n8n,claude%20code,openclaw,lovable"
+      ]
+    },
+    {
+      "id": "video-ia-anuncios",
+      "icone": "▶",
+      "segmento": "Criativos e e-commerce",
+      "titulo": "Vídeo com IA para anúncios",
+      "resumo": "Kling, Seedance, Google Flow (Gemini Omni e Veo) e Higgsfield viraram parte da produção de criativos. Os modelos mudam a cada poucos meses, e o Sora foi descontinuado.",
+      "porque": "\"Vídeo com IA\" segue em alta nas buscas do Brasil; Seedance, Kling e Higgsfield sobem enquanto Veo cai, e a OpenAI encerrou o Sora em 2026.",
+      "comoUsar": "Use a matriz de modelos para escolher a ferramenta certa para cada cena e o prompt de UGC e avatar para produzir de ponta a ponta.",
+      "itens": [
+        "prompts/criativos/matriz-de-modelos-de-video-ia",
+        "prompts/criativos/prompts-de-video-ia",
+        "sites/video-ia/google-flow",
+        "sites/lipsync-avatar/kling-ai",
+        "sites/video-ia/seedance",
+        "sites/lipsync-avatar/higgsfield",
+        "repos/video-ia/genmedia-creative-studio"
+      ],
+      "fontes": [
+        "https://trends.google.com/trends/explore?date=today%2012-m&geo=BR&q=seedance,kling,veo,nano%20banana,higgsfield",
+        "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+        "https://techcrunch.com/2026/05/19/googles-gemini-omni-turns-images-audio-and-text-into-video-and-thats-just-the-start/"
+      ]
+    },
+    {
+      "id": "andromeda-diversidade-criativa",
+      "icone": "◈",
+      "segmento": "Gestores de tráfego",
+      "titulo": "Meta Andromeda e diversidade criativa",
+      "resumo": "O motor de anúncios da Meta escolhe entre muitos criativos; dez versões do mesmo vídeo valem como um. O que conta é variar conceito, ângulo, persona e formato.",
+      "porque": "A Meta publicou em outubro de 2026 os resultados da nova geração do Andromeda, e as campanhas Advantage+ de vendas substituíram as antigas ASC.",
+      "comoUsar": "Planeje conceitos com o framework de diversidade criativa e passe os criativos ativos pela auditoria antes da próxima rodada.",
+      "itens": [
+        "frameworks/criativos/diversidade-criativa-pos-andromeda",
+        "prompts/criativos/auditoria-de-diversidade-criativa",
+        "prompts/criativos/criativos-em-escala",
+        "frameworks/criativos/matriz-de-angulos-criativos",
+        "prompts/trafego/campanha-meta-ads"
+      ],
+      "fontes": [
+        "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/",
+        "https://ppc.land/meta-says-andromeda-lifted-facebook-conversions-2-4-since-2025/",
+        "https://developers.facebook.com/docs/marketing-api/advantage-campaigns"
+      ]
+    },
+    {
+      "id": "ia-nas-plataformas-de-anuncio",
+      "icone": "◎",
+      "segmento": "Gestores de tráfego e agências",
+      "titulo": "IA dentro das plataformas de anúncio",
+      "resumo": "Meta, Google e TikTok lançaram MCPs oficiais e campanhas guiadas por IA: Advantage+, AI Max for Search, Demand Gen, Smart+ e GMV Max.",
+      "porque": "O MCP oficial de anúncios da Meta abriu para desenvolvedores em julho de 2026; o Google anunciou AI Max e AI Brief no Google Marketing Live 2026; o TikTok expandiu o Smart+.",
+      "comoUsar": "Use os prompts de campanha de cada plataforma e conecte os MCPs oficiais só com permissão de leitura até confiar no fluxo.",
+      "itens": [
+        "sites/trafego/meta-ads-mcp-oficial",
+        "mcps/trafego/google-ads-oficial",
+        "sites/trafego/tiktok-ads-mcp-oficial",
+        "prompts/trafego/campanha-google-ads",
+        "prompts/trafego/campanha-tiktok-ads"
+      ],
+      "fontes": [
+        "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/",
+        "https://blog.google/products/ads-commerce/google-marketing-live-2026-collection/",
+        "https://ads.tiktok.com/business/pt-BR/blog/smart-plus-ai-performance-solution"
+      ]
+    },
+    {
+      "id": "ugc-e-avatar-com-ia",
+      "icone": "◐",
+      "segmento": "Criativos, e-commerce e afiliados",
+      "titulo": "UGC e avatares de IA",
+      "resumo": "Criadores virtuais, influenciadores de IA e UGC sintético estão entre os tutoriais mais vistos do ano no Brasil.",
+      "porque": "Tutoriais em português de influenciador de IA e de UGC com Seedance passaram de 200 mil visualizações em 2026.",
+      "comoUsar": "Produza com o prompt de UGC e avatar e escolha o modelo de cada cena pela matriz de modelos de vídeo.",
+      "itens": [
+        "prompts/criativos/ugc-e-avatar-com-ia",
+        "prompts/criativos/matriz-de-modelos-de-video-ia",
+        "sites/lipsync-avatar/arcads",
+        "sites/lipsync-avatar/creatify",
+        "sites/lipsync-avatar/heygen"
+      ],
+      "fontes": []
+    },
+    {
+      "id": "tracking-capi-atribuicao",
+      "icone": "⌖",
+      "segmento": "Gestores de tráfego",
+      "titulo": "Tracking server-side, API de Conversões e atribuição",
+      "resumo": "Com menos dados vindos do navegador, quem mede pelo servidor e concilia com o checkout decide melhor. UTMify e GTM server-side viraram padrão nas operações brasileiras.",
+      "porque": "A Meta simplificou a configuração da API de Conversões em 2026 e mudou as janelas de atribuição disponíveis; as buscas por UTMify no Brasil estão perto do pico do ano.",
+      "comoUsar": "Rode o prompt de tracking avançado no modo auditar antes de escalar qualquer campanha.",
+      "itens": [
+        "prompts/analytics/tracking-avancado",
+        "frameworks/analytics/plano-de-eventos-e-utms",
+        "mcps/analytics/stape-gtm",
+        "sites/analytics/stape",
+        "sites/analytics/utmify",
+        "sites/analytics/google-tag-assistant",
+        "sites/analytics/meta-pixel-helper"
+      ],
+      "fontes": [
+        "https://about.fb.com/br/news/2026/04/removendo-barreiras-tecnicas-para-ajudar-empresas-de-todos-os-tamanhos-a-obterem-melhores-resultados-com-seus-anuncios/",
+        "https://developers.facebook.com/docs/marketing-api/conversions-api/business-messaging"
+      ]
+    },
+    {
+      "id": "agentes-de-vendas-whatsapp",
+      "icone": "✆",
+      "segmento": "Infoprodutores e e-commerce",
+      "titulo": "Agentes de vendas no WhatsApp",
+      "resumo": "Agentes de IA que respondem, qualificam, quebram objeções e mandam o link de pagamento, com passagem para um humano. A Meta lançou o próprio agente e mudou a cobrança da API.",
+      "porque": "A Meta apresentou o Business Agent na Conversations 2026 e passou a cobrar a API do WhatsApp em reais no Brasil; os termos proíbem assistente de IA genérico, mas permitem vendas e suporte.",
+      "comoUsar": "Projete o agente com o prompt mestre de WhatsApp e escolha a rota oficial para escalar sem risco de banimento.",
+      "itens": [
+        "prompts/email-whatsapp/agente-de-vendas-no-whatsapp",
+        "sites/email-whatsapp/whatsapp-business-tools-mcp",
+        "repos/vendas/chatwoot",
+        "repos/funil/typebot",
+        "prompts/email-whatsapp/recuperacao-de-carrinho-whatsapp"
+      ],
+      "fontes": [
+        "https://about.fb.com/br/news/2026/06/conversations-2026-apresentamos-o-meta-business-agent/",
+        "https://developers.facebook.com/docs/whatsapp/pricing"
+      ]
+    },
+    {
+      "id": "tiktok-shop-brasil",
+      "icone": "◆",
+      "segmento": "E-commerce e afiliados",
+      "titulo": "TikTok Shop Brasil, lives e afiliados",
+      "resumo": "O TikTok Shop cresceu 102 vezes no primeiro ano no Brasil. Lives, afiliados e o GMV Max são o centro das vendas.",
+      "porque": "Dado oficial do TikTok de junho de 2026; buscas por TikTok Shop em alta no fim do ano e campanha de Black Friday com lives até dezembro.",
+      "comoUsar": "Use o prompt de TikTok Shop para os criativos e o de TikTok Ads para o GMV Max; acompanhe produtos com Kalodata, FastMoss ou EchoTik.",
+      "itens": [
+        "prompts/criativos/tiktok-shop",
+        "prompts/trafego/campanha-tiktok-ads",
+        "sites/pesquisa/kalodata",
+        "sites/pesquisa/echotik",
+        "sites/pesquisa/fastmoss",
+        "prompts/ecommerce/mineracao-de-produtos-vencedores"
+      ],
+      "fontes": [
+        "https://newsroom.tiktok.com/tiktok-shop-cresce-102-vezes-em-seu-primeiro-ano-no-brasil?lang=pt-BR",
+        "https://propmark.com.br/anunciantes/tiktok-shop-investe-em-lives-e-descontos-de-ate-70-em-calendario-promocional/"
+      ]
+    },
+    {
+      "id": "aparecer-nas-respostas-de-ia",
+      "icone": "⌕",
+      "segmento": "SEO e infoprodutores",
+      "titulo": "Aparecer nas respostas de IA (GEO) e anúncios em IA",
+      "resumo": "Resumos de IA do Google reduzem cliques orgânicos, e os anúncios chegaram ao ChatGPT e ao Modo IA do Google no Brasil. Ser citado pela IA virou canal.",
+      "porque": "Estudo citado pela Conversion mostra queda de 58% no CTR orgânico com AI Overviews; anúncios no ChatGPT no Brasil desde agosto de 2026 e no Modo IA anunciados para o país.",
+      "comoUsar": "Rode a auditoria de presença em IA e use os itens de SEO e GEO para o plano de conteúdo.",
+      "itens": [
+        "prompts/seo/auditoria-de-presenca-em-ia",
+        "agents/seo/search-ai-optimization-expert",
+        "mcps/seo/seo-aeo-geo",
+        "repos/seo/claude-seo",
+        "repos/seo/open-seo"
+      ],
+      "fontes": [
+        "https://www.conversion.com.br/blog/ai-overviews-reduzem-cliques-58-por-cento",
+        "https://blog.google/intl/pt-br/produtos/estamos-expandindo-os-anuncios-no-modo-ia-para-novos-mercados/",
+        "https://olhardigital.com.br/2026/08/04/inteligencia-artificial/chatgpt-entra-na-mira-das-marcas-com-chegada-dos-anuncios-ao-brasil/"
+      ]
+    },
+    {
+      "id": "frameworks-de-tarefas",
+      "icone": "☰",
+      "segmento": "Todos",
+      "titulo": "Frameworks de tarefas para trabalhar com agentes",
+      "resumo": "Métodos como Spec Kit, BMAD e Task Master organizam o trabalho em especificação, plano e tarefas que o agente executa. Para operação de marketing, prioridade, sprint e SOP fazem o mesmo.",
+      "porque": "O Spec Kit, do GitHub, passou de 150 mil estrelas e o BMAD Method de 50 mil em 2026: o mercado está organizando o trabalho com IA por especificação e tarefas.",
+      "comoUsar": "Comece pelo ICE de prioridades e pelo sprint semanal; quando a tarefa se repetir, transforme em SOP com IA.",
+      "itens": [
+        "frameworks/produtividade/ice-de-prioridades",
+        "frameworks/produtividade/sprint-semanal-de-operacao",
+        "frameworks/produtividade/pre-mortem-de-lancamento",
+        "repos/produtividade/spec-kit",
+        "repos/estrategia/bmad-method",
+        "repos/produtividade/claude-task-master",
+        "repos/produtividade/paperclip"
+      ],
+      "fontes": [
+        "https://github.com/github/spec-kit",
+        "https://github.com/bmad-code-org/BMAD-METHOD"
+      ]
+    },
+    {
+      "id": "ferramentas-gratis",
+      "icone": "◇",
+      "segmento": "Todos",
+      "titulo": "Ferramentas grátis que dão conta do recado",
+      "resumo": "Dá para pesquisar, gravar, editar, medir e automatizar sem pagar nada no começo. Planos grátis mudam: confira os limites antes de depender deles.",
+      "porque": "Planos grátis mudam sem aviso: o do MailerLite, por exemplo, caiu para 250 inscritos em 2026. A Central mostra o limite de cada um e a data da conferência.",
+      "comoUsar": "Em Explorar → Ferramentas & Sites, use o filtro Preço: Grátis ou Tem plano grátis.",
+      "itens": [
+        "sites/video-ia/google-flow",
+        "sites/ia/google-ai-studio",
+        "sites/pesquisa/gemini-notebook",
+        "sites/analytics/microsoft-clarity",
+        "sites/analytics/looker-studio",
+        "sites/video-ia/adobe-podcast-enhance",
+        "sites/design/photopea",
+        "sites/funil/tally",
+        "repos/video-ia/opencut"
+      ],
+      "fontes": []
+    }
+  ]
+}

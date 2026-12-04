@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/Fission-AI/OpenSpec",
+  "title": "OpenSpec",
+  "description": "OpenSpec: propostas de mudança enxutas por especificação, para o agente de IA saber exatamente o que fazer antes de mexer em páginas, automações ou código.",
+  "stars": 76409,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://openspec.dev/",
+  "updatedAt": "2026-12-04T04:47:48Z",
+  "tags": [
+    "tarefas",
+    "especificação",
+    "agentes",
+    "ai",
+    "context-engineering",
+    "engineering",
+    "planning",
+    "prd",
+    "sdd",
+    "sdlc",
+    "spec",
+    "spec-driven-development",
+    "specification"
+  ]
+}

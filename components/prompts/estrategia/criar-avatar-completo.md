@@ -3,7 +3,7 @@ title: Criar o avatar completo
 description: Transforma o material que você já tem na persona primária completa, com leitura frase a frase, histórico de decepções, mapa de crenças, ficha de 34 campos com evidência, estrutura invisível, conversa interna, personas secundárias resumidas e plano para validar o que ainda é hipótese.
 level: modulo
 stage: avatar
-etapas: 8
+etapas: 7
 tempo: 20-35 min
 variables:
   produto: "[obrigatório] Produto (o que é, formato, promessa e preço)"
@@ -158,7 +158,7 @@ Próxima ação única:
 Status por requisito: CONCLUÍDO, PARCIAL (com número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Sem nome, @ ou dado que identifique pessoas do material (LGPD). Use padrões, não pessoas.
+- Sem nome, @ ou dado que identifique pessoas do material. Use padrões, não pessoas.
 - Sem estereótipo ou rótulo depreciativo. Crença espiritual, de saúde ou de renda é crença do público, não fato.
 - Não inventar frase, número ou depoimento. O que não está no material é HIPÓTESE.
-- Riscos, se houver, em até 5 linhas separadas no fim; nada de aviso dentro da ficha.
+- Não executado e por quê, se houver, em até 5 linhas no fim.

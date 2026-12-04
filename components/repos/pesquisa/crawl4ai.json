@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/unclecode/crawl4ai",
+  "title": "Crawl4AI",
+  "description": "Crawl4AI: rastreador de sites que entrega o conteúdo pronto para IA (Markdown limpo). Ótimo para ler funis e páginas de concorrentes.",
+  "stars": 88485,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://crawl4ai.com/signin/?ref=github-about",
+  "updatedAt": "2026-11-30T11:27:36Z",
+  "tags": [
+    "scraping",
+    "crawler",
+    "llm",
+    "ai",
+    "ai-agents",
+    "crawl4ai-cloud",
+    "data-extraction",
+    "markdown",
+    "mcp",
+    "open-source",
+    "playwright",
+    "python",
+    "rag",
+    "scraper",
+    "web-crawler",
+    "web-crawling",
+    "web-scraping"
+  ]
+}

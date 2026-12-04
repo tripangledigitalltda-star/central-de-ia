@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/gastownhall/beads",
+  "title": "Beads",
+  "description": "Beads: rastreador de tarefas e memória para agentes de IA, para o agente lembrar o que já fez e o que falta entre sessões.",
+  "stars": 29382,
+  "language": "Go",
+  "license": "MIT",
+  "homepage": "https://beads.gascity.com",
+  "updatedAt": "2026-12-01T11:58:51Z",
+  "tags": [
+    "tarefas",
+    "memória",
+    "agentes",
+    "agents",
+    "claude-code",
+    "coding"
+  ]
+}

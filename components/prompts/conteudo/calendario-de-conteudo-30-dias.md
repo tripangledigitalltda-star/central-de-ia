@@ -99,7 +99,7 @@ Saída:
 1. Distribua os posts pelos 30 dias respeitando a capacidade da Etapa 1 e as datas de {{datas}}.
 2. Antes de cada data importante, 3 a 5 posts de aquecimento (problema, mecanismo, prova, bastidor), sem preço antes da abertura.
 3. Para cada post: plataforma, formato, pilar, etapa, tema, gancho (a primeira frase, escrita), CTA e o post para onde ele leva.
-4. Alinhe ao {{objetivo_do_mes}}; com {{contexto_da_oferta}}, os posts de fundo usam o mecanismo e a promessa da oferta sem prometer resultado garantido.
+4. Alinhe ao {{objetivo_do_mes}}; com {{contexto_da_oferta}}, os posts de fundo usam o mecanismo e a promessa da oferta.
 
 Saída:
 
@@ -149,7 +149,6 @@ Handoff em 4 linhas: total de posts e proporção · séries criadas · data da 
 Status por item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO. Varredura: remova "post sobre", "placeholder", "a confirmar" e comentários sobre o processo.
 
 ## 8. Limites e riscos
-- Posts de fundo sem promessa de resultado garantido; o que precisar de prova fica [PROVA A INSERIR].
+- O que precisar de prova fica [PROVA A INSERIR].
 - Escassez e urgência só verdadeiras e ligadas às datas reais de {{datas}}.
 - Depoimento só real e autorizado.
-- Compliance é do jurídico interno; riscos em até 5 linhas no fim.

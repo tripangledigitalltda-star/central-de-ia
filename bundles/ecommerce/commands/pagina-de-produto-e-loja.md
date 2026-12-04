@@ -1,12 +1,12 @@
 ---
-description: "Cria, reescreve ou audita numa execução a página de produto que converte (título, galeria em ordem, bullets, prova social real, comparativo, medidas, FAQ, frete e prazo, garantia e troca, kits e gatilhos honestos) e a estrutura mínima da loja (home, coleção, carrinho, checkout e páginas legais do CDC e da LGPD), com metas de velocidade no celular, eventos e saída em texto final, prompt para o tema ou prompt para Lovable com QA."
+description: "Cria, reescreve ou audita numa execução a página de produto que converte (título, galeria em ordem, bullets, prova social real, comparativo, medidas, FAQ, frete e prazo, garantia e troca, kits e gatilhos honestos) e a estrutura mínima da loja (home, coleção, carrinho, checkout e páginas institucionais), com metas de velocidade no celular, eventos e saída em texto final, prompt para o tema ou prompt para Lovable com QA."
 argument-hint: "[modo] [produto] [oferta] [plataforma] [logistica] [empresa] [avaliacoes] [publico] [anuncios] [concorrentes] [estado_atual] [escopo] [identidade_visual] [tom] [decisoes_travadas] [mercado_idioma] [contexto_da_oferta] [anexos] [saida] [destino]"
 ---
 
 <!-- Central de IA Trip Angle · prompt ecommerce/pagina-de-produto-e-loja -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: produto (Produto físico com variantes, SKU, medidas, peso, material, o que vem na caixa, modo de uso e fotos reais (ou o card de ecommerce/mineracao-de-produtos-vencedores)); oferta (Preço de cada variante e kit, preço no Pix, parcelamento, frete grátis e piso, cupom ativo e garantia (ou o handoff de ecommerce/oferta-e-escala-de-ecommerce ou de ecommerce/calculadora-de-margem-e-preco)); plataforma (Plataforma da loja e do checkout (Shopify, Nuvemshop, Yampi, Cartpanda ou outra), tema em uso e apps instalados); logistica (Cidade e UF de onde sai o envio, transportadoras ou intermediador de frete, prazo de postagem e prazos médios por região); empresa (Razão social, CNPJ, endereço físico, e-mail e canal de atendimento com horário, para rodapé e páginas legais). Opcionais: modo (criar do zero, reescrever uma página que já existe preservando o tema ou auditar e corrigir (lista de ajustes por prioridade); padrão: criar); avaliacoes (Avaliações reais de compradores (app de avaliações, export ou prints), fotos de clientes com autorização e número real de pedidos); publico (Situações de uso, objeções e frases do comprador; padrão: derivar do produto, dos anúncios e das avaliações de 1 a 3 estrelas dos concorrentes); anuncios (Anúncios que levam tráfego para a página (texto, vídeo ou link), para cumprir a promessa do clique); concorrentes (Páginas de produto de concorrentes (só referência de estrutura e de lacunas)); estado_atual (Modos reescrever e auditar: link publicado, prints, relatório do PageSpeed Insights e conversão por etapa (sessão, carrinho, checkout, pago)); escopo (só a página de produto, página + loja mínima ou loja completa com coleções; padrão: página de produto + estrutura mínima da loja); identidade_visual (Cores em HEX, fontes, logo e estilo; padrão: a da marca; sem ela, fundo claro, texto escuro e uma cor de destaque só no botão de compra); tom (Tom e intensidade; padrão: direto, concreto e sem exagero, com força no benefício que a foto prova); decisoes_travadas (Nome, preços, cores, textos e elementos que não podem mudar); mercado_idioma (País, idioma e moeda da loja; padrão: Brasil, português, real); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que será enviado (fotos, prints, exports, textos atuais); use o protocolo ENVIO CONCLUÍDO); saida (texto final por bloco para colar no editor, prompt para configurar o tema da plataforma ou prompt para Lovable (página de produto própria com botão para o checkout da plataforma); padrão: texto final por bloco); destino (Onde entregar: aqui no chat, Google Docs nativo (uma guia por página), Notion, .md ou HTML único; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: produto (Produto físico com variantes, SKU, medidas, peso, material, o que vem na caixa, modo de uso e fotos reais (ou o card de ecommerce/mineracao-de-produtos-vencedores)); oferta (Preço de cada variante e kit, preço no Pix, parcelamento, frete grátis e piso, cupom ativo e garantia (ou o handoff de ecommerce/oferta-e-escala-de-ecommerce ou de ecommerce/calculadora-de-margem-e-preco)); plataforma (Plataforma da loja e do checkout (Shopify, Nuvemshop, Yampi, Cartpanda ou outra), tema em uso e apps instalados); logistica (Cidade e UF de onde sai o envio, transportadoras ou intermediador de frete, prazo de postagem e prazos médios por região); empresa (Razão social, CNPJ, endereço físico, e-mail e canal de atendimento com horário, para rodapé e páginas institucionais). Opcionais: modo (criar do zero, reescrever uma página que já existe preservando o tema ou auditar e corrigir (lista de ajustes por prioridade); padrão: criar); avaliacoes (Avaliações reais de compradores (app de avaliações, export ou prints), fotos de clientes com autorização e número real de pedidos); publico (Situações de uso, objeções e frases do comprador; padrão: derivar do produto, dos anúncios e das avaliações de 1 a 3 estrelas dos concorrentes); anuncios (Anúncios que levam tráfego para a página (texto, vídeo ou link), para cumprir a promessa do clique); concorrentes (Páginas de produto de concorrentes (só referência de estrutura e de lacunas)); estado_atual (Modos reescrever e auditar: link publicado, prints, relatório do PageSpeed Insights e conversão por etapa (sessão, carrinho, checkout, pago)); escopo (só a página de produto, página + loja mínima ou loja completa com coleções; padrão: página de produto + estrutura mínima da loja); identidade_visual (Cores em HEX, fontes, logo e estilo; padrão: a da marca; sem ela, fundo claro, texto escuro e uma cor de destaque só no botão de compra); tom (Tom e intensidade; padrão: direto, concreto e sem exagero, com força no benefício que a foto prova); decisoes_travadas (Nome, preços, cores, textos e elementos que não podem mudar); mercado_idioma (País, idioma e moeda da loja; padrão: Brasil, português, real); contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); anexos (Lista do que será enviado (fotos, prints, exports, textos atuais); use o protocolo ENVIO CONCLUÍDO); saida (texto final por bloco para colar no editor, prompt para configurar o tema da plataforma ou prompt para Lovable (página de produto própria com botão para o checkout da plataforma); padrão: texto final por bloco); destino (Onde entregar: aqui no chat, Google Docs nativo (uma guia por página), Notion, .md ou HTML único; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # PÁGINA DE PRODUTO E LOJA · Prompt mestre Trip Angle
 
@@ -19,7 +19,7 @@ O que separa a entrega profissional da amadora nesta missão:
 - Característica, medida e desempenho só aparecem com fonte. Prova social é real ou não existe.
 - Frete, prazo, troca e garantia aparecem antes do checkout. Custo ou prazo que só aparece no checkout é abandono que a página podia ter evitado.
 - Gatilho honesto: estoque, prazo e desconto só quando verdadeiros. Contador que reinicia e "fulano comprou agora" inventado ficam fora.
-- A loja tem as páginas e os dados que o CDC, o decreto do comércio eletrônico e a LGPD pedem, conferidos na fonte.
+- A loja mostra os dados da empresa e as páginas institucionais (troca, envio, atendimento) que dão confiança para pagar.
 
 ## 2. Modo de execução
 - Execução única: ler → auditar → construir → revisar → entregar. Dúvidas só na pré-checagem, num bloco único. Depois, nenhuma pergunta: lacuna reversível vira [PREMISSA] e segue.
@@ -85,13 +85,13 @@ Regras dos insumos: preço, frete e prazo só como estão em [oferta] e [logisti
 | Prova social | só avaliações reais, com número e média reais | Etapa 6 |
 | Frete, prazo, troca e garantia | visíveis antes do checkout | Etapas 6 e 8 |
 | Gatilhos | 0 urgência, escassez ou preço "de" sem base | Etapa 7 |
-| Loja mínima | home, coleção, carrinho, checkout e páginas legais | Etapa 8 |
+| Loja mínima | home, coleção, carrinho, checkout e páginas institucionais | Etapa 8 |
 | Velocidade | LCP até 2,5 s, INP até 200 ms e CLS até 0,1 no celular | Etapa 9 |
 | Conciliação | 0 divergência de preço ou frete entre página e checkout | Etapa 10 |
 
 5. Liste numa única vez o que falta (insumo obrigatório, foto que falta, acesso). Tudo o que não depende disso começa já.
 
-ENTREGÁVEL = texto final de cada bloco e página, ordem da galeria com função de cada imagem, páginas legais em modelo, prompt de implementação e QA. NÃO ENTREGAR = wireframe sem texto, página parcial, "lorem", avaliação inventada, depoimento de pessoa sintética, prompt que pede à ferramenta "criar a copy" ou "melhorar o design", publicação.
+ENTREGÁVEL = texto final de cada bloco e página, ordem da galeria com função de cada imagem, páginas institucionais em modelo, prompt de implementação e QA. NÃO ENTREGAR = wireframe sem texto, página parcial, "lorem", avaliação inventada, depoimento de pessoa sintética, prompt que pede à ferramenta "criar a copy" ou "melhorar o design", publicação.
 
 ## 5. Etapas
 Rótulos de evidência: FATO (com fonte: foto, ficha, laudo, plataforma), ALEGAÇÃO (do fornecedor, a confirmar), HIPÓTESE, NÃO MAPEADO. O que depende de prova que ainda não existe fica [PROVA A INSERIR].
@@ -128,7 +128,7 @@ Checkpoint: preço e caminho de compra sem rolar mais de uma tela; frete e troca
 ### Etapa 4 · Título, preço e galeria
 Objetivo: o que a pessoa vê nos primeiros segundos, sem promessa que a foto não prova.
 1. Título da loja: [produto] + [atributo decisivo] + [variação ou medida], com o benefício que a foto prova numa linha de apoio. 10 opções pontuadas de 0 a 5 em especificidade, clareza, diferenciação e tamanho (cabe em 2 linhas no celular); entregue a melhor + 2. Título de marketplace fica para ecommerce/descricao-de-produto-que-converte.
-2. Preço: preço cheio, preço no Pix com o percentual, parcelamento como a plataforma calcula, preço por unidade nos kits. Diferença por meio de pagamento informada com clareza; regra vigente conferida na fonte com data.
+2. Preço: preço cheio, preço no Pix com o percentual, parcelamento como a plataforma calcula, preço por unidade nos kits. Diferença por meio de pagamento informada com clareza.
 3. Galeria em 7 a 9 imagens [padrão da casa]: 1 produto inteiro em fundo limpo, em 3/4 (igual ao anúncio, quando possível) · 2 em uso na situação principal · 3 close do diferencial (material, encaixe, acabamento) · 4 escala na mão ou ao lado de objeto conhecido, com medidas · 5 problema e solução (antes de usar × usando, sem resultado corporal) · 6 variantes lado a lado com o mesmo nome do seletor · 7 o que vem na caixa · 8 infográfico de 3 benefícios com texto curto legível no celular · 9 foto de cliente autorizada ou vídeo de 10 a 20 s.
 4. Padrão técnico: 1:1 ou 4:5, lado maior de 1200 px ou mais, WebP ou JPG comprimido, até 300 KB por imagem [padrão da casa], texto alternativo descritivo, mesma luz e fundo nas imagens 1, 6 e 7.
 5. Imagem gerada por IA só para cenário, nunca alterando o produto, nem mostrando característica que ele não tem. Prompts de imagem: criativos/prompts-de-imagem-para-anuncio.
@@ -139,7 +139,7 @@ Checkpoint: toda imagem responde uma dúvida diferente; nenhuma foto de concorre
 ### Etapa 5 · Bullets, comparativo, medidas e especificações
 Objetivo: transformar característica em motivo de compra, com número e fonte.
 1. 5 bullets na ordem das objeções mais fortes. Cada um: benefício concreto + característica que o entrega + prova, em até 2 linhas no celular.
-2. Comparativo com "a alternativa comum" (sem citar marca de terceiro), em 5 a 7 critérios objetivos e verificáveis. Comparação com marca citada só com critério objetivo e conferência das regras do CONAR.
+2. Comparativo com "a alternativa comum" (sem citar marca de terceiro), em 5 a 7 critérios objetivos e verificáveis. Comparação com marca citada só com critério objetivo e verificável.
 3. Tabela de especificações: medidas em cm, peso, capacidade, material, cores, compatibilidade, cuidados, garantia. Produto de vestir ou de encaixe: tabela por tamanho com "como medir".
 4. O que vem na caixa, item por item, igual à imagem 7.
 5. Como usar em 3 passos, com imagem ou vídeo.
@@ -149,13 +149,13 @@ Checkpoint: nenhum bullet sem característica que o sustenta; medidas idênticas
 
 ### Etapa 6 · Prova social, FAQ, frete, garantia e troca
 Objetivo: derrubar as dúvidas que travam o pagamento.
-1. Avaliações: só de compradores reais, com nota média e número reais; ordem que favorece as úteis e com foto, sem apagar avaliação negativa legítima. Proibido: avaliação importada de outro site, de outro vendedor ou de outro produto, e depoimento escrito pela loja. Sem avaliações: plano de coleta (pedido de avaliação com foto após a entrega, amostra para creator com divulgação de parceria).
+1. Avaliações: só de compradores reais, com nota média e número reais; ordem que favorece as úteis e com foto, sem apagar avaliação negativa legítima. Proibido: avaliação importada de outro site, de outro vendedor ou de outro produto, e depoimento escrito pela loja. Sem avaliações: plano de coleta (pedido de avaliação com foto após a entrega, amostra para creator).
 2. FAQ com 10 perguntas tiradas das objeções da Etapa 2: prazo, frete, troca, tamanho, material, uso, limpeza, garantia, pagamento (Pix, cartão, parcelas) e nota fiscal. Resposta curta e verdadeira.
 3. Frete e prazo: calculadora por CEP na página; prazo = postagem em dias úteis + transporte, de [logistica]; regiões com prazo maior mostradas pelo CEP, sem promessa única para o país.
-4. Garantia e troca: direito de arrependimento de 7 dias a partir do recebimento (CDC, art. 49), com devolução dos valores pagos; garantia legal por vício (CDC, art. 26); garantia contratual extra só se a operação cumpre. Conferir o texto da lei na fonte oficial com data e resumir em 3 linhas com link para a política.
+4. Garantia e troca: prazo de troca e devolução, garantia e como pedir, iguais a [oferta] e à política da loja; garantia extra só se a operação cumpre. Resuma em 3 linhas com link para a política.
 
 Saída: `Avaliação (ID ou origem) | Nota | Trecho curto | Foto | Autorização` · FAQ em `Pergunta | Resposta` · bloco de frete e bloco de garantia e troca copiáveis.
-Checkpoint: nenhuma avaliação sem origem; política de troca igual na página, no FAQ e na página legal.
+Checkpoint: nenhuma avaliação sem origem; política de troca igual na página, no FAQ e na página institucional.
 
 ### Etapa 7 · Kits, quantidade e gatilhos honestos
 Objetivo: subir o ticket sem enganar.
@@ -167,17 +167,16 @@ Objetivo: subir o ticket sem enganar.
 Saída: `Kit | Unidades | Preço total | Por unidade | Economia (R$ e %) | Frete | Selo e base do selo` · `Gatilho | Usar ou não | Base real`
 Checkpoint: todo número de kit bate com [oferta]; nenhum gatilho sem base.
 
-### Etapa 8 · Estrutura mínima da loja e páginas legais
-Objetivo: a loja que passa confiança para pagar e cumpre o básico do CDC, do decreto do comércio eletrônico (Decreto 7.962/2013) e da LGPD.
+### Etapa 8 · Estrutura mínima da loja e páginas institucionais
+Objetivo: a loja que passa confiança para pagar.
 1. Home: primeira tela com o produto principal e a promessa do anúncio; mais vendidos; categorias; faixa de benefícios da loja (frete, troca, pagamento); avaliações reais; sobre a marca em 3 linhas; opt-in de e-mail ou WhatsApp com finalidade clara.
 2. Coleção: filtros por uso, tamanho e cor; ordenação; card com imagem 1, título curto, nota, preço, Pix e parcela.
 3. Carrinho: resumo, barra de progresso do frete grátis, frete estimado por CEP, cupom, 1 item de compre junto, botão para o checkout.
 4. Checkout (da plataforma): campos mínimos, endereço preenchido pelo CEP, compra sem cadastro quando a plataforma permite, Pix, cartão com parcelamento e boleto se houver, prazo de entrega no resumo, selos só reais.
-5. Páginas legais em modelo para revisão: política de privacidade (dados, finalidade, base legal, compartilhamento com gateway, transportadora e plataformas de anúncio, direitos do titular, contato do encarregado); termos e condições de compra; trocas, devoluções e reembolso (arrependimento, vício, como pedir, prazo por meio de pagamento); envio e prazos; atendimento (canal, horário, prazo de resposta); rastreio do pedido; aviso de cookies com opção de recusar os não essenciais.
-6. Rodapé: razão social, CNPJ, endereço físico e eletrônico e atendimento, de [empresa], em destaque, com links legais e formas de pagamento.
-7. Confira na fonte oficial, com data, os textos do CDC, do Decreto 7.962/2013 e da LGPD antes de fechar os modelos; o que depender de interpretação vai para revisão jurídica.
+5. Páginas institucionais em modelo: trocas, devoluções e reembolso (prazo, como pedir, prazo de estorno por meio de pagamento); envio e prazos; atendimento (canal, horário, prazo de resposta); rastreio do pedido; política de privacidade e termos de compra com o texto fornecido pela empresa (aqui, só a página e o link no rodapé).
+6. Rodapé: razão social, CNPJ, endereço físico e eletrônico e atendimento, de [empresa], em destaque, com links das páginas institucionais e formas de pagamento.
 
-Saída: `Página | Por que existe (norma ou confiança) | Blocos | Texto pronto ou modelo | Fonte conferida (link, data) | Pendência`
+Saída: `Página | Por que existe | Blocos | Texto pronto ou modelo | Pendência`
 Checkpoint: dados da empresa no rodapé e na página de contato; política de troca idêntica em todos os lugares.
 
 ### Etapa 9 · Velocidade, mobile e eventos
@@ -210,7 +209,7 @@ CRITÉRIOS DE ACEITE: checklist binário do QA abaixo
 RESPOSTA ESPERADA: arquivos alterados e destino de cada botão. Não publique.
 ```
 4. Conciliação: `Variante ou kit | Preço na página | Preço no Pix | Parcelamento | Preço no checkout | Frete na página | Frete no checkout | Link ou ID | Status (OK, DIVERGENTE, NÃO VERIFICADO)`. DIVERGENTE bloqueia a publicação.
-5. QA com OK, FALHOU ou NÃO VERIFICADO: primeira tela, galeria, medidas iguais em todos os blocos, avaliações com origem, frete por CEP, troca igual em todos os lugares, kits, eventos, velocidade, mobile, rodapé e páginas legais, teste na versão publicada.
+5. QA com OK, FALHOU ou NÃO VERIFICADO: primeira tela, galeria, medidas iguais em todos os blocos, avaliações com origem, frete por CEP, troca igual em todos os lugares, kits, eventos, velocidade, mobile, rodapé e páginas institucionais, teste na versão publicada.
 6. Roteiro de teste de 15 minutos para o operador: abrir a página publicada no celular com ?utm_source=teste&utm_campaign=qa_loja, trocar variante e kit, simular frete em 2 CEPs de regiões diferentes, ir ao checkout, fazer um pedido de teste por Pix e um por cartão, conferir e-mail de confirmação e eventos no Gerenciador de Eventos, cancelar e estornar os testes.
 
 Saída: entrega de [saida] + conciliação + QA + roteiro.
@@ -222,11 +221,11 @@ Nesta ordem, sem preâmbulo:
 2. Contrato com status por linha.
 3. Auditoria ALTERAR × PRESERVAR (modos reescrever e auditar), ficha do produto e mapa de provas.
 4. Página de produto: arquitetura, título, preço, galeria, bullets, comparativo, especificações, avaliações, FAQ, frete, garantia e troca, kits (Etapas 3 a 7), em blocos copiáveis.
-5. Loja mínima e páginas legais em modelo (Etapa 8).
+5. Loja mínima e páginas institucionais em modelo (Etapa 8).
 6. Velocidade, mobile e eventos (Etapa 9).
 7. Implementação conforme [saida], conciliação, QA e roteiro de teste (Etapa 10).
-8. Links em texto puro, um por linha: página de produto publicada, cada variante e kit no checkout, páginas legais, fontes legais consultadas.
-9. Destino: Google Docs com uma guia para a página de produto, uma para a loja, uma para as páginas legais e uma para QA; Notion com uma página por grupo; texto de página sem `#` e `*` quando o destino for Docs ou Notion.
+8. Links em texto puro, um por linha: página de produto publicada, cada variante e kit no checkout, páginas institucionais.
+9. Destino: Google Docs com uma guia para a página de produto, uma para a loja, uma para as páginas institucionais e uma para QA; Notion com uma página por grupo; texto de página sem `#` e `*` quando o destino for Docs ou Notion.
 10. Handoff:
 ```
 HANDOFF DO PROJETO
@@ -239,11 +238,11 @@ Entradas utilizadas:
 Evidências confirmadas: características com fonte, avaliações reais usadas
 Hipóteses abertas: primeira tela A × B
 Decisões aprovadas: título, ordem da galeria, kits exibidos
-Artefatos produzidos: texto final, páginas legais em modelo, prompt de implementação, QA
+Artefatos produzidos: texto final, páginas institucionais em modelo, prompt de implementação, QA
 Claims e provas pendentes: itens [PROVA A INSERIR]
 Riscos e restrições: itens DIVERGENTE ou NÃO VERIFICADO
 Métrica principal: taxa de adição ao carrinho e conversão da página
-Portão de aprovação: pendente: publicação e revisão jurídica das páginas legais
+Portão de aprovação: pendente: "sim" do dono da loja para publicar
 Próximo prompt: criativos/criativos-em-escala (anúncios com a mesma promessa da primeira tela) e ecommerce/oferta-e-escala-de-ecommerce
 Próxima ação única:
 ```
@@ -259,15 +258,13 @@ Corrija o que falhar antes de entregar. Status por requisito: CONCLUÍDO, PARCIA
 - [ ] Frete por CEP, prazo, troca e garantia antes do checkout e iguais em todos os lugares.
 - [ ] Kits com preço total, por unidade e economia corretos; selos e gatilhos com base real.
 - [ ] Loja mínima completa; rodapé com razão social, CNPJ, endereço e atendimento.
-- [ ] Páginas legais em modelo com fonte conferida e data; revisão jurídica no handoff.
+- [ ] Páginas institucionais em modelo, com a política de troca igual em todos os lugares.
 - [ ] Metas de LCP, INP e CLS com medição ou NÃO VERIFICADO; eventos com teste ou NÃO TESTADO.
 - [ ] Conciliação sem DIVERGENTE; prompt de implementação com ALTERE SÓ, PRESERVE e "não publique".
 - [ ] Varredura de resíduos: sem "placeholder", "lorem", "a confirmar", "versão", tags HTML soltas na copy, `#` ou `*` em destino Docs ou Notion.
 
 ## 8. Limites e riscos
-- A copy da página não leva aviso legal nem selo inventado. Revisão de claims é feita em compliance/revisao-de-compliance; os riscos que sobrarem vão numa seção "Riscos" de até 5 linhas, separada.
 - Limites reais: não inventar característica, desempenho, avaliação, número de pedidos, estoque, prazo ou preço anterior; não usar foto, vídeo ou texto de concorrente; não usar marca de terceiro como se endossasse o produto.
-- Páginas legais saem como modelo de estrutura: a lei citada é conferida na fonte com data e o texto final passa por advogado.
 - Nada é publicado, nenhum preço, frete ou checkout ao vivo muda sem "sim" do dono da loja.
 - Riscos (até 5 linhas): prazo de transportadora varia por região e época; app de terceiros pode quebrar velocidade e eventos; política de troca diferente entre página e checkout gera reclamação e estorno.
 - O que não puder ser feito vai para "Não executado e por quê", com o que destrava.

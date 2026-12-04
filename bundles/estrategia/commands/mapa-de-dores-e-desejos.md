@@ -151,12 +151,12 @@ Próxima ação única:
 6. Coluna "o produto não resolve" preenchida.
 7. Top 10 com o cálculo do Opportunity Score visível.
 8. Matriz com 8 itens; 5 dores e 3 desejos com hook.
-9. Nenhum hook com atributo pessoal ou resultado garantido.
+9. Nenhum hook com atributo pessoal.
 10. Sem resíduos de processo; handoff preenchido.
 Status por requisito: CONCLUÍDO, PARCIAL (com número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
 - Não inventar frase, número ou dado de mercado. Sem fonte, HIPÓTESE.
-- Remover nome, @ e qualquer dado que identifique pessoas (LGPD).
-- Hooks com força e sem aviso legal; promessa de resultado em saúde, renda ou emagrecimento fica marcada para compliance/revisao-de-compliance.
-- Riscos, se houver, em até 5 linhas separadas no fim.
+- Remover nome, @ e qualquer dado que identifique pessoas.
+- Hooks com força; promessa de resultado que o produto ainda não prova fica marcada `[PROVA A INSERIR]`.
+- Não executado e por quê, se houver, em até 5 linhas no fim.

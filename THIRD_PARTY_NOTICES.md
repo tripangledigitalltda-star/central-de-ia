@@ -5,7 +5,6 @@ Esta pasta inclui componentes de terceiros, redistribuídos conforme as licença
 | Componente | Autor | Licença | Origem |
 |---|---|---|---|
 | agents/marketing-attribution-analyst | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/agents/business-marketing/marketing-attribution-analyst |
-| agents/legal-advisor | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/agents/business-marketing/legal-advisor |
 | agents/content-marketer | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/agents/business-marketing/content-marketer |
 | agents/social-media-copywriter | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/agents/podcast-creator-team/social-media-copywriter |
 | agents/social-media-clip-creator | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/agents/ffmpeg-clip-team/social-media-clip-creator |
@@ -23,7 +22,12 @@ Esta pasta inclui componentes de terceiros, redistribuídos conforme as licença
 | commands/publisher-linkedin | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/commands/marketing/publisher-linkedin |
 | commands/publisher-x | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/commands/marketing/publisher-x |
 | hooks/backup-before-edit | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/hooks/pre-tool/backup-before-edit |
+| mcps/google-analytics-oficial | Google | Apache-2.0 | https://github.com/googleanalytics/google-analytics-mcp |
+| mcps/microsoft-clarity | Microsoft | MIT | https://github.com/microsoft/clarity-mcp-server |
+| mcps/stape | Stape | Apache-2.0 | https://github.com/stape-io/stape-mcp-server |
+| mcps/stape-gtm | Stape | Apache-2.0 | https://github.com/stape-io/google-tag-manager-mcp-server |
 | mcps/google-workspace | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/productivity/google-workspace |
+| mcps/n8n-mcp | czlonkowski | MIT | https://github.com/czlonkowski/n8n-mcp |
 | mcps/notion | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/productivity/notion |
 | mcps/playwright-mcp | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/browser_automation/playwright-mcp |
 | mcps/figma-dev-mode | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/devtools/figma-dev-mode |
@@ -34,6 +38,7 @@ Esta pasta inclui componentes de terceiros, redistribuídos conforme as licença
 | mcps/seo-aeo-geo | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/marketing/seo-aeo-geo |
 | mcps/facebook-ads-mcp-server | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/marketing/facebook-ads-mcp-server |
 | mcps/google-ads-mcp-server | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/marketing/google-ads-mcp-server |
+| mcps/google-ads-oficial | Google | Apache-2.0 | https://github.com/googleads/google-ads-mcp |
 | mcps/stripe | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/devtools/stripe |
 | settings/context-monitor | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/settings/statusline/context-monitor |
 | settings/read-only-mode | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/settings/permissions/read-only-mode |

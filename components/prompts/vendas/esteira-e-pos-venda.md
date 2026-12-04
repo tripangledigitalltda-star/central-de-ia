@@ -16,7 +16,7 @@ variables:
   taxas: "[opcional] Taxa percentual da plataforma, taxa fixa por venda, impostos e custo de entrega por venda"
   objecoes: "[opcional] Objeções e dúvidas mais comuns de quem não compra, abandona ou pede reembolso"
   comunidade_suporte: "[opcional] Comunidade, consulta, suporte ou acompanhamento que existe de verdade e pode entrar na esteira"
-  garantia: "[padrão = 7 dias, direito de arrependimento] Garantia e política de reembolso"
+  garantia: "[padrão = 7 dias] Garantia e política de reembolso"
   condicao_especial: "[opcional] Condição real para recuperação (cupom, bônus, parcelamento), com prazo verdadeiro"
   tom: "[padrão = próximo, direto e sem pressão, como gente ajudando] Tom das mensagens"
   limites_de_acao: "[padrão = configurar em rascunho; publicar, ativar disparo e mudar preço exige sim no chat] O que pode ser feito sem perguntar"
@@ -27,7 +27,7 @@ variables:
   destino: "[padrão = aqui no chat] Onde entregar - aqui no chat, Google Docs nativo (uma guia por item), Notion, CSV, .md ou HTML único"
 tools: [claude, chatgpt, gemini]
 output: Contrato de entrega + jornada do dinheiro + economia em 3 cenários + tabela da esteira com acessos e links + copy de bump, upsell e downsell + sequências de recuperação, onboarding, 30/60/90 e reembolso em e-mail e WhatsApp + checklist de checkout + painel + handoff
-next: [trafego/campanha-meta-ads, compliance/revisao-de-compliance, produto/produto-digital-completo, vendas/campanha-na-comunidade]
+next: [trafego/campanha-meta-ads, produto/produto-digital-completo, vendas/campanha-na-comunidade]
 tags: [backend, esteira, order bump, upsell, recuperação de carrinho, pix, onboarding, reembolso, prompt mestre]
 author: Trip Angle
 ---
@@ -41,7 +41,7 @@ O que separa entrega profissional de amadora nesta missão:
 - Cada oferta adicional remove o próximo obstáculo de quem acabou de comprar. Bump e upsell que não conversam com a compra só aumentam atrito e reembolso.
 - Cada produto da esteira tem acesso próprio, link próprio e preço conferido no checkout. Nada de "tudo num acesso só" quando os produtos são vendidos separados.
 - Recuperação tem motivo, valor, CTA e saída em cada toque, e para no terceiro. Sequência que só repete "compra agora" sai.
-- Reembolso cai com ativação: primeira vitória em 10 a 15 minutos e mensagem própria para quem não acessou. O direito de arrependimento nunca é dificultado.
+- Reembolso cai com ativação: primeira vitória em 10 a 15 minutos e mensagem própria para quem não acessou.
 - Os números de aceitação, recuperação e reembolso são dados reais ou metas declaradas, nunca apresentados como fato.
 - O pacote sai completo na primeira resposta: todas as mensagens escritas, com variação onde decide resultado. Sem rodadas de "mais curto" e "mais agressivo".
 
@@ -234,7 +234,7 @@ Liste numa única vez o que falta e comece tudo o que não depende disso.
 **Checkpoint:** a primeira vitória está no início do produto e na mensagem de acesso; convite de ascensão nunca antes da primeira vitória.
 
 ### Etapa 7 · Redução de reembolso
-**Objetivo:** cada motivo de reembolso vira uma ação, sem dificultar o direito do cliente.
+**Objetivo:** cada motivo de reembolso vira uma ação, sem dificultar o reembolso prometido na garantia.
 1. Ligue motivo a ação:
 
 | Motivo | Sinal | Ação no produto | Ação na copy | Ação no onboarding |
@@ -278,7 +278,7 @@ Depois da tabela, cada texto num bloco copiável, na mesma ordem dos códigos.
 - [ ] Nome na fatura igual à marca
 - [ ] Página de obrigado com acesso e primeiro passo; e-mail de acesso chegando
 - [ ] Purchase do front e eventos de bump e upsell com valor, e UTMs chegando até o checkout
-- [ ] Dados do fornecedor, termos, privacidade e garantia visíveis
+- [ ] Dados do fornecedor e garantia visíveis
 - [ ] Opt-in de WhatsApp coletado com finalidade clara
 - [ ] Teste de compra feito na versão publicada: aprovado, recusado, Pix, boleto e reembolso
 - [ ] Mobile de 375 a 430 px sem sobreposição; botões com 44 px ou mais
@@ -340,7 +340,7 @@ Claims e provas pendentes: <itens [PROVA A INSERIR]>
 Riscos e restrições:
 Métrica principal: contribuição por cliente e break-even com backend
 Portão de aprovação: pendente: <publicação dos produtos, ativação dos disparos, preços>
-Próximo agente: <trafego/campanha-meta-ads | compliance/revisao-de-compliance>
+Próximo agente: trafego/campanha-meta-ads
 Próxima ação única:
 ```
 Destino ({{destino}}): Google Docs com uma guia por grupo (Economia, Esteira, Copy pós-compra, Recuperação, Onboarding, 30/60/90, Reembolso, Checkout); Notion com uma página por grupo; CSV com a tabela da Etapa 8; .md ou HTML único na mesma ordem. Texto das mensagens limpo, sem `#`, `*` ou travessão como separador.
@@ -364,7 +364,6 @@ Destino ({{destino}}): Google Docs com uma guia por grupo (Economia, Esteira, Co
 Status por requisito: CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- Copy com força e sem aviso legal dentro das mensagens; a revisão de claims é feita em compliance/revisao-de-compliance.
 - Limites reais: nada de depoimento, número de resultado ou escassez inventados; adicional nunca pré-marcado; recusa sempre visível; reembolso nunca condicionado a aceitar outra oferta.
 - Contato só com quem deixou o dado no checkout com opt-in, com descadastro em toda mensagem; WhatsApp pela API oficial ou ferramenta autorizada, porque disparo em massa por ferramenta não oficial arrisca o número.
 - Nada é publicado, nenhum disparo é ativado e nenhum preço ao vivo muda sem "sim" no chat.

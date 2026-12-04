@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/baptisteArno/typebot.io",
+  "title": "Typebot",
+  "description": "Typebot: construtor de chatbots e quizzes para funis, com integração a WhatsApp e webhooks. Licença FSL.",
+  "stars": 10696,
+  "language": "TypeScript",
+  "license": "Other",
+  "homepage": "https://typebot.com",
+  "updatedAt": "2026-11-07T10:19:56Z",
+  "tags": [
+    "quiz",
+    "chatbot",
+    "funil",
+    "chat-application",
+    "conversational-bots",
+    "form-builder",
+    "nextjs",
+    "tailwindcss"
+  ]
+}

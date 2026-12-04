@@ -1,0 +1,11 @@
+{
+  "url": "https://notebook.google.com",
+  "title": "Gemini Notebook (antigo NotebookLM)",
+  "description": "Sobe transcrições, PDFs e páginas e conversa com elas. Ótimo para organizar a voz do cliente e estudar concorrentes.",
+  "tags": [
+    "pesquisa",
+    "voz do cliente",
+    "estudo"
+  ],
+  "pricing": "grátis com limites (até 100 cadernos, 50 fontes cada)"
+}

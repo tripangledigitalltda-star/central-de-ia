@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "huginn/huginn",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/huginn/huginn"
+  },
+  "author": "huginn",
+  "addedAt": "2026-12-04"
+}

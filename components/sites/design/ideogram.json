@@ -1,0 +1,11 @@
+{
+  "url": "https://ideogram.ai",
+  "title": "Ideogram",
+  "description": "Gera imagens com texto legível, bom para estáticos de anúncio e thumbnails.",
+  "tags": [
+    "imagem",
+    "texto",
+    "estáticos"
+  ],
+  "pricing": "freemium: créditos semanais grátis (imagens grátis ficam públicas)"
+}

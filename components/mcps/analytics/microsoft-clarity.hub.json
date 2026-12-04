@@ -1,0 +1,15 @@
+{
+  "title": "Microsoft Clarity MCP (oficial)",
+  "author": "Microsoft",
+  "license": "MIT",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "microsoft/clarity-mcp-server",
+    "url": "https://github.com/microsoft/clarity-mcp-server"
+  },
+  "tags": [
+    "mcp",
+    "analytics"
+  ]
+}

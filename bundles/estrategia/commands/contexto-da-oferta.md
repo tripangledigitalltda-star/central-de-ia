@@ -226,7 +226,6 @@ Objetivo: dizer o que mandar para cada missão e deixar o chat novo pronto para 
    - criativos/criativos-em-escala: 2 a 5, 9 a 15, 17.
    - trafego/campanha-meta-ads: 1, 3, 7, 16, 17, 19 + métricas e economia.
    - vendas/esteira-e-pos-venda: 7 a 9, 14, 16, 19.
-   - compliance/revisao-de-compliance: 1, 3 a 5, 7, 8, 15 + peças a revisar.
    - produto/produto-digital-completo: 2 a 8, 13, 14.
 2. Escreva a mensagem de abertura para [missao_seguinte]: papel do chat em uma linha, o bloco (curto ou completo), a lista de anexos e a instrução "receba o prompt mestre e os materiais; execute só quando o envio estiver completo".
 3. [saida] = outra ferramenta: escreva a solicitação completa para ela, com o bloco embutido e a cláusula "altere só X; preserve Y".
@@ -281,7 +280,7 @@ Marque cada item como CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BL
 - [ ] Avatar situacional, sem dado pessoal de cliente.
 - [ ] Um HEX por cor e formatos padrão citados.
 - [ ] Bloco completo ≤ 120 linhas e curto ≤ 30 (contagem informada).
-- [ ] Pacotes cobrem as 11 missões e a mensagem de abertura está pronta para colar.
+- [ ] Pacotes cobrem as 10 missões e a mensagem de abertura está pronta para colar.
 - [ ] Links em texto puro, um por linha, na ordem fixa.
 - [ ] Handoff preenchido, com próxima ação única.
 - [ ] Varredura no material entregue: sem "placeholder", "lorem", "TBD", "a confirmar", "em definição", "Made with", tags HTML soltas, `#` ou `*` quando o destino for Docs, Notion ou texto puro, e sem nome antigo da oferta fora de "nomes descartados".

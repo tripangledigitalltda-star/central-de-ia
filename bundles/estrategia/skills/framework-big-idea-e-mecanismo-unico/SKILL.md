@@ -23,7 +23,7 @@ O mecanismo tem que ser verdade. Ele é uma forma nova e clara de explicar o que
 1. Liste o que o público já tentou e por que acha que não deu certo.
 2. Encontre a causa real que essas tentativas não atacavam: esse é o mecanismo do problema.
 3. Mostre como o produto ataca essa causa: esse é o mecanismo da solução.
-4. Dê um nome curto e falável ao mecanismo (sem parecer termo médico ou financeiro regulado).
+4. Dê um nome curto e falável ao mecanismo.
 5. Procure a big idea: qual frase faz o público pensar "nunca tinha visto por esse lado"? Teste tipos diferentes: descoberta, inimigo comum, contraintuitivo, analogia, tendência.
 6. Teste credibilidade: o que prova isso? Dado, demonstração, lógica, experiência.
 7. Escreva o one-liner: big idea + mecanismo + resultado em uma frase.
@@ -59,6 +59,6 @@ Promessas comuns no mercado: {{promessas_do_mercado}}
 3. Proponha 5 nomes para o mecanismo e escolha um.
 4. Escreva 5 big ideas de tipos diferentes e escolha a mais forte.
 5. Escreva o one-liner.
-6. Liste as provas necessárias e os riscos de compliance.
-O mecanismo precisa corresponder ao que o produto faz. Não invente estudo, dado ou descoberta. Sem resultado garantido.
+6. Liste as provas necessárias.
+O mecanismo precisa corresponder ao que o produto faz. Não invente estudo, dado ou descoberta.
 ```

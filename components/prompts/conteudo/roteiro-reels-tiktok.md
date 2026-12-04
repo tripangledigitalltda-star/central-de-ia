@@ -144,7 +144,6 @@ Handoff em 4 linhas: gancho escolhido e alternativas para teste · contagem de p
 Status por item: CONCLUÍDO, PARCIAL (com o porquê) ou BLOQUEADO. Varredura: remova "placeholder", "a confirmar" e comentários sobre o processo.
 
 ## 8. Limites e riscos
-- Sem promessa de resultado garantido e sem apontar atributos pessoais de quem assiste ("você que está acima do peso").
+- Sem apontar atributos pessoais de quem assiste ("você que está acima do peso").
 - Referência é formato: não copie fala, piada, rosto ou cenário de outro criador; áudio só da biblioteca da plataforma.
 - O que precisar de prova fica [PROVA A INSERIR].
-- Compliance é do jurídico interno; riscos em até 5 linhas no fim.

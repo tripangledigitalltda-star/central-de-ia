@@ -1,0 +1,19 @@
+{
+  "description": "Dá ao Claude a documentação de todos os nós do n8n e valida e cria fluxos na sua instância. Precisa da URL e da chave de API do seu n8n (o próprio n8n também tem um MCP embutido nas configurações da instância).",
+  "mcpServers": {
+    "n8n-mcp": {
+      "description": "Dá ao Claude a documentação de todos os nós do n8n e valida e cria fluxos na sua instância. Precisa da URL e da chave de API do seu n8n (o próprio n8n também tem um MCP embutido nas configurações da instância).",
+      "command": "npx",
+      "args": [
+        "n8n-mcp"
+      ],
+      "env": {
+        "MCP_MODE": "stdio",
+        "LOG_LEVEL": "error",
+        "DISABLE_CONSOLE_OUTPUT": "true",
+        "N8N_API_URL": "YOUR_N8N_URL",
+        "N8N_API_KEY": "YOUR_N8N_API_KEY"
+      }
+    }
+  }
+}

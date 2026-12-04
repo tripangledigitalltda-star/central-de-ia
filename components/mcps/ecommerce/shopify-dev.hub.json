@@ -1,0 +1,15 @@
+{
+  "title": "Shopify Dev MCP (oficial)",
+  "author": "Shopify",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://shopify.dev/docs/apps/build/devmcp",
+    "note": "Documentação oficial da Shopify"
+  },
+  "tags": [
+    "mcp",
+    "ecommerce"
+  ],
+  "license": "ISC"
+}

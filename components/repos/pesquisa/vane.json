@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/ItzCrazyKns/Vane",
+  "title": "Vane (antigo Perplexica)",
+  "description": "Vane (antigo Perplexica): buscador com IA de código aberto, alternativa ao Perplexity, roda local.",
+  "stars": 38406,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-12-01T18:45:16Z",
+  "tags": [
+    "busca",
+    "pesquisa",
+    "perplexity",
+    "ai-agents",
+    "ai-search-engine",
+    "answering-engine",
+    "artificial-intelligence",
+    "llm",
+    "machine-learning",
+    "open-source-ai-search-engine",
+    "perplexica",
+    "rag",
+    "search-engine",
+    "searxng",
+    "searxng-copilot",
+    "self-hosted-ai",
+    "vane"
+  ]
+}

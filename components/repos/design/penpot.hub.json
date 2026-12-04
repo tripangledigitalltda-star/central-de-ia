@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "penpot/penpot",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/penpot/penpot"
+  },
+  "author": "penpot",
+  "addedAt": "2026-12-04"
+}

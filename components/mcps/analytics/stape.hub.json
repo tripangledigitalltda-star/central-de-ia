@@ -1,0 +1,15 @@
+{
+  "title": "Stape MCP (hospedagem server-side)",
+  "author": "Stape",
+  "license": "Apache-2.0",
+  "addedAt": "2026-12-04",
+  "source": {
+    "kind": "github",
+    "repo": "stape-io/stape-mcp-server",
+    "url": "https://github.com/stape-io/stape-mcp-server"
+  },
+  "tags": [
+    "mcp",
+    "analytics"
+  ]
+}

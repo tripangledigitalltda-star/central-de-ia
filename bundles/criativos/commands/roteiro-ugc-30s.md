@@ -6,7 +6,7 @@ argument-hint: "[contexto_da_oferta] [produto] [avatar] [angulo] [criador] [prov
 <!-- Central de IA Trip Angle · prompt criativos/roteiro-ugc-30s -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: produto (Produto e oferta, com preço, para quem é e para onde o clique leva); avatar (Quem é, em que situação o problema aparece e o que quer). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); angulo (Ângulo (situação, problema, mecanismo, prova, objeção, comparação); padrão: escolher pela evidência e declarar); criador (Perfil de quem grava e cenários disponíveis; padrão: creator comum, celular na mão, em casa); provas (Provas reais que podem aparecer (uso do produto, prints autorizados, números com fonte)); referencias (Links de UGCs que funcionam no nicho (só referência)); mercado_idioma (País e idioma da fala; padrão: Brasil, português); tom (Tom e intensidade; padrão: conversa de amiga, direto, com certeza, sem promessa garantida); destino (Onde entregar: aqui, Google Docs nativo (uma guia por roteiro), Notion ou .md; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: produto (Produto e oferta, com preço, para quem é e para onde o clique leva); avatar (Quem é, em que situação o problema aparece e o que quer). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta); angulo (Ângulo (situação, problema, mecanismo, prova, objeção, comparação); padrão: escolher pela evidência e declarar); criador (Perfil de quem grava e cenários disponíveis; padrão: creator comum, celular na mão, em casa); provas (Provas reais que podem aparecer (uso do produto, prints autorizados, números com fonte)); referencias (Links de UGCs que funcionam no nicho (só referência)); mercado_idioma (País e idioma da fala; padrão: Brasil, português); tom (Tom e intensidade; padrão: conversa de amiga, direto, com certeza); destino (Onde entregar: aqui, Google Docs nativo (uma guia por roteiro), Notion ou .md; padrão: aqui no chat). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # Roteiro de UGC de 30 segundos · Módulo Trip Angle
 
@@ -138,6 +138,5 @@ Próxima ação única:
 Status por requisito: CONCLUÍDO, PARCIAL (porquê e número real) ou BLOQUEADO (o que destrava).
 
 ## 8. Limites e riscos
-- Nenhum aviso legal dentro da fala. Riscos numa seção de até 5 linhas, separada; revisão completa em compliance/revisao-de-compliance.
-- Limites reais: depoimento só de quem usou; creator pago publica com a sinalização de parceria da plataforma; sem antes e depois enganoso; sem apontar atributo pessoal de quem vê.
+- Limites reais: depoimento só de quem usou; sem antes e depois enganoso; sem apontar atributo pessoal de quem vê.
 - O que não puder ser feito vai para "Não executado e por quê".

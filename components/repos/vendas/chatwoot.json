@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/chatwoot/chatwoot",
+  "title": "Chatwoot",
+  "description": "Chatwoot: central de atendimento omnicanal (WhatsApp, Instagram, site) com agentes de IA.",
+  "stars": 40997,
+  "language": "Ruby",
+  "license": "Other",
+  "homepage": "https://www.chatwoot.com/help-center",
+  "updatedAt": "2026-12-04T14:15:32Z",
+  "tags": [
+    "atendimento",
+    "whatsapp",
+    "crm",
+    "actioncable",
+    "chat-widget",
+    "conversation",
+    "customer-support",
+    "dashboard",
+    "design",
+    "docker",
+    "docker-image",
+    "heroku",
+    "intercom",
+    "javascript",
+    "livechat",
+    "opensource",
+    "rails",
+    "ruby",
+    "sass",
+    "vuejs",
+    "zendesk"
+  ]
+}

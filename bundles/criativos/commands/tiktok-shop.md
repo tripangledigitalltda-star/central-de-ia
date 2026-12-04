@@ -6,7 +6,7 @@ argument-hint: "[contexto_da_oferta] [produto] [fotos_e_specs] [conta] [mercado_
 <!-- Central de IA Trip Angle · prompt criativos/tiktok-shop -->
 Dados enviados pelo usuário: $ARGUMENTS
 
-Antes de começar, confira os insumos. Obrigatórios: produto (Produto físico do catálogo com variante ou SKU, link da página no Shop, preço, frete, cupom e comissão de afiliado); fotos_e_specs (Fotos reais em vários ângulos e especificações confirmadas (medidas, material, cores, o que vem na caixa)); conta (País da loja, categoria, tipo de conta (vendedor, afiliado ou creator) e restrições recebidas, com print da notificação). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta, se a marca já tiver um); mercado_idioma (País da loja e idioma dos vídeos; padrão: Brasil, português); publico (Segmentos e situações de uso; padrão: derivar de comentários, avaliações e corpus); modelo_em_cena (Mãos e produto, pessoa real autorizada ou modelo de IA adulta identificada como IA; padrão: mãos e produto em uso); referencias (Links de vídeos vencedores, do Creative Center e de perfis da categoria (só referência)); videos_proprios (Vídeos já publicados com ID, data e métricas, inclusive os restritos); ferramentas_ia (Ferramentas e modelos de IA de imagem e vídeo; sem isso, a direção sai independente de ferramenta); modo (rodada completa, só corpus de mercado, só roteiros e JSON ou diagnóstico de vídeo restrito; padrão: rodada completa); tamanho_do_corpus (Meta do corpus; padrão: 30 vídeos de referência, 10 produtos similares e 10 creators); duracao (Duração dos vídeos; padrão: 15 s, faixa de 10 a 30 s); rodada (Tamanho da rodada; padrão: 3 ângulos × 2 formatos = 6 vídeos); volume_semanal (Capacidade de publicação; padrão: 6 vídeos por semana); lives_afiliados (avaliar (entra só se o produto passar no critério), sim ou não; padrão: avaliar); criterio_de_leitura (Regra de leitura dos testes; padrão: ler após 72 h e 1.000 visualizações por vídeo; vencedor com +20% na métrica principal sem piora acima de 10% nas secundárias); anexos (Lista do que será enviado; use o protocolo ENVIO CONCLUÍDO); destino (Onde entregar: aqui, Google Docs nativo (uma guia por vídeo), Notion, CSV, .md ou HTML único; padrão: aqui no chat); saida (ou gerar prompt para outra ferramenta (Kling, Veo, Gemini, Claude); padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
+Antes de começar, confira os insumos. Obrigatórios: produto (Produto físico do catálogo com variante ou SKU, link da página no Shop, preço, frete, cupom e comissão de afiliado); fotos_e_specs (Fotos reais em vários ângulos e especificações confirmadas (medidas, material, cores, o que vem na caixa)); conta (País da loja, categoria, tipo de conta (vendedor, afiliado ou creator) e restrições recebidas, com print da notificação). Opcionais: contexto_da_oferta (Bloco gerado pelo prompt estrategia/contexto-da-oferta, se a marca já tiver um); mercado_idioma (País da loja e idioma dos vídeos; padrão: Brasil, português); publico (Segmentos e situações de uso; padrão: derivar de comentários, avaliações e corpus); modelo_em_cena (Mãos e produto, pessoa real autorizada ou modelo de IA; padrão: mãos e produto em uso); referencias (Links de vídeos vencedores, do Creative Center e de perfis da categoria (só referência)); videos_proprios (Vídeos já publicados com ID, data e métricas, inclusive os restritos); ferramentas_ia (Ferramentas e modelos de IA de imagem e vídeo; sem isso, a direção sai independente de ferramenta); modo (rodada completa, só corpus de mercado, só roteiros e JSON ou diagnóstico de vídeo restrito; padrão: rodada completa); tamanho_do_corpus (Meta do corpus; padrão: 30 vídeos de referência, 10 produtos similares e 10 creators); duracao (Duração dos vídeos; padrão: 15 s, faixa de 10 a 30 s); rodada (Tamanho da rodada; padrão: 3 ângulos × 2 formatos = 6 vídeos); volume_semanal (Capacidade de publicação; padrão: 6 vídeos por semana); lives_afiliados (avaliar (entra só se o produto passar no critério), sim ou não; padrão: avaliar); criterio_de_leitura (Regra de leitura dos testes; padrão: ler após 72 h e 1.000 visualizações por vídeo; vencedor com +20% na métrica principal sem piora acima de 10% nas secundárias); anexos (Lista do que será enviado; use o protocolo ENVIO CONCLUÍDO); destino (Onde entregar: aqui, Google Docs nativo (uma guia por vídeo), Notion, CSV, .md ou HTML único; padrão: aqui no chat); saida (ou gerar prompt para outra ferramenta (Kling, Veo, Gemini, Claude); padrão: executar aqui). Se faltar algum obrigatório, peça todos os que faltam numa única pergunta e espere.
 
 # TikTok Shop · Prompt mestre Trip Angle
 
@@ -26,7 +26,7 @@ O que separa a entrega profissional da amadora nesta missão:
 - Não escolha em silêncio plataforma, personagem, benefício ou característica do produto. Não produza outra etapa de planejamento nem nota de processo.
 - Economia: não repita os insumos; tabelas em vez de prosa (texto corrido só em fala e legenda); JSON compacto; alternativas só em abertura e capa; a pesquisa para na meta do corpus + 10%.
 - Lotes: corpus em blocos de 10 vídeos; roteiros e JSONs em lotes de 3. Ao fim de cada lote, grave no destino e escreva ESTADO ATUAL / PRÓXIMA AÇÃO. Se a resposta acabar, pare no fim de um lote; com "CONTINUAR", retome sem refazer.
-- Pré-autorizado: pesquisar fontes públicas, ler anexos, escrever roteiros, JSONs e pareceres, gravar no destino. Pare em login, captcha, 2FA e pagamento. Não publique, não altere a conta, não envie recurso nem mensagem a creator. Planejar ou escrever prompt não autoriza geração paga; não diga que gerou o que só foi descrito.
+- Pré-autorizado: pesquisar fontes públicas, ler anexos, escrever roteiros, JSONs e revisões, gravar no destino. Pare em login, captcha, 2FA e pagamento. Não publique, não altere a conta, não envie recurso nem mensagem a creator. Planejar ou escrever prompt não autoriza geração paga; não diga que gerou o que só foi descrito.
 - Viabilidade: declare antes o que este ambiente faz (navegar, abrir vídeo do TikTok, ler legenda, gerar imagem ou vídeo). O resto vira fallback declarado.
 - Decisões travadas: produto, variante, preço, comissão, país, categoria e marca informados não mudam.
 
@@ -79,12 +79,12 @@ Campo opcional vazio usa o padrão e é declarado no contrato. Modo parcial exec
 | Duração | [duracao] | palavras contadas (2,5 por segundo, ±10%) |
 | Fidelidade | 0 característica sem fonte | coluna fonte da característica em cada roteiro |
 | JSON | 1 por conceito, válido | aspas duplas, sem comentário, sem vírgula final |
-| Regras | 2 revisões (roteiro e arquivo final) | parecer por vídeo com fonte e data |
+| Regras | 2 revisões (roteiro e arquivo final) | resultado por vídeo com fonte e data |
 | Leitura | [criterio_de_leitura] | plano de performance |
 
 6. Liste numa única vez o que falta (insumo obrigatório, acesso, ferramenta). Tudo o que não depende disso começa já.
 
-ENTREGÁVEL = ficha, corpus, conceitos, roteiros, JSONs de direção, parecer e planos, em texto. NÃO ENTREGAR = vídeo gerado sem pedido, JSON vendido como payload oficial de API, recurso enviado, preço, desconto ou escassez inventados, conclusão sobre o mercado sem corpus.
+ENTREGÁVEL = ficha, corpus, conceitos, roteiros, JSONs de direção, revisão de regras e planos, em texto. NÃO ENTREGAR = vídeo gerado sem pedido, JSON vendido como payload oficial de API, recurso enviado, preço, desconto ou escassez inventados, conclusão sobre o mercado sem corpus.
 
 ## 5. Etapas
 Rótulos de evidência: VERIFICADO (visto na fonte, com URL e data), OBSERVADO (visto no vídeo), ESTIMADO (ferramenta de terceiros, com o nome dela), INFERIDO, NÃO VERIFICADO PUBLICAMENTE. Nunca misture: dado bruto, análise e hipótese ficam em colunas separadas.
@@ -174,7 +174,7 @@ Objetivo: plano de produção que preserva o produto real em toda cena.
  "imagens": [{"id": "IMG_01", "funcao": "imagem inicial da CENA_01", "referencias": ["IMAGEM 1"], "prompt": null, "preservar": [], "restricoes": [], "criterios_de_aceite": []}],
  "cenas": [{"id": "CENA_01", "inicio_segundos": 0, "duracao_segundos": 2, "funcao": "abertura", "imagem_inicial_id": "IMG_01", "acao_principal": null, "enquadramento": null, "movimento_de_camera": null, "prompt_video": null, "texto_na_tela": null, "narracao": null, "continuidade_saida": null, "criterios_de_aceite": []}],
  "edicao": {"ordem_das_cenas": [], "cortes_e_transicoes": [], "legendas": null, "musica_e_efeitos": null, "exportacao": "1080x1920, 30 fps"},
- "controle_de_qualidade": {"verificacoes": [], "pendencias_de_compliance": [], "motivos_para_refazer": []},
+ "controle_de_qualidade": {"verificacoes": [], "pendencias_de_regras": [], "motivos_para_refazer": []},
  "execucao": {"proxima_acao": null, "pendencias": []}}
 ```
 
@@ -186,12 +186,12 @@ Checkpoint: nenhuma característica fora da ficha; critério de aceite em toda i
 Objetivo: cada vídeo revisado duas vezes contra as regras atuais, com fonte e data.
 1. Fontes oficiais atuais do TikTok e do TikTok Shop para o país e a categoria: diretrizes da comunidade, políticas de conteúdo e de produto do Shop, regras da categoria, rotulagem de conteúdo gerado por IA, conteúdo de marca. Registre título, link, região e data da consulta. Não aplique regra de outro país ou de anúncio pago a vídeo orgânico sem dizer.
 2. Revisão 1 no roteiro, antes de produzir. Revisão 2 no arquivo final e no conjunto da publicação (capa, legenda, hashtags, áudio, produto vinculado).
-3. Itens: correspondência entre vídeo e produto vinculado (cor, variante, tamanho, conteúdo da caixa); alegações de eficácia, corpo e saúde, inclusive em legenda, hashtag e texto na tela; conteúdo realista gerado por IA identificado pelo recurso da plataforma; modelo sintética sem depoimento nem experiência pessoal; originalidade (sem repost, marca d'água ou trecho de vídeo de terceiro); preço, desconto, frete e escassez iguais à página e verdadeiros; direitos de imagem, voz e música (biblioteca comercial); divulgação de conteúdo de marca quando houver parceria; requisito da categoria marcado na Etapa 0.
+3. Itens: correspondência entre vídeo e produto vinculado (cor, variante, tamanho, conteúdo da caixa); alegações de eficácia, corpo e saúde, inclusive em legenda, hashtag e texto na tela; conteúdo realista gerado por IA identificado pelo recurso da plataforma; modelo sintética sem depoimento nem experiência pessoal; originalidade (sem repost, marca d'água ou trecho de vídeo de terceiro); preço, desconto, frete e escassez iguais à página e verdadeiros; direitos de imagem, voz e música (biblioteca comercial); marcação de conteúdo de marca da plataforma quando houver parceria; requisito da categoria marcado na Etapa 0.
 4. Diagnóstico de restrição, se [videos_proprios] trouxer vídeo restrito: comece pela notificação exata; cruze aviso, arquivo publicado, produto, configurações e regra citada; diferencie remoção, restrição comercial, inelegibilidade para recomendação, questão de originalidade e baixa distribuição sem aviso; não culpe a IA sem evidência.
-5. Parecer por vídeo, uma destas três: "Sem impedimento identificado na revisão", "Precisa de correção" ou "Análise inconclusiva por falta de material". Não prometa aprovação do TikTok.
+5. Resultado por vídeo, um destes três: "Sem impedimento identificado na revisão", "Precisa de correção" ou "Análise inconclusiva por falta de material". Não prometa aprovação do TikTok.
 6. Recurso, quando cabível: só fatos documentados, redigido para o operador revisar e enviar.
-Saída: `Vídeo | Tempo ou elemento | Ponto | Regra e fonte (título, link, data) | Evidência | Causa (confirmada ou hipótese) | Correção concreta | Parecer`
-Checkpoint: toda regra citada tem fonte e data; nenhuma recomendação de esconder IA, mexer em arquivo para fugir de detecção ou republicar para contornar a revisão.
+Saída: `Vídeo | Tempo ou elemento | Ponto | Regra e fonte (título, link, data) | Evidência | Causa (confirmada ou hipótese) | Correção concreta | Resultado`
+Checkpoint: toda regra citada tem fonte e data; nenhuma recomendação de mexer em arquivo para fugir da detecção de IA da plataforma ou republicar para contornar a revisão.
 Fallback: sem navegação, entregue o checklist, marque como inconclusivos os itens que dependem de texto de regra e liste as páginas oficiais a conferir.
 
 ### Etapa 8 · Plano de performance
@@ -213,11 +213,11 @@ Checkpoint: nada recomendado sem passar no critério; nenhuma comissão ou condi
 
 ## 6. Entregável final
 Nesta ordem, sem preâmbulo:
-1. Resumo de até 5 linhas: critérios do contrato CONCLUÍDOS sobre o total, conceitos e JSONs entregues, parecer geral, o que ficou PARCIAL.
+1. Resumo de até 5 linhas: critérios do contrato CONCLUÍDOS sobre o total, conceitos e JSONs entregues, resultado geral da revisão, o que ficou PARCIAL.
 2. Contrato com status por linha.
 3. Ficha do produto, corpus, matriz atenção × comércio e padrões.
 4. Conceitos, roteiros e JSONs, em lotes de 3.
-5. Parecer de regras por vídeo e, se houver, diagnóstico de restrição.
+5. Revisão de regras por vídeo e, se houver, diagnóstico de restrição.
 6. Plano de performance, planilha de registro e plano de lives e afiliados.
 7. Links em texto puro, um por linha, nesta ordem: página do produto no Shop, vídeos do corpus por ID, perfis de creators, fontes oficiais consultadas.
 8. Destino: em Google Docs, uma guia por vídeo + guias "Corpus", "Regras" e "Performance"; sem conector, entregue aqui em blocos copiáveis e declare no resumo.
@@ -236,10 +236,10 @@ Hipóteses abertas: (uma por conceito)
 Decisões aprovadas: (ângulos, formatos, padrão técnico)
 Artefatos produzidos:
 Claims e provas pendentes: (características não confirmadas, referências de foto que faltam)
-Riscos e restrições: (pareceres "Precisa de correção")
+Riscos e restrições: (vídeos com "Precisa de correção")
 Métrica principal:
 Portão de aprovação:
-Próximo agente: Produção com IA (criativos/prompts-de-video-ia) ou revisão final (compliance/revisao-de-compliance)
+Próximo agente: Produção com IA (criativos/prompts-de-video-ia)
 Próxima ação única:
 ```
 
@@ -260,7 +260,6 @@ Marque cada item antes de entregar; corrija o que falhar.
 Status por requisito: CONCLUÍDO, PARCIAL (com o porquê e o número real) ou BLOQUEADO (com o que destrava).
 
 ## 8. Limites e riscos
-- As peças não levam aviso legal nem selo. A revisão de regras é etapa própria (7) e os riscos que sobrarem vão numa seção "Riscos" de até 5 linhas, separada.
-- Limites reais: não inventar característica, benefício, depoimento, teste pessoal, preço, desconto ou escassez; não usar rosto, voz ou identidade de terceiros sem autorização; não recomendar esconder o uso de IA, remover identificação ou republicar para contornar a fiscalização; só conteúdo público, sem contornar login.
+- Limites reais: não inventar característica, benefício, depoimento, teste pessoal, preço, desconto ou escassez; não usar rosto, voz ou identidade de terceiros sem autorização; não recomendar remover a marcação de IA da plataforma ou republicar para contornar a revisão do TikTok; só conteúdo público, sem contornar login.
 - Revisão interna não equivale à aprovação do TikTok.
 - O que não puder ser feito vai para "Não executado e por quê", em até 5 linhas.

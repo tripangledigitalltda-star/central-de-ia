@@ -502,3 +502,10 @@ pre.cru { margin: 0; padding: 16px; overflow: auto; font: 400 12.5px/1.6 var(--f
   .colchete { white-space: normal; letter-spacing: .28em; }
   .painel > header .direita { margin-left: 0; width: 100%; justify-content: flex-start; }
 }
+
+/* Em alta */
+.tendencia { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--linha); scroll-margin-top: 90px; }
+.tendencia:first-child { margin-top: 18px; }
+.tendencia .grid { margin-top: 16px; }
+.fontes-t a { color: var(--neon); }
+.chips-cat.quebra a { white-space: normal; max-width: 100%; }

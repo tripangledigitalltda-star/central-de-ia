@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "getmaxun/maxun",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/getmaxun/maxun"
+  },
+  "author": "getmaxun",
+  "addedAt": "2026-12-04"
+}

@@ -35,7 +35,7 @@ Os pesos são ponto de partida. Público mais desconfiado pede mais história e 
 3. Escreva 10 hooks e escolha 3 para testar.
 4. Escreva os blocos na ordem, com loops abertos: prometa algo no começo que só é entregue mais adiante.
 5. Leia em voz alta e cronometre. Ritmo natural fica em torno de 140 a 160 palavras por minuto.
-6. Revise compliance: sem resultado garantido, sem depoimento sem autorização, sem escassez falsa.
+6. Revise a veracidade: nenhum depoimento sem autorização, nenhuma prova inventada, nenhuma escassez falsa.
 7. Depois de rodar, olhe a retenção por minuto e reescreva o bloco onde a queda é maior.
 
 ## Exemplo: curso de amigurumi para vender (estrutura resumida)
@@ -72,5 +72,5 @@ Duração desejada: {{duracao}}
 3. Escreva o roteiro completo, bloco a bloco, rotulado.
 4. Onde faltar prova ou detalhe real, marque [NECESSÁRIO] em vez de inventar.
 5. No fim, liste os 3 pontos de maior risco de queda de retenção.
-Sem resultado garantido, sem apontar atributos pessoais do ouvinte, sem urgência falsa.
+Sem apontar atributos pessoais do ouvinte, sem urgência falsa.
 ```

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "unclecode/crawl4ai",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/unclecode/crawl4ai"
+  },
+  "author": "unclecode",
+  "addedAt": "2026-12-04"
+}

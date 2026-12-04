@@ -1,0 +1,11 @@
+{
+  "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server",
+  "title": "HubSpot MCP (oficial)",
+  "description": "MCP remoto oficial do HubSpot para ler e atualizar o CRM pelo Claude (login OAuth).",
+  "tags": [
+    "mcp",
+    "crm",
+    "oficial"
+  ],
+  "pricing": "grátis com conta HubSpot"
+}

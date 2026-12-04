@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/huginn/huginn",
+  "title": "Huginn",
+  "description": "Huginn: agentes que monitoram sites, preços, ofertas e notícias e avisam quando algo muda.",
+  "stars": 50692,
+  "language": "Ruby",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-12-04T00:26:57Z",
+  "tags": [
+    "monitoramento",
+    "espionagem",
+    "automação",
+    "agent",
+    "automation",
+    "feed",
+    "feedgenerator",
+    "huginn",
+    "monitoring",
+    "notifications",
+    "rss",
+    "scraper",
+    "webscraping"
+  ]
+}

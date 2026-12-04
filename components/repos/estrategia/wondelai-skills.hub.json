@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "wondelai/skills",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/wondelai/skills"
+  },
+  "author": "wondelai",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "sun-guannan/VectCutAPI",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/sun-guannan/VectCutAPI"
+  },
+  "author": "sun-guannan",
+  "addedAt": "2026-12-04"
+}

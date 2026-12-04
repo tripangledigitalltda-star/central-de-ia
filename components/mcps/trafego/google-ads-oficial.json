@@ -1,0 +1,19 @@
+{
+  "description": "MCP oficial do Google Ads para relatórios e diagnóstico por GAQL (escrita limitada a ativos, vídeos e rótulos). Precisa do pipx e de credenciais do Google Cloud com o escopo do Google Ads.",
+  "mcpServers": {
+    "google-ads": {
+      "description": "MCP oficial do Google Ads para relatórios e diagnóstico por GAQL (escrita limitada a ativos, vídeos e rótulos). Precisa do pipx e de credenciais do Google Cloud com o escopo do Google Ads.",
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "google-ads-mcp==0.0.6",
+        "google-ads-mcp"
+      ],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "YOUR_PROJECT_ID",
+        "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/credentials.json"
+      }
+    }
+  }
+}

@@ -27,6 +27,6 @@ Este projeto é uma oferta de resposta direta. Leia este arquivo antes de qualqu
 - `entregaveis/` produto, bônus e área de membros
 
 ## Regras
-- Nunca prometa resultado que não pode ser comprovado. Toda copy passa por revisão de compliance antes de publicar.
+- Não invente prova, número ou depoimento: o que depende de prova fica [PROVA A INSERIR]. Toda peça passa pela aprovação do dono antes de publicar.
 - Números só com fonte. Separe o que foi testado do que é hipótese.
 - Ao terminar uma etapa, registre em `oferta/estado.md`: o que foi feito, o que falta e o próximo passo.

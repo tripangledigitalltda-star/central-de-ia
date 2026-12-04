@@ -1,0 +1,13 @@
+{
+  "description": "Documentação e esquemas da Shopify para criar e ajustar temas e apps com o Claude. Não acessa os dados da loja.",
+  "mcpServers": {
+    "shopify-dev-mcp": {
+      "description": "Documentação e esquemas da Shopify para criar e ajustar temas e apps com o Claude. Não acessa os dados da loja.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@shopify/dev-mcp@latest"
+      ]
+    }
+  }
+}
