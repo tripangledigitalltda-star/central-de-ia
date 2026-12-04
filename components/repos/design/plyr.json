@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/sampotts/plyr",
+  "title": "Plyr",
+  "description": "Plyr: player de vídeo simples e bonito para aulas, com velocidade e legendas.",
+  "stars": 29977,
+  "language": "JavaScript",
+  "license": "MIT",
+  "homepage": "https://plyr.io",
+  "updatedAt": "2026-12-01T05:37:53Z",
+  "tags": [
+    "player",
+    "vídeo",
+    "deprecated",
+    "html5-video",
+    "javascript",
+    "plyr",
+    "videojs",
+    "vimeo",
+    "youtube"
+  ]
+}

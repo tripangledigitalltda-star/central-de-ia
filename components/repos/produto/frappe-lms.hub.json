@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "frappe/lms",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/frappe/lms"
+  },
+  "author": "frappe",
+  "addedAt": "2026-12-04"
+}

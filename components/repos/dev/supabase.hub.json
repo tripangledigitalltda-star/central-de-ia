@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "supabase/supabase",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/supabase/supabase"
+  },
+  "author": "supabase",
+  "addedAt": "2026-12-04"
+}

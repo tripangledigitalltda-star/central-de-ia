@@ -1,0 +1,10 @@
+{
+  "description": "Cria, publica e gerencia sites e funções na Netlify pelo Claude. Depois de instalar, rode /mcp para entrar.",
+  "mcpServers": {
+    "netlify": {
+      "description": "Cria, publica e gerencia sites e funções na Netlify pelo Claude. Depois de instalar, rode /mcp para entrar.",
+      "type": "http",
+      "url": "https://mcp.netlify.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/vidstack/player",
+  "title": "Vidstack Player",
+  "description": "Vidstack Player: player de vídeo moderno e acessível para áreas de membros.",
+  "stars": 3733,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://vidstack.io",
+  "updatedAt": "2026-10-07T20:09:44Z",
+  "tags": [
+    "player",
+    "vídeo",
+    "accessibility",
+    "analytics",
+    "audio",
+    "deprecated",
+    "hls",
+    "html",
+    "javascript",
+    "media",
+    "react",
+    "solid-js",
+    "svelte",
+    "typescript",
+    "ui",
+    "video",
+    "videojs",
+    "vimeo",
+    "vue",
+    "web-components",
+    "youtube"
+  ]
+}

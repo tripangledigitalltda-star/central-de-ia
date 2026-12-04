@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/nolimits4web/swiper",
+  "title": "Swiper",
+  "description": "Swiper: carrossel usado nas fileiras de capas estilo Netflix.",
+  "stars": 41910,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://swiperjs.com",
+  "updatedAt": "2026-12-02T16:48:45Z",
+  "tags": [
+    "carrossel",
+    "netflix",
+    "ui",
+    "carousel",
+    "gallery",
+    "mobile",
+    "slider",
+    "swipe",
+    "swiper",
+    "touch",
+    "touch-events"
+  ]
+}

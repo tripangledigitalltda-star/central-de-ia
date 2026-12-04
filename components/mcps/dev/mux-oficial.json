@@ -1,0 +1,10 @@
+{
+  "description": "Sobe vídeos, gera links assinados e consulta métricas de vídeo da Mux pelo Claude. Depois de instalar, rode /mcp para entrar.",
+  "mcpServers": {
+    "mux": {
+      "description": "Sobe vídeos, gera links assinados e consulta métricas de vídeo da Mux pelo Claude. Depois de instalar, rode /mcp para entrar.",
+      "type": "http",
+      "url": "https://mcp.mux.com"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "Kiranism/next-shadcn-dashboard-starter",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/Kiranism/next-shadcn-dashboard-starter"
+  },
+  "author": "Kiranism",
+  "addedAt": "2026-12-04"
+}

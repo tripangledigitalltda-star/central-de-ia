@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/jellyfin/jellyfin-web",
+  "title": "Jellyfin Web",
+  "description": "Jellyfin Web: interface de streaming de código aberto, boa referência visual de catálogo estilo Netflix.",
+  "stars": 4028,
+  "language": "JavaScript",
+  "license": "GPL-2.0",
+  "homepage": "https://jellyfin.org",
+  "updatedAt": "2026-12-04T17:13:22Z",
+  "tags": [
+    "streaming",
+    "referência",
+    "netflix",
+    "hacktoberfest",
+    "jellyfin",
+    "media",
+    "videos"
+  ]
+}

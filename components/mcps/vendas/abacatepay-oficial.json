@@ -1,0 +1,13 @@
+{
+  "description": "Cria cobranças Pix e assinaturas e consulta pagamentos da AbacatePay pelo Claude. Precisa da chave de API (use a de desenvolvimento para testar).",
+  "mcpServers": {
+    "abacatepay": {
+      "description": "Cria cobranças Pix e assinaturas e consulta pagamentos da AbacatePay pelo Claude. Precisa da chave de API (use a de desenvolvimento para testar).",
+      "type": "http",
+      "url": "https://mcp.abacatepay.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ABACATEPAY_API_KEY"
+      }
+    }
+  }
+}

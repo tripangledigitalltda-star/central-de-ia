@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/learnhouse/learnhouse",
+  "title": "LearnHouse",
+  "description": "LearnHouse: plataforma moderna de cursos de código aberto, alternativa à área de membros paga.",
+  "stars": 2525,
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "homepage": "https://learnhouse.app",
+  "updatedAt": "2026-12-02T17:31:33Z",
+  "tags": [
+    "lms",
+    "cursos",
+    "área de membros",
+    "ai",
+    "ai-powered",
+    "api",
+    "cms",
+    "education",
+    "educational",
+    "headless",
+    "learning",
+    "platforms",
+    "python",
+    "react"
+  ]
+}

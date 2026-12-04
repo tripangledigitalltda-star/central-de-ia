@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/tailwindlabs/tailwindcss",
+  "title": "Tailwind CSS",
+  "description": "Tailwind CSS: o sistema de estilos usado por quase todos os construtores com IA.",
+  "stars": 99138,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://tailwindcss.com/",
+  "updatedAt": "2026-12-04T16:54:17Z",
+  "tags": [
+    "css",
+    "layout",
+    "css-framework",
+    "functional-css",
+    "postcss",
+    "responsive",
+    "tailwindcss",
+    "utility-classes"
+  ]
+}

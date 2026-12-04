@@ -1,0 +1,32 @@
+{
+  "url": "https://github.com/classroomio/classroomio",
+  "title": "ClassroomIO",
+  "description": "ClassroomIO: plataforma de treinamentos e cursos de código aberto.",
+  "stars": 1754,
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "homepage": "https://classroomio.com",
+  "updatedAt": "2026-12-04T17:19:59Z",
+  "tags": [
+    "lms",
+    "cursos",
+    "assignments",
+    "blended-learning",
+    "classroom",
+    "classroom-app",
+    "classroom-management",
+    "classroom-tools",
+    "course",
+    "coursera",
+    "edtech",
+    "education",
+    "google-classroom",
+    "learning",
+    "supabase",
+    "svelte",
+    "sveltekit",
+    "udemy",
+    "virtual-classroom",
+    "web"
+  ]
+}

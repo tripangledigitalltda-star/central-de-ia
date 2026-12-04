@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "mickasmt/next-saas-stripe-starter",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/mickasmt/next-saas-stripe-starter"
+  },
+  "author": "mickasmt",
+  "addedAt": "2026-12-04"
+}

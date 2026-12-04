@@ -1,0 +1,10 @@
+{
+  "description": "Dá ao Claude acesso ao seu projeto Supabase: tabelas, regras de acesso, migrações e logs. Use em modo só leitura e com o projeto definido (troque YOUR_PROJECT_REF na URL pelo ID do seu projeto); depois de instalar, rode /mcp para entrar. Não dê esse acesso a usuários finais.",
+  "mcpServers": {
+    "supabase": {
+      "description": "Dá ao Claude acesso ao seu projeto Supabase: tabelas, regras de acesso, migrações e logs. Use em modo só leitura e com o projeto definido (troque YOUR_PROJECT_REF na URL pelo ID do seu projeto); depois de instalar, rode /mcp para entrar. Não dê esse acesso a usuários finais.",
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=YOUR_PROJECT_REF&read_only=true"
+    }
+  }
+}

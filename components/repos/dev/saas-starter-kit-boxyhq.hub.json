@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "boxyhq/saas-starter-kit",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/boxyhq/saas-starter-kit"
+  },
+  "author": "boxyhq",
+  "addedAt": "2026-12-04"
+}

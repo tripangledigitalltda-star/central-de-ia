@@ -1,0 +1,10 @@
+{
+  "url": "https://vimeo.com",
+  "title": "Vimeo",
+  "description": "Hospedagem de vídeo com player sem anúncios; privacidade por domínio a partir do plano Core.",
+  "tags": [
+    "vídeo",
+    "player"
+  ],
+  "pricing": "freemium: grátis com 3 GB; pagos a partir de US$ 9/mês no anual"
+}

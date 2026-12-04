@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "codelitdev/courselit",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/codelitdev/courselit"
+  },
+  "author": "codelitdev",
+  "addedAt": "2026-12-04"
+}

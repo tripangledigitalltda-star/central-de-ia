@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/mickasmt/next-saas-stripe-starter",
+  "title": "Next SaaS Stripe Starter",
+  "description": "Next SaaS Stripe Starter: SaaS com Next.js, assinaturas no Stripe e componentes shadcn/ui.",
+  "stars": 3019,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://next-saas-stripe-starter.vercel.app",
+  "updatedAt": "2026-09-28T13:36:31Z",
+  "tags": [
+    "saas",
+    "stripe",
+    "shadcn",
+    "admin-panel",
+    "better-auth",
+    "drizzle-orm",
+    "fumadocs",
+    "mdx",
+    "neondb",
+    "nextjs",
+    "nextjs16",
+    "organizations",
+    "pricing-table",
+    "react",
+    "saas-starter",
+    "server-actions",
+    "shadcn-ui",
+    "tailwindcss",
+    "userrole"
+  ]
+}

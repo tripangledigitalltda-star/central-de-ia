@@ -1,0 +1,11 @@
+{
+  "url": "https://www.mercadopago.com.br/developers/pt/docs/subscriptions/landing",
+  "title": "Mercado Pago Assinaturas",
+  "description": "API de assinaturas com Pix, cartão e boleto, com webhooks. Tem MCP oficial.",
+  "tags": [
+    "pagamentos",
+    "assinatura",
+    "pix"
+  ],
+  "pricing": "taxa por venda (confira as taxas atuais)"
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://resend.com",
+  "title": "Resend",
+  "description": "E-mail transacional do app: login, acesso liberado, recibos e avisos. Tem MCP oficial.",
+  "tags": [
+    "e-mail",
+    "transacional",
+    "api"
+  ],
+  "pricing": "freemium: 3.000 e-mails por mês (100 por dia); Pro US$ 20/mês"
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://bolt.new",
+  "title": "Bolt.new",
+  "description": "Cria um app completo a partir de um pedido em texto, com banco, login e hospedagem (Bolt Cloud). Bom para MVP de SaaS e sistemas.",
+  "tags": [
+    "construtor com IA",
+    "app",
+    "mvp"
+  ],
+  "pricing": "freemium: tokens grátis por dia, com marca do Bolt e sem domínio próprio; Pro a partir de US$ 25/mês"
+}

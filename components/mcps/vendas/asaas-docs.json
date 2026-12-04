@@ -1,0 +1,10 @@
+{
+  "description": "Consulta a documentação da API do Asaas pelo Claude para integrar cobranças, assinaturas e Pix Automático. Para chamadas reais, use a chave do ambiente de testes (sandbox) em variável de ambiente.",
+  "mcpServers": {
+    "asaas-docs": {
+      "description": "Consulta a documentação da API do Asaas pelo Claude para integrar cobranças, assinaturas e Pix Automático. Para chamadas reais, use a chave do ambiente de testes (sandbox) em variável de ambiente.",
+      "type": "http",
+      "url": "https://docs.asaas.com/mcp"
+    }
+  }
+}

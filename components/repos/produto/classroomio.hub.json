@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "classroomio/classroomio",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/classroomio/classroomio"
+  },
+  "author": "classroomio",
+  "addedAt": "2026-12-04"
+}

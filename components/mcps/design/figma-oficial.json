@@ -1,0 +1,10 @@
+{
+  "description": "Lê frames, componentes e variáveis do Figma para o Claude construir as telas fiéis ao design. Depois de instalar, rode /mcp para entrar. O número de chamadas depende do assento do Figma.",
+  "mcpServers": {
+    "figma": {
+      "description": "Lê frames, componentes e variáveis do Figma para o Claude construir as telas fiéis ao design. Depois de instalar, rode /mcp para entrar. O número de chamadas depende do assento do Figma.",
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}

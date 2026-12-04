@@ -1,0 +1,11 @@
+{
+  "url": "https://stripe.com/br/pricing",
+  "title": "Stripe (Brasil)",
+  "description": "Pagamentos e assinaturas com cartão, Pix, boleto e Pix Automático nas assinaturas. Webhooks completos e MCP oficial.",
+  "tags": [
+    "pagamentos",
+    "assinatura",
+    "pix"
+  ],
+  "pricing": "taxa por venda: cartão 3,99% + R$ 0,39; Pix 1,19%; boleto R$ 3,45; Billing 0,7% (conferido em dez/2026)"
+}

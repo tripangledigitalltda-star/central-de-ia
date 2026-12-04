@@ -81,7 +81,7 @@
     "id": "produto",
     "label": "Produto & Entregáveis",
     "icon": "▣",
-    "description": "Ebooks, aulas, área de membros, bônus e materiais do produto."
+    "description": "Ebooks, aulas, área de membros, apps, SaaS, sistemas, bônus e materiais do produto."
   },
   {
     "id": "vendas",
@@ -111,7 +111,7 @@
     "id": "dev",
     "label": "Desenvolvimento Web",
     "icon": "</>",
-    "description": "Front-end, back-end, revisão de código e deploy de páginas."
+    "description": "Construtores com IA, backend, hospedagem, revisão de código e deploy de apps e páginas."
   },
   {
     "id": "produtividade",

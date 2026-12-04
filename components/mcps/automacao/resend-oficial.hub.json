@@ -1,0 +1,15 @@
+{
+  "title": "Resend MCP (oficial)",
+  "author": "Resend",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "automacao"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://resend.com/docs/knowledge-base/mcp-server",
+    "note": "Documentação oficial"
+  }
+}

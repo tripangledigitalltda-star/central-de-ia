@@ -233,7 +233,9 @@
   // ---------------------------------------------------------------- prompts
   const FERRAMENTAS = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', midjourney: 'Midjourney', ideogram: 'Ideogram',
     'gpt-image': 'GPT Image', veo: 'Veo', kling: 'Kling', runway: 'Runway', suno: 'Suno', elevenlabs: 'ElevenLabs', perplexity: 'Perplexity',
-    manus: 'Manus', lovable: 'Lovable', codex: 'Codex', notion: 'Notion', heygen: 'HeyGen', capcut: 'CapCut' };
+    manus: 'Manus', lovable: 'Lovable', codex: 'Codex', notion: 'Notion', heygen: 'HeyGen', capcut: 'CapCut',
+    'claude-code': 'Claude Code', bolt: 'Bolt', v0: 'v0', replit: 'Replit', cursor: 'Cursor', seedance: 'Seedance', higgsfield: 'Higgsfield',
+    flow: 'Google Flow', 'nano-banana': 'Nano Banana', descript: 'Descript', 'n8n': 'n8n', framer: 'Framer', supabase: 'Supabase' };
   const nomeFerr = (t) => FERRAMENTAS[String(t).toLowerCase()] || t;
   const LONGO = /transcri|texto|copy|coment|review|pagina|página|conteudo|conteúdo|roteiro|descri|lista|anuncio|anúncio|dados|metricas|métricas|historia|história|briefing|swipe|exemplo/i;
   const promptCache = new Map();

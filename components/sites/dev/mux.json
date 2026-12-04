@@ -1,0 +1,10 @@
+{
+  "url": "https://www.mux.com",
+  "title": "Mux",
+  "description": "API de vídeo para desenvolvedores, com links assinados, restrição de domínio e DRM opcional. Tem MCP oficial.",
+  "tags": [
+    "vídeo",
+    "api"
+  ],
+  "pricing": "freemium: 100 mil minutos de entrega grátis por mês, depois cobra por uso"
+}

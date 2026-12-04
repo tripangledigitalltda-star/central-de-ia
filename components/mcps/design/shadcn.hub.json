@@ -1,0 +1,16 @@
+{
+  "title": "shadcn/ui MCP (oficial)",
+  "author": "shadcn",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "design"
+  ],
+  "source": {
+    "kind": "github",
+    "repo": "shadcn-ui/ui",
+    "url": "https://ui.shadcn.com/docs/mcp"
+  },
+  "license": "MIT"
+}

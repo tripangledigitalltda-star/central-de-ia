@@ -1,0 +1,16 @@
+{
+  "title": "Supabase MCP (oficial)",
+  "author": "Supabase",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "github",
+    "repo": "supabase/mcp",
+    "url": "https://github.com/supabase/mcp"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Cloudflare MCP (oficial)",
+  "author": "Cloudflare",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://developers.cloudflare.com/agents/model-context-protocol/",
+    "note": "Documentação oficial"
+  }
+}

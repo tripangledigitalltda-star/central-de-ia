@@ -1,0 +1,10 @@
+{
+  "description": "Envia e gerencia e-mails transacionais do app pelo Claude. Depois de instalar, rode /mcp para entrar. Envio em massa só com sim no chat.",
+  "mcpServers": {
+    "resend": {
+      "description": "Envia e gerencia e-mails transacionais do app pelo Claude. Depois de instalar, rode /mcp para entrar. Envio em massa só com sim no chat.",
+      "type": "http",
+      "url": "https://mcp.resend.com/mcp"
+    }
+  }
+}

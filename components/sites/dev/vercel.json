@@ -1,0 +1,11 @@
+{
+  "url": "https://vercel.com",
+  "title": "Vercel",
+  "description": "Publica apps Next.js com domínio próprio. O plano grátis (Hobby) é só para uso pessoal e não comercial: SaaS pago precisa do Pro.",
+  "tags": [
+    "hospedagem",
+    "deploy",
+    "next.js"
+  ],
+  "pricing": "freemium: Hobby grátis para uso não comercial; Pro US$ 20/mês"
+}

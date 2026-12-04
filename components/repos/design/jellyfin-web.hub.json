@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "jellyfin/jellyfin-web",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/jellyfin/jellyfin-web"
+  },
+  "author": "jellyfin",
+  "addedAt": "2026-12-04"
+}

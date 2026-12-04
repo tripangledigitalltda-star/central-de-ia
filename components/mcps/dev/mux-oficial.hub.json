@@ -1,0 +1,15 @@
+{
+  "title": "Mux MCP (oficial)",
+  "author": "Mux",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://www.mux.com/docs/integrations/mcp-server",
+    "note": "Documentação oficial"
+  }
+}

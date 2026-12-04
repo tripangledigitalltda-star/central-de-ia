@@ -1,0 +1,11 @@
+{
+  "url": "https://firebase.google.com",
+  "title": "Firebase",
+  "description": "Login, banco Firestore e hospedagem do Google.",
+  "tags": [
+    "banco de dados",
+    "login",
+    "google"
+  ],
+  "pricing": "freemium: plano Spark grátis com limites; Storage e App Hosting pedem o plano Blaze"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://www.netlify.com",
+  "title": "Netlify",
+  "description": "Hospedagem de sites e apps com funções e banco (Netlify DB).",
+  "tags": [
+    "hospedagem",
+    "deploy"
+  ],
+  "pricing": "freemium: 300 créditos por mês com limite; pagos a partir de US$ 9/mês"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "nextjs/saas-starter",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/nextjs/saas-starter"
+  },
+  "author": "nextjs",
+  "addedAt": "2026-12-04"
+}

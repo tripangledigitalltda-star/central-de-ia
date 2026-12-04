@@ -1,0 +1,15 @@
+{
+  "title": "Mercado Pago MCP (oficial)",
+  "author": "Mercado Pago",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "vendas"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://www.mercadopago.com.br/developers/pt/docs/mcp-server/overview",
+    "note": "Documentação oficial"
+  }
+}

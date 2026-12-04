@@ -1,0 +1,10 @@
+{
+  "description": "Documentação, webhooks, usuários e pedidos de teste e checagem da integração do Mercado Pago pelo Claude. Depois de instalar, rode /mcp para entrar.",
+  "mcpServers": {
+    "mercadopago": {
+      "description": "Documentação, webhooks, usuários e pedidos de teste e checagem da integração do Mercado Pago pelo Claude. Depois de instalar, rode /mcp para entrar.",
+      "type": "http",
+      "url": "https://mcp.mercadopago.com/mcp"
+    }
+  }
+}

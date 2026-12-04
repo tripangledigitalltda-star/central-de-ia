@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/satnaing/shadcn-admin",
+  "title": "shadcn Admin",
+  "description": "shadcn Admin: painel administrativo pronto e bonito com shadcn/ui, ótimo modelo para sistemas e áreas de admin.",
+  "stars": 17095,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://shadcn-admin.netlify.app/",
+  "updatedAt": "2026-12-04T01:45:55Z",
+  "tags": [
+    "painel",
+    "admin",
+    "shadcn",
+    "admin-dashboard",
+    "admin-panel",
+    "dashboard",
+    "shadcn-admin",
+    "shadcn-ui"
+  ]
+}

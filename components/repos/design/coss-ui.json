@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/cosscom/ui",
+  "title": "coss ui (antigo Origin UI)",
+  "description": "coss ui (antigo Origin UI): componentes extras no padrão shadcn.",
+  "stars": 11292,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://coss.com",
+  "updatedAt": "2026-12-04T18:22:20Z",
+  "tags": [
+    "componentes",
+    "shadcn",
+    "base-ui",
+    "nextjs",
+    "radix-ui",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "tanstack-table"
+  ]
+}

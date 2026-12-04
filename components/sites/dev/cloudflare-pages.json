@@ -1,0 +1,10 @@
+{
+  "url": "https://pages.cloudflare.com",
+  "title": "Cloudflare Pages e Workers",
+  "description": "Hospedagem estática e funções na borda, com plano grátis generoso.",
+  "tags": [
+    "hospedagem",
+    "deploy"
+  ],
+  "pricing": "freemium: arquivos estáticos ilimitados e 100 mil requisições/dia nos Workers; pagos a partir de US$ 5/mês"
+}

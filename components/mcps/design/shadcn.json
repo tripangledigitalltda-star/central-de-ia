@@ -1,0 +1,13 @@
+{
+  "description": "Busca e instala componentes do shadcn/ui (e de registros compatíveis) direto pelo Claude, para montar layout profissional sem procurar à mão.",
+  "mcpServers": {
+    "shadcn": {
+      "description": "Busca e instala componentes do shadcn/ui (e de registros compatíveis) direto pelo Claude, para montar layout profissional sem procurar à mão.",
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    }
+  }
+}

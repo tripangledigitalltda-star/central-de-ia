@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/codelitdev/courselit",
+  "title": "CourseLit",
+  "description": "CourseLit: venda cursos e downloads com a sua marca, de código aberto.",
+  "stars": 1310,
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "homepage": "https://courselit.app",
+  "updatedAt": "2026-12-04T09:40:10Z",
+  "tags": [
+    "cursos",
+    "venda",
+    "área de membros",
+    "blog",
+    "cms",
+    "cms-framework",
+    "course",
+    "courses",
+    "elearning",
+    "ghost",
+    "learning-management-system",
+    "lms",
+    "open-educational-resources",
+    "open-edx",
+    "podia",
+    "self-hosted",
+    "teachable",
+    "thinkific"
+  ]
+}

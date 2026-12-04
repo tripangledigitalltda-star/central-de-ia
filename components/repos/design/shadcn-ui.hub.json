@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "shadcn-ui/ui",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/shadcn-ui/ui"
+  },
+  "author": "shadcn-ui",
+  "addedAt": "2026-12-04"
+}

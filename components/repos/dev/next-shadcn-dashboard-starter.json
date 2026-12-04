@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/Kiranism/next-shadcn-dashboard-starter",
+  "title": "Next Shadcn Dashboard Starter",
+  "description": "Next Shadcn Dashboard Starter: base de dashboard com Next.js, login e tabelas.",
+  "stars": 7340,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://dub.sh/shadcn-dashboard",
+  "updatedAt": "2026-12-02T16:06:27Z",
+  "tags": [
+    "dashboard",
+    "next.js",
+    "shadcn",
+    "admin-dashboard",
+    "admin-template",
+    "clerk",
+    "dashboard-template",
+    "nextjs",
+    "nextjs-admin",
+    "nextjs-dashboard",
+    "shadcn-dashboard",
+    "shadcn-ui",
+    "tailwindcss"
+  ]
+}

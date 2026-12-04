@@ -1,0 +1,10 @@
+{
+  "url": "https://www.cloudflare.com/products/cloudflare-stream/",
+  "title": "Cloudflare Stream",
+  "description": "Hospedagem e entrega de vídeo cobrada por minuto armazenado e assistido.",
+  "tags": [
+    "vídeo",
+    "api"
+  ],
+  "pricing": "pago por uso: US$ 5 por mil minutos armazenados e US$ 1 por mil assistidos"
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/shadcn-ui/ui",
+  "title": "shadcn/ui",
+  "description": "shadcn/ui: os componentes de interface por trás do layout profissional do v0 e do Lovable.",
+  "stars": 129964,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://ui.shadcn.com",
+  "updatedAt": "2026-12-04T16:26:23Z",
+  "tags": [
+    "componentes",
+    "layout",
+    "react",
+    "ai",
+    "base-ui",
+    "components",
+    "gen-ui",
+    "generative-ai",
+    "generative-ui",
+    "laravel",
+    "nextjs",
+    "radix-ui",
+    "react-aria",
+    "react-aria-components",
+    "shadcn",
+    "tailwindcss",
+    "tanstack",
+    "ui",
+    "vite"
+  ]
+}

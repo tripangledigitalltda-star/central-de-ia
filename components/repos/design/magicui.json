@@ -1,0 +1,21 @@
+{
+  "url": "https://github.com/magicuidesign/magicui",
+  "title": "Magic UI",
+  "description": "Magic UI: componentes animados para landing pages e apps.",
+  "stars": 23941,
+  "language": "MDX",
+  "license": "MIT",
+  "homepage": "https://magicui.design",
+  "updatedAt": "2026-12-01T23:48:30Z",
+  "tags": [
+    "componentes",
+    "animação",
+    "components",
+    "framer-motion",
+    "nextjs",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "typescript"
+  ]
+}

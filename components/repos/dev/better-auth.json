@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/better-auth/better-auth",
+  "title": "Better Auth",
+  "description": "Better Auth: login e contas prontos para o app (e-mail, link mágico, Google, organizações).",
+  "stars": 30989,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://better-auth.com",
+  "updatedAt": "2026-12-04T18:12:03Z",
+  "tags": [
+    "login",
+    "autenticação",
+    "authentication",
+    "iam",
+    "oauth",
+    "oauth2",
+    "oidc",
+    "sso",
+    "stripe",
+    "typescript"
+  ]
+}

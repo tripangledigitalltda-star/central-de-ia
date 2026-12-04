@@ -1,0 +1,11 @@
+{
+  "url": "https://ui.shadcn.com",
+  "title": "shadcn/ui",
+  "description": "Biblioteca de componentes padrão do v0 e do Lovable: o atalho para layout profissional. Tem MCP oficial.",
+  "tags": [
+    "componentes",
+    "layout",
+    "react"
+  ],
+  "pricing": "grátis (código aberto)"
+}

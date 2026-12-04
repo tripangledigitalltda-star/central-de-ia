@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "satnaing/shadcn-admin",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/satnaing/shadcn-admin"
+  },
+  "author": "satnaing",
+  "addedAt": "2026-12-04"
+}

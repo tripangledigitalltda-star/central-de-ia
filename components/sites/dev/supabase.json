@@ -1,0 +1,11 @@
+{
+  "url": "https://supabase.com",
+  "title": "Supabase",
+  "description": "Banco de dados Postgres, login, arquivos e funções: o backend padrão do Lovable e do Bolt. Use regras de acesso (RLS) em toda tabela.",
+  "tags": [
+    "banco de dados",
+    "login",
+    "backend"
+  ],
+  "pricing": "freemium: 2 projetos, 500 MB de banco, 50 mil usuários ativos/mês; projeto pausa após 1 semana parado; Pro US$ 25/mês"
+}

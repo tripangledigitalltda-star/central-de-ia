@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "Chocobozzz/PeerTube",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/Chocobozzz/PeerTube"
+  },
+  "author": "Chocobozzz",
+  "addedAt": "2026-12-04"
+}

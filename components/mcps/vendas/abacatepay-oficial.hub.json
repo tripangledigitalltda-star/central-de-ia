@@ -1,0 +1,15 @@
+{
+  "title": "AbacatePay MCP (oficial)",
+  "author": "AbacatePay",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "vendas"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://docs.abacatepay.com",
+    "note": "Documentação oficial"
+  }
+}

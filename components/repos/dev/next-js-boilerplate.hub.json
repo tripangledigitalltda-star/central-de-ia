@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "ixartz/Next-js-Boilerplate",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/ixartz/Next-js-Boilerplate"
+  },
+  "author": "ixartz",
+  "addedAt": "2026-12-04"
+}

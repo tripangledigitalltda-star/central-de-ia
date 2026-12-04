@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/Chocobozzz/PeerTube",
+  "title": "PeerTube",
+  "description": "PeerTube: hospedagem de vídeo própria de código aberto, para não depender de terceiros.",
+  "stars": 15448,
+  "language": "TypeScript",
+  "license": "AGPL-3.0",
+  "homepage": "https://joinpeertube.org/",
+  "updatedAt": "2026-12-03T13:00:45Z",
+  "tags": [
+    "vídeo",
+    "self-hosted",
+    "activitypub",
+    "angular",
+    "decentralized",
+    "p2p",
+    "video"
+  ]
+}

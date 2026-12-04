@@ -1,0 +1,32 @@
+{
+  "url": "https://github.com/appwrite/appwrite",
+  "title": "Appwrite",
+  "description": "Appwrite: alternativa ao Supabase para hospedar o próprio backend (banco, login, arquivos).",
+  "stars": 58847,
+  "language": "TypeScript",
+  "license": "BSD-3-Clause",
+  "homepage": "https://appwrite.io",
+  "updatedAt": "2026-12-04T18:22:47Z",
+  "tags": [
+    "backend",
+    "self-hosted",
+    "android",
+    "appwrite",
+    "backend-as-a-service",
+    "docker",
+    "firebase",
+    "firewall",
+    "flutter",
+    "hosting",
+    "ios",
+    "javascript",
+    "nextjs",
+    "react",
+    "react-native",
+    "reactnative",
+    "selfhosted",
+    "supabase",
+    "swift",
+    "web"
+  ]
+}

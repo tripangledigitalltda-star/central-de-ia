@@ -1,0 +1,15 @@
+{
+  "title": "Vercel MCP (oficial)",
+  "author": "Vercel",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://vercel.com/docs/mcp",
+    "note": "Documentação oficial"
+  }
+}

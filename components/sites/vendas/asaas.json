@@ -1,0 +1,11 @@
+{
+  "url": "https://www.asaas.com",
+  "title": "Asaas",
+  "description": "Cobranças e assinaturas com Pix, boleto e cartão; assinaturas pela API oferecem Pix Automático. Webhooks e MCP de documentação.",
+  "tags": [
+    "pagamentos",
+    "assinatura",
+    "pix automático"
+  ],
+  "pricing": "taxa por cobrança, sem mensalidade (confira as taxas atuais)"
+}

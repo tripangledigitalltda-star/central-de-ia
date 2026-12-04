@@ -45,6 +45,31 @@
       ]
     },
     {
+      "id": "infoproduto-vira-app",
+      "icone": "◫",
+      "segmento": "Infoprodutores e experts",
+      "titulo": "Infoproduto vira app: SaaS, sistemas e área de membros própria",
+      "resumo": "Com Lovable, Bolt, v0 e o Claude Code, quem vende método passou a entregar o produto como app: ferramenta, assinatura, sistema ou área de membros com cara de streaming.",
+      "porque": "A Hotmart informou R$ 200 milhões em vendas de produtos ligados a IA entre ago/2025 e jul/2026 (+354%), e um vídeo em português sobre criar um produto com o Claude para vender na Kiwify passou de 500 mil visualizações.",
+      "comoUsar": "Siga a jornada App, SaaS e área de membros: PRD, layout profissional, o prompt do seu tipo de produto e a construção por fases.",
+      "itens": [
+        "prompts/produto/web-app-do-zero",
+        "prompts/produto/saas-e-micro-saas",
+        "prompts/produto/area-de-membros-estilo-netflix",
+        "prompts/produto/sistema-web-sob-medida",
+        "prompts/produto/design-system-e-layout-profissional",
+        "prompts/produto/construcao-por-etapas-com-ia",
+        "sites/funil/lovable",
+        "sites/dev/bolt-new",
+        "sites/dev/v0",
+        "sites/dev/supabase"
+      ],
+      "fontes": [
+        "https://startupi.com.br/hotmart-fire-2026-belo-horizonte-inteligencia-artificial-creators/",
+        "https://www.em.com.br/economia/2026/03/7373050-inteligencia-artificial-vira-produto-na-economia-criativa-diz-hotmart.html"
+      ]
+    },
+    {
       "id": "andromeda-diversidade-criativa",
       "icone": "◈",
       "segmento": "Gestores de tráfego",

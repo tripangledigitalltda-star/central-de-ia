@@ -1,0 +1,10 @@
+{
+  "description": "Documentação, projetos, deploys, logs e analytics da Vercel pelo Claude. Depois de instalar, rode /mcp para entrar.",
+  "mcpServers": {
+    "vercel": {
+      "description": "Documentação, projetos, deploys, logs e analytics da Vercel pelo Claude. Depois de instalar, rode /mcp para entrar.",
+      "type": "http",
+      "url": "https://mcp.vercel.com"
+    }
+  }
+}

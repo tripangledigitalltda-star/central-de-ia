@@ -178,5 +178,27 @@
       "prompts/ia/equipe-de-agentes-no-claude-code",
       "skills/produtividade/planning-with-files"
     ]
+  },
+  {
+    "id": "apps-e-saas",
+    "title": "App, SaaS e área de membros",
+    "description": "Do PRD ao produto publicado: web app, SaaS e micro-SaaS, área de membros estilo Netflix e sistemas sob medida, com layout profissional e construção por fases.",
+    "items": [
+      "prompts/produto/prd-de-web-app",
+      "prompts/produto/design-system-e-layout-profissional",
+      "prompts/produto/web-app-do-zero",
+      "prompts/produto/saas-e-micro-saas",
+      "prompts/produto/area-de-membros-estilo-netflix",
+      "prompts/produto/sistema-web-sob-medida",
+      "prompts/produto/construcao-por-etapas-com-ia",
+      "frameworks/produto/arquitetura-de-web-app",
+      "frameworks/produto/anatomia-da-area-de-membros",
+      "skills/design/frontend-design",
+      "skills/dev/webapp-testing",
+      "mcps/dev/supabase-oficial",
+      "mcps/design/shadcn",
+      "mcps/vendas/mercado-pago-oficial",
+      "mcps/automacao/resend-oficial"
+    ]
   }
 ]

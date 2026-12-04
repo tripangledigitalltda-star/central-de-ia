@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/frappe/lms",
+  "title": "Frappe LMS",
+  "description": "Frappe LMS: plataforma de cursos de código aberto com quizzes e certificados.",
+  "stars": 3467,
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "homepage": "https://frappe.io/learning",
+  "updatedAt": "2026-12-04T16:27:41Z",
+  "tags": [
+    "lms",
+    "cursos",
+    "área de membros",
+    "courses-management-system",
+    "education",
+    "frappe",
+    "hacktoberfest",
+    "javascript",
+    "learning",
+    "learning-management-system",
+    "online-course-platform",
+    "online-learning",
+    "open-source",
+    "python"
+  ]
+}

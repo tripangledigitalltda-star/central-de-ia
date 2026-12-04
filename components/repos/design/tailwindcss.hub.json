@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "tailwindlabs/tailwindcss",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/tailwindlabs/tailwindcss"
+  },
+  "author": "tailwindlabs",
+  "addedAt": "2026-12-04"
+}

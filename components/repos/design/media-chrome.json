@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/muxinc/media-chrome",
+  "title": "Media Chrome",
+  "description": "Media Chrome: controles de player personalizáveis para montar um player com a cara da marca.",
+  "stars": 2776,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://media-chrome.org",
+  "updatedAt": "2026-11-12T17:29:58Z",
+  "tags": [
+    "player",
+    "vídeo",
+    "audio",
+    "audio-player",
+    "media-chrome",
+    "mux",
+    "ui-components",
+    "video",
+    "video-player",
+    "web-components"
+  ]
+}

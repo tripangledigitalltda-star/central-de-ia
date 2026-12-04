@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "muxinc/media-chrome",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/muxinc/media-chrome"
+  },
+  "author": "muxinc",
+  "addedAt": "2026-12-04"
+}

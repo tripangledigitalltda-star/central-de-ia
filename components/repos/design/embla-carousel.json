@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/davidjerleke/embla-carousel",
+  "title": "Embla Carousel",
+  "description": "Embla Carousel: carrossel leve, base do Carousel do shadcn/ui, ideal para fileiras de cursos.",
+  "stars": 8533,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://www.embla-carousel.com",
+  "updatedAt": "2026-11-01T12:48:18Z",
+  "tags": [
+    "carrossel",
+    "ui",
+    "carousel",
+    "carousel-component",
+    "carousel-plugin",
+    "dependency-free",
+    "fade-slider",
+    "javascript",
+    "mobile",
+    "mobile-web",
+    "react",
+    "slider",
+    "slider-plugin",
+    "slideshow",
+    "solid",
+    "svelte",
+    "touch",
+    "touch-events",
+    "typescript",
+    "vanilla",
+    "vue"
+  ]
+}

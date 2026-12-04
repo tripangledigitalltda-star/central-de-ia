@@ -1,0 +1,10 @@
+{
+  "url": "https://tailwindcss.com",
+  "title": "Tailwind CSS",
+  "description": "Framework de estilos usado por quase todos os construtores com IA.",
+  "tags": [
+    "css",
+    "layout"
+  ],
+  "pricing": "grátis (código aberto)"
+}

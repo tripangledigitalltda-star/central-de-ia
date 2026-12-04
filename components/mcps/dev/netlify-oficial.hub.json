@@ -1,0 +1,15 @@
+{
+  "title": "Netlify MCP (oficial)",
+  "author": "Netlify",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "pesquisa",
+    "url": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/",
+    "note": "Documentação oficial"
+  }
+}

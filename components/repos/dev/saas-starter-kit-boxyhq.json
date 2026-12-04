@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/boxyhq/saas-starter-kit",
+  "title": "SaaS Starter Kit (BoxyHQ)",
+  "description": "SaaS Starter Kit (BoxyHQ): base de SaaS com equipes, login corporativo (SSO) e registro de atividades.",
+  "stars": 4973,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://boxyhq.com/blog/enterprise-ready-saas-starter-kit",
+  "updatedAt": "2026-07-20T08:15:05Z",
+  "tags": [
+    "saas",
+    "equipes",
+    "sso",
+    "boilerplate",
+    "boilerplates",
+    "hacktoberfest",
+    "js-boilerplate",
+    "next-auth",
+    "nextjs",
+    "nodejs",
+    "react",
+    "saas-app",
+    "saas-application",
+    "saas-boilerplate",
+    "saas-kit",
+    "starter-kit",
+    "starter-template",
+    "tailwindcss",
+    "typescript"
+  ]
+}

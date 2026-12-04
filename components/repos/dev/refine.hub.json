@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "refinedev/refine",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/refinedev/refine"
+  },
+  "author": "refinedev",
+  "addedAt": "2026-12-04"
+}

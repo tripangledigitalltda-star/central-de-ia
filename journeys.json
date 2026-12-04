@@ -800,5 +800,81 @@
         "leve": "Diário de decisões."
       }
     ]
+  },
+  {
+    "id": "apps-e-saas",
+    "titulo": "App, SaaS e área de membros",
+    "subtitulo": "Seu produto como web app",
+    "icone": "◫",
+    "para": "Infoprodutores e experts que querem transformar o método em app, SaaS, sistema ou área de membros própria com layout profissional, usando Lovable, Bolt, v0 ou o Claude Code.",
+    "resultado": "PRD claro, design system profissional, o produto construído por fases com pagamento e liberação de acesso, e a rotina de retenção.",
+    "passos": [
+      {
+        "titulo": "Ideia e PRD",
+        "objetivo": "Transforme a ideia num documento curto que qualquer construtor com IA entende: usuários, telas, regras e critérios de aceite.",
+        "principal": "prompts/produto/prd-de-web-app",
+        "apoio": [
+          "frameworks/produto/arquitetura-de-web-app",
+          "repos/produtividade/spec-kit"
+        ],
+        "entrega": "PRD de 1 a 3 páginas",
+        "leve": "Escopo do MVP fechado."
+      },
+      {
+        "titulo": "Layout profissional",
+        "objetivo": "Monte o design system, o wireframe das telas e as instruções de layout para a ferramenta.",
+        "principal": "prompts/produto/design-system-e-layout-profissional",
+        "apoio": [
+          "skills/design/frontend-design",
+          "skills/design/trip-angle-identidade-visual",
+          "sites/design/shadcn-ui",
+          "sites/design/tweakcn",
+          "mcps/design/shadcn"
+        ],
+        "entrega": "Design system e wireframes em texto",
+        "leve": "Bloco INSTRUÇÕES DE LAYOUT."
+      },
+      {
+        "titulo": "Escolha e desenhe o produto",
+        "objetivo": "Use o prompt mestre do seu tipo de produto: app ou ferramenta, SaaS, área de membros estilo Netflix ou sistema sob medida.",
+        "principal": "prompts/produto/web-app-do-zero",
+        "apoio": [
+          "prompts/produto/saas-e-micro-saas",
+          "prompts/produto/area-de-membros-estilo-netflix",
+          "prompts/produto/sistema-web-sob-medida",
+          "repos/dev/open-saas",
+          "sites/produto/panda-video"
+        ],
+        "entrega": "Mapa de telas, dados, integrações e plano de construção",
+        "leve": "Prompts de construção por fase."
+      },
+      {
+        "titulo": "Construa por etapas",
+        "objetivo": "Cole os prompts fase a fase no Lovable, Bolt, v0 ou Claude Code, testando cada uma antes da próxima.",
+        "principal": "prompts/produto/construcao-por-etapas-com-ia",
+        "apoio": [
+          "sites/funil/lovable",
+          "skills/dev/webapp-testing",
+          "skills/dev/code-reviewer",
+          "sites/dev/bolt-new",
+          "sites/dev/v0",
+          "mcps/dev/supabase-oficial",
+          "sites/dev/supabase"
+        ],
+        "entrega": "App funcionando com login, acesso e pagamento de teste",
+        "leve": "Versão pronta para publicar."
+      },
+      {
+        "titulo": "Lançamento e retenção",
+        "objetivo": "Meça o uso, mantenha os alunos ou assinantes ativos e venda o próximo passo.",
+        "principal": "prompts/vendas/esteira-e-pos-venda",
+        "apoio": [
+          "frameworks/produto/anatomia-da-area-de-membros",
+          "prompts/analytics/tracking-avancado"
+        ],
+        "entrega": "Rotina de retenção e métricas",
+        "leve": "Próximas melhorias priorizadas."
+      }
+    ]
   }
 ]

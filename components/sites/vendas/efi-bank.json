@@ -1,0 +1,11 @@
+{
+  "url": "https://sejaefi.com.br",
+  "title": "Efí Bank",
+  "description": "API Pix completa, inclusive Pix Automático, boleto e cartão, com cobrança recorrente.",
+  "tags": [
+    "pagamentos",
+    "pix automático",
+    "api"
+  ],
+  "pricing": "taxa por venda: Pix 1,19%; Pix Automático R$ 3,50 por Pix; boleto R$ 3,45; cartão 3,49% (conferido em dez/2026)"
+}

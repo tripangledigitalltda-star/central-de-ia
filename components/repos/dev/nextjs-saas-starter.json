@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/nextjs/saas-starter",
+  "title": "Next.js SaaS Starter",
+  "description": "Next.js SaaS Starter: base mínima e oficial de SaaS com Next.js, Postgres e Stripe (referência clássica).",
+  "stars": 16289,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://next-saas-start.vercel.app",
+  "updatedAt": "2025-12-11T22:35:37Z",
+  "tags": [
+    "saas",
+    "next.js",
+    "stripe",
+    "nextjs",
+    "postgres",
+    "shadcn-ui"
+  ]
+}

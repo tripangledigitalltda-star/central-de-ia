@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/jnsahaj/tweakcn",
+  "title": "tweakcn",
+  "description": "tweakcn: editor visual de temas (cores, fontes, raios) para shadcn/ui.",
+  "stars": 10605,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://tweakcn.com",
+  "updatedAt": "2026-09-03T17:06:07Z",
+  "tags": [
+    "tema",
+    "shadcn",
+    "shadcn-theme",
+    "shadcn-theme-editor",
+    "shadcn-ui",
+    "tailwindcss",
+    "tailwindcss-v4"
+  ]
+}

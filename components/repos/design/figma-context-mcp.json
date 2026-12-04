@@ -1,0 +1,17 @@
+{
+  "url": "https://github.com/GLips/Figma-Context-MCP",
+  "title": "Framelink (Figma Context MCP)",
+  "description": "Framelink (Figma Context MCP): MCP não oficial que passa o design do Figma para o Claude com um token pessoal.",
+  "stars": 16385,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://www.framelink.ai/",
+  "updatedAt": "2026-11-15T22:22:42Z",
+  "tags": [
+    "figma",
+    "mcp",
+    "ai",
+    "cursor",
+    "typescript"
+  ]
+}

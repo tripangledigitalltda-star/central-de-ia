@@ -1,0 +1,10 @@
+{
+  "description": "Gerencia Workers, Pages, DNS e outros recursos da Cloudflare pelo Claude. Mexer em DNS só com sim no chat.",
+  "mcpServers": {
+    "cloudflare": {
+      "description": "Gerencia Workers, Pages, DNS e outros recursos da Cloudflare pelo Claude. Mexer em DNS só com sim no chat.",
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
+    }
+  }
+}

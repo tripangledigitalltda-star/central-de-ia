@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "sampotts/plyr",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/sampotts/plyr"
+  },
+  "author": "sampotts",
+  "addedAt": "2026-12-04"
+}

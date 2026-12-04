@@ -1,0 +1,11 @@
+{
+  "url": "https://www.abacatepay.com",
+  "title": "AbacatePay",
+  "description": "Pagamentos Pix feitos para desenvolvedor (API, SDK e MCP), com assinatura por cartão ou Pix Automático.",
+  "tags": [
+    "pagamentos",
+    "pix",
+    "api"
+  ],
+  "pricing": "taxa por venda: Pix R$ 0,80; boleto R$ 2,50; sem mensalidade (conferido em dez/2026)"
+}
