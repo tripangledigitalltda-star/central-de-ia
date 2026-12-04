@@ -10,6 +10,7 @@ import datetime
 import hashlib
 import json
 import shutil
+import zipfile
 import sys
 from pathlib import Path
 
@@ -345,6 +346,19 @@ def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=N
         html = "\n".join(l for l in html.split("\n") if "%%SITE_URL%%" not in l)
     idx.write_text(html, encoding="utf-8")
     shutil.copytree(hc.COMPONENTS, dist / "components", ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
+    # cada skill também sai em .zip (é o formato que o app do Claude pede para enviar uma skill)
+    for it in items:
+        if it.get("type") != "skills" or not it.get("files"):
+            continue
+        base = it.get("base") or str(Path(it["files"][0]).parent)
+        destino = dist / "downloads" / "skills" / it["category"] / (it["name"] + ".zip")
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in it["files"]:
+                origem = hc.ROOT / f
+                if origem.is_file() and f.startswith(base + "/"):
+                    z.write(origem, f"{it['name']}/{f[len(base) + 1:]}")
+        it["zip"] = destino.relative_to(dist).as_posix()
     counts = {t["id"]: 0 for t in hc.TYPES}
     cat_counts = {}
     for it in items:

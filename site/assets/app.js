@@ -286,6 +286,7 @@
           <button class="btn vermelho" id="copiarPrompt">${I.copiar} Copiar prompt</button>
           <a class="btn" id="abrirClaude" href="https://claude.ai/new" target="_blank" rel="noopener" title="Copia o prompt e abre o Claude: é só colar">Copiar e abrir o Claude ${I.ext}</a>
           <a class="btn" id="abrirChatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Copia o prompt e abre o ChatGPT: é só colar">Copiar e abrir o ChatGPT ${I.ext}</a>
+          <a class="btn" id="abrirGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Copia o prompt e abre o Gemini: é só colar">Copiar e abrir o Gemini ${I.ext}</a>
           ${vars.length ? '<button class="btn fantasma" id="limparVars" type="button">Limpar campos</button>' : ''}
         </div>
         <p class="nota" id="notaFaltando"></p>
@@ -302,7 +303,7 @@
     try { corpo = await textoPrompt(it); } catch (e) {
       if (!pre.isConnected) return;
       pre.textContent = 'Não consegui carregar o prompt (' + e.message + '). Confira a internet e recarregue a página.';
-      ['#copiarPrompt', '#abrirClaude', '#abrirChatgpt'].forEach((s) => { const b = no(s); if (b) { b.classList.add('desab'); b.setAttribute('aria-disabled', 'true'); b.removeAttribute('href'); b.addEventListener('click', (ev) => { ev.preventDefault(); toast('O prompt não carregou: recarregue a página'); }); } });
+      ['#copiarPrompt', '#abrirClaude', '#abrirChatgpt', '#abrirGemini'].forEach((s) => { const b = no(s); if (b) { b.classList.add('desab'); b.setAttribute('aria-disabled', 'true'); b.removeAttribute('href'); b.addEventListener('click', (ev) => { ev.preventDefault(); toast('O prompt não carregou: recarregue a página'); }); } });
       return;
     }
     // a pessoa pode ter mudado de página enquanto o arquivo chegava: não liga nada na página nova
@@ -321,7 +322,7 @@
     if (form) form.addEventListener('input', atualizar);
     no('#copiarPrompt').addEventListener('click', (e) => copiar(atualizar(), e.currentTarget));
     // o prompt mestre é longo demais para ir no link: copia antes e o link só abre o chat
-    ['#abrirClaude', '#abrirChatgpt'].forEach((s) => no(s).addEventListener('click', () => copiar(atualizar(), null, 'Prompt copiado. No chat, cole com Ctrl+V (⌘V no Mac) e envie.')));
+    ['#abrirClaude', '#abrirChatgpt', '#abrirGemini'].forEach((s) => no(s).addEventListener('click', () => copiar(atualizar(), null, 'Prompt copiado. No chat, cole com Ctrl+V (⌘V no Mac) e envie.')));
     const lv = no('#limparVars');
     if (lv) lv.addEventListener('click', () => { $$('input, textarea', form).forEach((el) => { el.value = ''; }); atualizar(); });
     atualizar();
@@ -1672,6 +1673,12 @@
       <div class="grid tipos-projeto">${TIPOS_PROJETO.map(([id, nome, , icone, frase]) => `<a class="tipo-card" href="#/projetos?novo=${id}"><span class="ic">${esc(icone)}</span><b>${esc(nome)}</b><small>${esc(frase)}</small><span class="abrir">Começar →</span></a>`).join('')}</div>
     </div></section>
 
+    <section class="bloco"><div class="wrap"><div class="faixa-ias">
+      <div><span class="colchete">Como usar</span><h2 class="h2">Funciona na IA que <em class="neon-it">você já usa.</em></h2>
+        <p class="muted">Preencha, copie e cole. Escolha a sua IA e veja o passo a passo com exemplo.</p></div>
+      <div class="ias-chips">${IAS.map((x) => `<a href="#/como-usar?ia=${x.id}"><span class="ia-sigla">${esc(x.sigla)}</span>${esc(x.nome)}</a>`).join('')}</div>
+    </div></div></section>
+
     ${planosAtivos() && !temCompleto() && menorMensal() ? `<section class="bloco"><div class="wrap"><div class="faixa-planos">
       <div><span class="colchete">Acesso completo</span><h2 class="h2">Domine a IA antes do <em class="neon-it">seu concorrente.</em></h2>
         <p class="muted">O arsenal completo organizado por projeto e atualizado toda semana, a partir de ${brl(menorMensal())}/mês. Ou libere pelo seu programa Trip Angle.</p>
@@ -1902,6 +1909,7 @@
         ${(it.tags || []).length ? `<div class="tags" style="margin-bottom:18px">${it.tags.map((g) => `<a class="tag-x" href="#/explorar?q=${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div>` : ''}
         ${avisos.join('')}
         ${trava ? painelTrava(it, trava) : it.type === 'prompts' ? painelPrompt(it) : ''}
+        ${trava ? '' : painelComoUsar(it)}
         ${it.type === 'repos' && it.detalhes ? fichaTecnica(it) : ''}
         ${(it.next || []).length ? `<div class="painel" style="margin-top:14px"><header><span class="colchete">Próximo passo</span></header><div class="corpo filhos">${it.next.map((n) => S.byId.get('prompts/' + n) || S.byId.get(n)).filter(Boolean).map((f) => `<a href="${urlItem(f)}">${selo(f.level === 'mestre' ? 'Mestre' : tipo(f.type).singular, 'cinza')}<span>${esc(f.title)}</span></a>`).join('')}</div></div>` : ''}
         ${it.type === 'frameworks' && it.when ? `<div class="aviso" style="border-color:var(--linha-2);background:rgba(255,255,255,.03);color:var(--cinza)"><b style="color:var(--gelo)">Quando usar:</b> ${esc(it.when)}</div>` : ''}
@@ -2078,6 +2086,275 @@
     return `<pre class="cru" style="padding:0">${esc(texto)}</pre>`;
   }
 
+  // ---------------------------------------------------------------- tutorial: como usar a Central em cada IA
+  const IAS = [
+    { id: 'chatgpt', nome: 'ChatGPT', sigla: 'GPT', tipo: 'chat', abrir: 'https://chatgpt.com/',
+      melhor: 'Textos rápidos, ideias, imagens e pesquisa na web. O jeito mais fácil de começar.',
+      passos: ['Na Central, abra o prompt (ou o seu projeto) e preencha os campos. O texto final se monta sozinho com os seus dados.',
+        'Clique em <b>Copiar e abrir o ChatGPT</b>. O prompt vai para a área de transferência e o ChatGPT abre numa aba nova.',
+        'Num <b>chat novo</b>, cole (Ctrl+V no Windows, Cmd+V no Mac; no celular, toque e segure e escolha Colar) e envie.',
+        'Se faltar algum dado, ele pergunta tudo de uma vez. Responda na mesma conversa.',
+        'Peça ajustes ali mesmo: “mais curto”, “mais 3 versões”, “tom mais direto”.'],
+      dica: 'Crie um <b>Projeto</b> para cada oferta e cole nas instruções do projeto o resultado do prompt <a href="#/item/prompts/estrategia/contexto-da-oferta">Contexto da oferta</a>. Todo chat dentro do projeto já começa sabendo o produto, o público, a promessa e o tom.',
+      erros: ['Colar o prompt num chat antigo, cheio de outros assuntos. Use sempre um chat novo.', 'Aceitar a primeira resposta. Peça 2 ou 3 versões e escolha a melhor.', 'Resposta parou no meio? Escreva “continue”.'] },
+    { id: 'claude', nome: 'Claude', sigla: 'CL', tipo: 'chat', abrir: 'https://claude.ai/new',
+      melhor: 'Copy longa, VSL, páginas e análise de documentos e planilhas. Ótimo para textos em português.',
+      passos: ['Na Central, abra o prompt e preencha os campos.',
+        'Clique em <b>Copiar e abrir o Claude</b>.',
+        'Num chat novo, cole e envie. Se tiver material (página, pesquisa, depoimentos), anexe pelo clipe junto com o prompt.',
+        'Responda às perguntas que ele fizer na mesma conversa.',
+        'Peça ajustes ou novas versões. Textos longos aparecem num painel ao lado, fácil de copiar.'],
+      dica: 'Use <b>Projetos</b>: nas instruções do projeto cole o Contexto da oferta e no conhecimento anexe páginas e pesquisas. Nos planos pagos, dá para enviar as <b>skills</b> da Central: baixe o .zip na página da skill e envie em Configurações, na área de Skills.',
+      erros: ['Mandar vários arquivos sem dizer o que fazer com cada um.', 'Pedir tudo numa frase só. Use o prompt mestre, que já vem com as etapas.', 'Esquecer de começar um chat novo para outra oferta.'] },
+    { id: 'gemini', nome: 'Gemini', sigla: 'GE', tipo: 'chat', abrir: 'https://gemini.google.com/app',
+      melhor: 'Pesquisa com o Google, resumo de vídeos do YouTube, Docs e Planilhas, imagens e vídeos.',
+      passos: ['Na Central, abra o prompt e preencha os campos.',
+        'Clique em <b>Copiar e abrir o Gemini</b>.',
+        'Num chat novo, cole e envie.',
+        'Responda às perguntas e peça ajustes na mesma conversa.',
+        'Para exportar, use o botão de compartilhar e mande direto para o Google Docs.'],
+      dica: 'Crie um <b>Gem</b> (assistente personalizado) para cada oferta, com o Contexto da oferta nas instruções. Exemplo: Gem “Copywriter da oferta X”.',
+      erros: ['Usar o Gemini para texto longo de venda sem revisar o tom.', 'Esquecer de pedir as fontes quando a resposta usa pesquisa.'] },
+    { id: 'claude-code', nome: 'Claude Code', sigla: 'CC', tipo: 'agente', abrir: '',
+      melhor: 'Produção em escala e trabalho em arquivos: dezenas de criativos de uma vez, páginas, apps, relatórios e uma equipe de agentes na sua pasta.',
+      passos: ['Instale o Claude Code (app de desktop ou terminal). Ele usa um plano pago da Anthropic.',
+        'Crie uma pasta para o projeto (exemplo: Documentos/oferta-x) e abra o Terminal nessa pasta.',
+        'Na página do item, copie o <b>comando de instalar</b> e cole no Terminal. Para vários itens de uma vez, monte a <b>Stack</b> (botão no topo).',
+        'Abra o Claude Code nessa pasta (digite <span class="mono">claude</span> e Enter, ou abra a pasta pelo app).',
+        'Prompts viram comandos: digite <span class="mono">/nome-do-prompt</span>. Skills e agentes entram sozinhos quando o pedido combina, ou peça pelo nome.'],
+      dica: 'Comece pelo <b>kit da sua área</b>. Dentro do Claude Code: <span class="mono">/plugin marketplace add tripangledigitalltda-star/central-de-ia</span> e depois <span class="mono">/plugin install ta-copy@trip-angle</span>. Um comando instala skills, agentes e comandos juntos.',
+      erros: ['Rodar o instalador fora da pasta do projeto.', 'Instalar 30 skills no primeiro dia: comece com o kit de uma área.', 'Ligar o “aceitar tudo” com uma skill nova que roda comandos.'] },
+    { id: 'codex', nome: 'Codex, Cursor e Copilot', sigla: 'AG', tipo: 'agente', abrir: '',
+      melhor: 'Para quem já usa o Codex da OpenAI ou programa no Cursor ou no Copilot. As skills da Central seguem o padrão aberto e funcionam neles.',
+      passos: ['Prompts e frameworks: copie na Central e cole no chat do agente, como em qualquer IA.',
+        'Skills: o SKILL.md é um padrão aberto. Baixe o .zip na página da skill e coloque a pasta onde o seu agente guarda skills, ou instale pelo npx skills.',
+        'MCPs: copie a configuração na página do MCP e cole no arquivo de MCP do seu agente.',
+        'Na dúvida, mande o arquivo para o próprio agente e peça: “leia esta skill sem executar nada e me diga onde colocá-la aqui”.'],
+      dica: 'O framework <a href="#/item/frameworks/ia/skills-e-plugins-em-qualquer-agente">Skills e plugins em qualquer agente</a> mostra o passo a passo de cada agente e como conferir se uma skill é segura antes de instalar.',
+      erros: ['Instalar skill de origem desconhecida sem ler os arquivos.', 'Colar senha ou chave de API no chat para “o plugin funcionar”.'] },
+    { id: 'outras', nome: 'Outras IAs', sigla: '+', tipo: 'chat', abrir: '',
+      melhor: 'DeepSeek, Grok, Perplexity, Copilot, Meta AI, Mistral e qualquer IA de chat recebem os prompts e frameworks da Central.',
+      passos: ['Na Central, preencha os campos e clique em <b>Copiar prompt</b>.',
+        'Abra a IA que você usa, comece um chat novo, cole e envie.',
+        'Responda às perguntas e peça ajustes na mesma conversa.'],
+      dica: 'Prompts mestres são longos. Se a IA cortar o texto, mande em duas partes: “vou mandar em 2 partes, espere a segunda antes de responder”. Para pesquisa com fontes, o Perplexity é uma boa escolha.',
+      erros: ['Achar que a IA “não serve” na primeira resposta fraca: preencha mais campos e peça de novo.'] },
+  ];
+  const GUIA_TIPOS = [
+    ['mestre', 'Prompt mestre', 'Receita de chef', 'Uma ordem completa, do briefing à entrega, numa execução só. Você preenche os dados e a IA faz todas as etapas.', 'prompts/copy/vsl-do-zero'],
+    ['prompts', 'Prompt', 'Atalho', 'Pedido pronto para uma tarefa específica: headlines, roteiro, carrossel, descrição de produto.', 'prompts/copy/swipe-de-headlines'],
+    ['frameworks', 'Framework', 'Planta da casa', 'Um modelo de raciocínio (como PAS ou AIDA) com passo a passo, exemplo e um prompt para aplicar.', 'frameworks/copy/pas'],
+    ['skills', 'Skill', 'Manual de procedimento', 'Ensina a IA a fazer uma tarefa do seu jeito. Ela usa sozinha quando o pedido combina.', 'skills/copy/copywriting'],
+    ['agents', 'Agente', 'Especialista da equipe', 'Um ajudante com função própria, que trabalha à parte e devolve o resultado pronto.', 'agents/conteudo/content-marketer'],
+    ['commands', 'Comando', 'Botão de atalho', 'Atalho com barra (/nome) que dispara uma tarefa pronta no Claude Code.', ''],
+    ['mcps', 'MCP', 'Crachá de acesso', 'Conector que liga a IA a outra ferramenta (Analytics, planilhas, anúncios) para ler ou agir lá.', 'mcps/analytics/google-analytics-oficial'],
+    ['hooks', 'Hook e configuração', 'Alarme da porta', 'Regras automáticas e ajustes do Claude Code, como avisar quando uma tarefa terminar.', ''],
+    ['kits', 'Kit (plugin)', 'Kit de boas-vindas', 'Pacote que instala de uma vez as skills, os agentes e os comandos de uma área.', ''],
+    ['repos', 'Repositório', 'Loja de peças', 'Projeto de código aberto no GitHub com ferramentas, skills e modelos prontos.', ''],
+    ['sites', 'Ferramenta', 'Caixa de ferramentas', 'Site ou app que resolve uma etapa do projeto, muitos deles grátis.', ''],
+  ];
+  // onde cada tipo funciona: s = sim, a = adaptando (colar como instrução), n = não
+  const ONDE = {
+    mestre: 'sssss s', prompts: 'sssss s', frameworks: 'sssss s', skills: 'asass a', agents: 'aaasa a',
+    commands: 'nnnsa n', mcps: 'nansa n', hooks: 'nnnsn n', kits: 'nnnsn n', repos: 'sssss s', sites: 'sssss s',
+  };
+  const COLUNAS_ONDE = ['ChatGPT', 'Claude', 'Gemini', 'Claude Code', 'Codex e outros', 'Outras IAs'];
+  const iaSalva = () => { const v = store.get('ta-ia', 'chatgpt'); return IAS.some((x) => x.id === v) ? v : 'chatgpt'; };
+  const TUT = { trilha: 'chat', passo: 0 };
+  const TRILHAS = {
+    chat: [
+      ['Escolha o projeto', 'Em <b>Meus projetos</b>, crie o seu (ex.: oferta de direct response). A Central monta o caminho com o prompt certo em cada etapa.', 'projeto'],
+      ['Preencha os dados uma vez', 'Produto, público e promessa ficam salvos no projeto e preenchem todos os prompts sozinhos.', 'form'],
+      ['Abra o prompt mestre', 'No caminho do projeto, abra o próximo passo (ex.: <b>VSL do zero</b>). Os campos já vêm preenchidos.', 'prompt'],
+      ['Copie e cole na sua IA', 'Clique em <b>Copiar e abrir</b> o ChatGPT, o Claude ou o Gemini. Num chat novo, cole e envie.', 'colar'],
+      ['Responda o que a IA perguntar', 'Se faltar algo, ela pergunta tudo numa mensagem só. Responda e ela segue as etapas.', 'pergunta'],
+      ['Receba e ajuste', 'A entrega vem completa. Peça ajustes na mesma conversa e marque o passo como feito no projeto.', 'entrega'],
+    ],
+    code: [
+      ['Crie a pasta do projeto', 'Uma pasta por oferta (ex.: Documentos/oferta-x). Tudo que a IA produzir fica salvo ali.', 'pasta'],
+      ['Instale o kit da área', 'Copie o comando de instalar na Central e cole no Terminal, dentro da pasta.', 'terminal'],
+      ['Abra o Claude Code', 'Digite <span class="mono">claude</span> no Terminal ou abra a pasta pelo app.', 'abrir'],
+      ['Chame o comando', 'Digite <span class="mono">/vsl-do-zero</span> com os dados. O prompt mestre vira comando.', 'comando'],
+      ['Receba em arquivos', 'A entrega sai em arquivos na pasta, prontos para revisar e reaproveitar.', 'arquivos'],
+      ['Ponha a equipe para trabalhar', 'Peça para um agente revisar ou produzir variações. Skills entram sozinhas quando o pedido combina.', 'equipe'],
+    ],
+  };
+  function telaTutorial(tipoTela) {
+    const iaAtual = IAS.find((x) => x.id === iaSalva());
+    const rotulo = iaAtual && iaAtual.tipo === 'chat' && iaAtual.id !== 'outras' ? iaAtual.nome : 'ChatGPT';
+    const chat = (linhas) => `<div class="mock-chat"><div class="mock-barra"><i></i><i></i><i></i><span>${esc(rotulo)}</span></div>${linhas.map(([quem, txt]) => `<div class="bolha ${quem}">${txt}</div>`).join('')}</div>`;
+    const term = (linhas) => `<div class="mock-term"><div class="mock-barra"><i></i><i></i><i></i><span>terminal</span></div>${linhas.map((l) => `<p>${l}</p>`).join('')}</div>`;
+    return ({
+      projeto: `<div class="mock-central"><div class="mock-tit">Para qual projeto?</div><div class="mock-cards"><span class="on">◆ Oferta de direct response</span><span>✎ Produção de conteúdo</span><span>▣ E-commerce</span><span>◫ App ou SaaS</span></div></div>`,
+      form: `<div class="mock-central"><div class="mock-tit">Dados do projeto</div><div class="mock-campo"><small>Produto</small><b>Método Corpo Leve (exemplo)</b></div><div class="mock-campo"><small>Público</small><b>Mulheres de 35 a 50 anos</b></div><div class="mock-campo"><small>Promessa</small><b>Perder a barriga sem academia</b></div><span class="mock-ok">✓ Salvo no projeto</span></div>`,
+      prompt: `<div class="mock-central"><div class="mock-tit">VSL do zero · prompt mestre</div><div class="mock-campo"><small>Campos</small><b>✓ Preenchidos pelo projeto</b></div><div class="mock-botoes"><span class="on">Copiar e abrir o ChatGPT</span><span>Claude</span><span>Gemini</span></div></div>`,
+      colar: chat([['eu', '<b>Prompt colado:</b> VSL do zero, com os dados da sua oferta…']]),
+      pergunta: chat([['eu', 'Prompt colado'], ['ia', 'Antes de começar, preciso de 2 dados: o preço e o bônus principal. Pode mandar?'], ['eu', 'R$ 97 e o guia de receitas.']]),
+      entrega: chat([['ia', '<b>Pronto:</b> 3 leads, roteiro em blocos, pitch e notas de B-roll.'], ['eu', 'Deixe o lead 2 mais curto e mais direto.'], ['ia', 'Feito. Nova versão do lead 2…']]),
+      pasta: `<div class="mock-arquivos"><p>📁 Documentos</p><p class="sub on">📁 oferta-x</p><p class="sub2">(vazia, pronta para começar)</p></div>`,
+      terminal: term(['<b>$</b> cd Documentos/oferta-x', '<b>$</b> python3 &lt;(curl … tahub.py) --skill copy/copywriting', '<span class="ok">✓ instalado em .claude/skills/copywriting</span>']),
+      abrir: term(['<b>$</b> claude', 'Claude Code aberto em oferta-x', '<span class="muted">› Digite um pedido ou / para comandos</span>']),
+      comando: term(['<b>›</b> /vsl-do-zero produto="Método Corpo Leve" público="mulheres 35+"', '<span class="muted">Lendo o contexto da oferta…</span>']),
+      arquivos: `<div class="mock-arquivos"><p>📁 oferta-x</p><p class="sub">📁 entregas</p><p class="sub2 on">📄 vsl-roteiro.md</p><p class="sub2">📄 leads.md</p><p class="sub2">📄 notas-de-broll.md</p></div>`,
+      equipe: term(['<b>›</b> use o agente de copy para revisar o roteiro e criar 3 hooks', '<span class="ok">✓ revisão salva em entregas/revisao.md</span>']),
+    })[tipoTela] || '';
+  }
+  function desenharTutorial() {
+    const el = $('#tutorialPassos');
+    if (!el) return;
+    const passos = TRILHAS[TUT.trilha];
+    TUT.passo = Math.max(0, Math.min(TUT.passo, passos.length - 1));
+    const [tit, txt, tela] = passos[TUT.passo];
+    el.innerHTML = `<div class="tut-grid">
+      <div class="tut-texto">
+        <span class="tut-n">Passo ${TUT.passo + 1} de ${passos.length}</span>
+        <h3 class="h2">${tit}</h3>
+        <p>${txt}</p>
+        <div class="tut-pontos">${passos.map((_, i) => `<button type="button" data-tut-passo="${i}" class="${i === TUT.passo ? 'on' : i < TUT.passo ? 'feito' : ''}" aria-label="Passo ${i + 1}"></button>`).join('')}</div>
+        <div class="acoes-prompt"><button class="btn contorno" type="button" data-tut-ir="-1" ${TUT.passo === 0 ? 'disabled' : ''}>← Voltar</button>${TUT.passo < passos.length - 1 ? '<button class="btn vermelho" type="button" data-tut-ir="1">Próximo passo →</button>' : `<a class="btn vermelho" href="${TUT.trilha === 'chat' ? '#/projetos' : '#/kits'}">${TUT.trilha === 'chat' ? 'Criar o meu projeto' : 'Ver os kits'}</a>`}</div>
+      </div>
+      <div class="tut-tela" aria-hidden="true">${telaTutorial(tela)}</div>
+    </div>`;
+  }
+  function paginaComoUsar(p) {
+    if (p && IAS.some((x) => x.id === p.get('ia'))) store.set('ta-ia', p.get('ia'));
+    const ia = iaSalva();
+    const marca = { s: '<span class="ok">✓</span>', a: '<span class="adapta" title="Funciona colando como instrução">◐</span>', n: '<span class="nao">—</span>' };
+    const exemplo = (id, tipoId) => { const it = (id && S.byId.get(id)) || S.items.find((x) => x.type === tipoId); return it ? `<a class="guia-ex" href="${urlItem(it)}">Exemplo: ${esc(it.title)} →</a>` : (tipoId === 'kits' ? '<a class="guia-ex" href="#/kits">Ver os kits →</a>' : ''); };
+    return `<section class="hero hero-premium tut-hero"><div class="hero-fundo" aria-hidden="true"><span class="hero-glow"></span>${TRI}</div><div class="wrap">
+        <span class="colchete">Como usar</span>
+        <h1 class="titulo-premium">Use a Central em <em class="neon-it">qualquer IA.</em></h1>
+        <p class="lead">Os prompts e frameworks funcionam no ChatGPT, no Claude, no Gemini e em qualquer IA de chat: é preencher, copiar e colar. No Claude Code e nos agentes de terminal, a Central vai além e instala skills, agentes e uma equipe de IA trabalhando na sua pasta.</p>
+        <div class="tres-passos">
+          <div><b>1</b><span><strong>Escolha</strong> o projeto ou o prompt</span></div>
+          <div><b>2</b><span><strong>Preencha</strong> os campos uma vez</span></div>
+          <div><b>3</b><span><strong>Cole</strong> na sua IA e receba a entrega</span></div>
+        </div>
+      </div></section>
+      <div class="wrap tut-pagina">
+        <section class="bloco-planos" id="escolha-ia">
+          <div class="cab-centro"><span class="colchete">Passo a passo por IA</span><h2 class="h2">Qual IA você <em class="neon-it">vai usar?</em></h2><p class="muted">Clique na sua. A Central lembra a escolha e mostra o jeito certo em cada página.</p></div>
+          <div class="ia-seletor" role="tablist">${IAS.map((x) => `<button type="button" role="tab" data-ia="${x.id}" class="${x.id === ia ? 'on' : ''}" aria-selected="${x.id === ia}"><span class="ia-sigla">${esc(x.sigla)}</span><span>${esc(x.nome)}</span><small>${x.tipo === 'chat' ? 'chat' : 'agente'}</small></button>`).join('')}</div>
+          ${IAS.map((x) => `<div class="ia-painel" data-ia-painel="${x.id}" ${x.id === ia ? '' : 'hidden'}>
+            <div class="ia-cab"><div><h3 class="h2">${esc(x.nome)}</h3><p>${esc(x.melhor)}</p></div>${x.abrir ? `<a class="btn contorno" href="${esc(x.abrir)}" target="_blank" rel="noopener">Abrir o ${esc(x.nome)} ${I.ext}</a>` : ''}</div>
+            <div class="ia-grid">
+              <ol class="ia-passos">${x.passos.map((p) => `<li>${p}</li>`).join('')}</ol>
+              <div class="ia-lado">
+                <div class="ia-dica"><span class="colchete">Dica de ouro</span><p>${x.dica}</p></div>
+                <div class="ia-erros"><span class="colchete">Evite</span><ul>${x.erros.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
+              </div>
+            </div>
+          </div>`).join('')}
+        </section>
+
+        <section class="bloco-planos" id="na-pratica">
+          <div class="cab-centro"><span class="colchete">Na prática</span><h2 class="h2">Do zero à entrega, <em class="neon-it">passo a passo.</em></h2><p class="muted">Veja o caminho completo com um exemplo de VSL. Escolha onde você vai trabalhar.</p></div>
+          <div class="seg tut-trilhas" role="tablist"><button type="button" data-tut-trilha="chat" class="${TUT.trilha === 'chat' ? 'ativo' : ''}">No chat (ChatGPT, Claude, Gemini)</button><button type="button" data-tut-trilha="code" class="${TUT.trilha === 'code' ? 'ativo' : ''}">No Claude Code</button></div>
+          <div class="painel tut-palco"><div class="corpo" id="tutorialPassos"></div></div>
+        </section>
+
+        <section class="bloco-planos" id="cada-coisa">
+          <div class="cab-centro"><span class="colchete">Entenda as peças</span><h2 class="h2">O que é <em class="neon-it">cada coisa</em> na Central</h2><p class="muted">Pense na IA como um funcionário novo e muito rápido. Cada peça ensina, dá um atalho ou dá acesso.</p></div>
+          <div class="guia-grid">${GUIA_TIPOS.map(([id, nome, analogia, texto, ex]) => `<article class="guia-card">
+            <div class="guia-topo"><h3 class="h3">${esc(nome)}</h3><span class="guia-analogia">${esc(analogia)}</span></div>
+            <p>${esc(texto)}</p>
+            <div class="guia-onde">${COLUNAS_ONDE.map((col, i) => { const v = (ONDE[id] || '').replace(' ', '')[i] || 'n'; return `<span class="o-${v}" title="${esc(col)}: ${v === 's' ? 'funciona' : v === 'a' ? 'adaptando (colar como instrução)' : 'não se aplica'}">${esc(col)}</span>`; }).join('')}</div>
+            ${exemplo(ex, id === 'mestre' ? 'prompts' : id)}
+          </article>`).join('')}</div>
+        </section>
+
+        <section class="bloco-planos" id="onde-funciona">
+          <div class="cab-centro"><span class="colchete">Mapa rápido</span><h2 class="h2">Onde cada coisa <em class="neon-it">funciona</em></h2></div>
+          <div class="mapa-onde" role="table">
+            <div class="linha cab" role="row"><span role="columnheader"></span>${COLUNAS_ONDE.map((c) => `<span role="columnheader">${esc(c)}</span>`).join('')}</div>
+            ${GUIA_TIPOS.map(([id, nome]) => `<div class="linha" role="row"><span role="rowheader">${esc(nome)}</span>${COLUNAS_ONDE.map((_, i) => `<span role="cell">${marca[(ONDE[id] || '').replace(' ', '')[i] || 'n']}</span>`).join('')}</div>`).join('')}
+          </div>
+          <p class="nota centro"><span class="ok">✓</span> funciona · <span class="adapta">◐</span> funciona colando como instrução (num Projeto, GPT ou Gem) · <span class="nao">—</span> não se aplica</p>
+        </section>
+
+        <section class="bloco-planos">
+          <div class="cab-centro"><span class="colchete">Dúvidas comuns</span><h2 class="h2">Perguntas de quem <em class="neon-it">está começando</em></h2></div>
+          <div class="faq">
+            <details><summary>Preciso pagar alguma IA?</summary><p>Não para começar. Os prompts funcionam nas versões grátis do ChatGPT, do Claude e do Gemini, com os limites de uso de cada uma. Os planos pagos aguentam textos mais longos e mais mensagens. O Claude Code pede um plano pago da Anthropic.</p></details>
+            <details><summary>Qual IA eu uso?</summary><p>Comece pela que você já tem. Para copy longa, o Claude costuma ir muito bem; para pesquisa e Google, o Gemini; para imagens e uso geral, o ChatGPT. O módulo <a href="#/academia?m=qual-modelo">Qual IA usar para cada tarefa</a>, na Academia, compara com calma.</p></details>
+            <details><summary>O prompt é muito grande. Tem problema?</summary><p>Não. Os prompts mestres são longos de propósito: trazem as etapas, os exemplos e a checagem que fazem a entrega sair completa. Cole inteiro, sem cortar.</p></details>
+            <details><summary>A resposta parou no meio.</summary><p>Escreva “continue” na mesma conversa. Se acontecer sempre, peça a entrega por partes: “faça só as etapas 1 a 3 agora”.</p></details>
+            <details><summary>Dá para usar no celular?</summary><p>Sim. Abra a Central no navegador do celular, preencha, toque em Copiar e cole no app da IA (toque e segure no campo de mensagem e escolha Colar).</p></details>
+            <details><summary>Onde ficam os meus dados?</summary><p>Os campos que você preenche e os seus projetos ficam salvos no seu navegador, neste aparelho. Para levar para outro, use “Baixar projeto.md” na página do projeto.</p></details>
+            <details><summary>E o Claude Code? Não sei programar.</summary><p>Não precisa. Você conversa em português e ele trabalha nos arquivos da pasta. O módulo <a href="#/academia?m=agentes-de-terminal">Claude Code, Codex e Copilot para quem não programa</a> mostra do zero.</p></details>
+          </div>
+        </section>
+
+        <section class="cta-planos">
+          <h2 class="titulo-premium">Pronto para o <em class="neon-it">primeiro resultado?</em></h2>
+          <p class="lead">Crie o seu projeto e siga o caminho: a Central mostra o prompt certo em cada etapa.</p>
+          <div class="hero-ctas" style="justify-content:center"><a class="btn vermelho grande" href="#/projetos">Criar o meu projeto</a><a class="btn contorno grande" href="#/academia">Aprender na Academia</a></div>
+          <p class="nota" style="margin-top:16px">Instalador, flags e marketplace em detalhe: <a href="#/guia-tecnico" style="color:var(--neon)">guia técnico</a>.</p>
+        </section>
+      </div>`;
+  }
+  function escolherIA(id) {
+    if (!IAS.some((x) => x.id === id)) return;
+    store.set('ta-ia', id);
+    $$('[data-ia]').forEach((b) => { const on = b.dataset.ia === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $$('[data-ia-painel]').forEach((p) => { p.hidden = p.dataset.iaPainel !== id; });
+    $$('[data-cu-ia]').forEach((b) => b.classList.toggle('ativo', b.dataset.cuIa === id));
+    $$('[data-cu-painel]').forEach((p) => { p.hidden = p.dataset.cuPainel !== id; });
+  }
+
+  // ---------------------------------------------------------------- "como usar este item", por IA
+  function comoUsarItem(it, iaId) {
+    const chatIA = ['chatgpt', 'claude', 'gemini', 'outras'].includes(iaId);
+    const nomeIA = (IAS.find((x) => x.id === iaId) || {}).nome || 'sua IA';
+    const cmd = (it.type !== 'sites' && it.type !== 'repos') ? `<div class="cu-cmd">${blocoCmd(cmdItem(it))}</div>` : '';
+    const zip = it.zip ? `<a class="btn peq" href="${esc(it.zip)}" download>${I.baixar} Baixar .zip da skill</a>` : '';
+    const instrucao = { chatgpt: 'nas instruções de um <b>Projeto</b> (ou de um GPT personalizado)', claude: 'nas instruções de um <b>Projeto</b>', gemini: 'nas instruções de um <b>Gem</b>', outras: 'no começo da conversa, antes do seu pedido' }[iaId];
+    const t = it.type;
+    let passos = [];
+    if (t === 'prompts') {
+      passos = chatIA ? ['Preencha os campos no painel acima (o que vier do seu projeto já aparece preenchido).', `Clique em <b>Copiar ${iaId === 'outras' ? 'prompt' : 'e abrir o ' + esc(nomeIA)}</b>.`, `Num chat novo do ${esc(nomeIA)}, cole e envie.`, 'Responda às perguntas que aparecerem e peça ajustes na mesma conversa.']
+        : iaId === 'claude-code' ? ['Na pasta do projeto, rode o comando abaixo: o prompt vira um comando.', `No Claude Code, digite <span class="mono">/${esc(it.name)}</span> e os dados.`, 'A entrega sai na conversa ou em arquivos, como você pedir.']
+        : ['Copie o prompt (painel acima) e cole no chat do agente.', 'Peça para salvar a entrega num arquivo da pasta, se quiser reaproveitar.'];
+    } else if (t === 'frameworks') {
+      passos = chatIA ? ['Leia o resumo e o exemplo nos arquivos abaixo.', 'No fim do arquivo tem o <b>Prompt para aplicar</b>: copie, preencha os campos entre chaves e cole na IA.', `Para usar sempre, cole o framework ${instrucao}.`]
+        : iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto: o framework vira uma skill.', 'Peça normalmente (ex.: “escreva usando o framework PAS”). A skill entra sozinha quando o pedido combina.']
+        : ['Copie o framework e cole no chat do agente, ou guarde como skill (veja o framework de skills em qualquer agente).'];
+    } else if (t === 'skills') {
+      passos = iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto.', 'Abra o Claude Code e peça a tarefa normalmente: a skill entra sozinha quando o pedido combina. Ou peça pelo nome.']
+        : iaId === 'claude' ? ['Baixe o .zip da skill (botão abaixo).', 'No Claude, abra Configurações e vá na área de <b>Skills</b> (planos pagos). Envie o .zip.', 'Peça a tarefa num chat novo: o Claude usa a skill quando o pedido combina.']
+        : iaId === 'codex' ? ['Baixe o .zip e coloque a pasta onde o seu agente guarda skills (o SKILL.md é padrão aberto), ou instale pelo npx skills.', 'Peça a tarefa normalmente.']
+        : ['Abra o arquivo <b>SKILL.md</b> nos arquivos abaixo e copie o texto.', `Cole ${instrucao}. A IA passa a seguir esse procedimento nas conversas.`];
+    } else if (t === 'agents') {
+      passos = iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto.', `No Claude Code, peça: “use o agente ${esc(it.name)} para…”. Ele trabalha à parte e devolve o resultado.`]
+        : [`Copie o texto do agente (arquivo abaixo) e cole ${instrucao || 'no chat do agente'}: a IA passa a agir como esse especialista.`, 'Depois, faça os pedidos normalmente naquela conversa ou projeto.'];
+    } else if (t === 'commands') {
+      passos = iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto.', `No Claude Code, digite <span class="mono">/${esc(it.name)}</span>.`] : ['Comandos são atalhos do Claude Code. Nas outras IAs, abra o arquivo abaixo, copie o texto e cole como pedido.'];
+    } else if (t === 'mcps') {
+      passos = iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto: o MCP entra no .mcp.json.', 'Preencha as chaves que ele pedir no arquivo (nunca no chat) e reabra o Claude Code.']
+        : iaId === 'codex' || iaId === 'claude' ? ['Abra o arquivo abaixo e copie a configuração do servidor.', iaId === 'claude' ? 'No Claude, os MCPs entram como <b>conectores</b> em Configurações. Use os dados do arquivo.' : 'Cole no arquivo de configuração de MCP do seu agente e reabra.']
+        : ['MCPs ligam a IA a outras ferramentas e funcionam nos agentes (Claude Code, Codex, Cursor) e nos conectores do Claude. No chat comum, não se aplica.'];
+    } else if (t === 'hooks' || t === 'settings' || t === 'templates' || t === 'plugins') {
+      passos = iaId === 'claude-code' ? ['Rode o comando abaixo na pasta do projeto.', 'Reabra o Claude Code para valer.'] : ['Este item é do Claude Code. Nas outras IAs, não se aplica.'];
+    } else if (t === 'repos') {
+      passos = ['Abra o repositório no GitHub (link em Detalhes) e leia o README.', 'Se ele tiver skills, você pode instalar no Claude Code, no Codex e em outros agentes. Leia os arquivos antes.'];
+    } else if (t === 'sites') {
+      passos = ['Abra o site pelo botão ao lado.', 'Use junto com os prompts da Central para a etapa em que ele ajuda.'];
+    }
+    const mostraCmd = iaId === 'claude-code' && !['repos', 'sites'].includes(t);
+    return `<ol class="ia-passos cu">${passos.map((p) => `<li>${p}</li>`).join('')}</ol>${mostraCmd ? cmd : ''}${zip && (iaId === 'claude' || iaId === 'codex') ? `<div class="acoes-prompt" style="margin-top:8px">${zip}</div>` : ''}`;
+  }
+  function painelComoUsar(it) {
+    if (['sites'].includes(it.type)) return '';
+    const ia = iaSalva();
+    return `<div class="painel como-usar" style="margin-top:18px">
+      <header><span class="ponto"></span><span class="colchete">Como usar</span><a class="btn fantasma peq" href="#/como-usar">Guia completo</a></header>
+      <div class="corpo">
+        <div class="seg cu-abas" role="tablist">${IAS.map((x) => `<button type="button" role="tab" data-cu-ia="${x.id}" class="${x.id === ia ? 'ativo' : ''}">${esc(x.id === 'codex' ? 'Codex e outros' : x.nome)}</button>`).join('')}</div>
+        ${IAS.map((x) => `<div data-cu-painel="${x.id}" ${x.id === ia ? '' : 'hidden'}>${comoUsarItem(it, x.id)}</div>`).join('')}
+      </div>
+    </div>`;
+  }
+
   function paginaDocs() {
     const h = hub();
     const py = pyCmd();
@@ -2089,7 +2366,7 @@
       ['ferramentas', 'Painéis locais'], ['alimentar', 'Alimentar a central'], ['publicar', 'Publicar'], ['api', 'API'],
     ];
     return `<div class="wrap docs">
-      <nav class="lateral" aria-label="Seções"><h4>Como usar</h4>${secoes.map(([id, l]) => `<a href="#/como-usar" data-ancora="${id}">${l}</a>`).join('')}</nav>
+      <nav class="lateral" aria-label="Seções"><h4>Como usar</h4>${secoes.map(([id, l]) => `<a href="#/guia-tecnico" data-ancora="${id}">${l}</a>`).join('')}</nav>
       <article class="md">
         <span class="colchete">Guia</span>
         <h1 class="titulo" style="font-size:clamp(36px,5vw,64px);margin:10px 0 24px">Como usar a <em>central</em></h1>
@@ -2235,6 +2512,8 @@
     } else if (caminho === '/kits') {
       html = paginaKits(); ativo = 'kits';
     } else if (caminho === '/como-usar') {
+      html = paginaComoUsar(p); ativo = 'como-usar';
+    } else if (caminho === '/guia-tecnico') {
       html = paginaDocs(); ativo = 'como-usar';
     } else if (caminho === '/em-alta') {
       html = paginaEmAlta(); ativo = 'em-alta';
@@ -2285,6 +2564,7 @@
   }
 
   function pos(caminho, p) {
+    if (caminho === '/como-usar') desenharTutorial();
     if (caminho === '/entrar') ligarEntrar(p);
     if (caminho === '/painel') ligarPainel();
     if (caminho === '/nova-senha') ligarNovaSenha();
@@ -2417,6 +2697,12 @@
         return;
       }
       if (e.target.closest('[data-sair]')) { sair(); return; }
+      const ia = e.target.closest('[data-ia], [data-cu-ia]');
+      if (ia) { escolherIA(ia.dataset.ia || ia.dataset.cuIa); return; }
+      const tt = e.target.closest('[data-tut-trilha]');
+      if (tt) { TUT.trilha = tt.dataset.tutTrilha; TUT.passo = 0; $$('[data-tut-trilha]').forEach((b) => b.classList.toggle('ativo', b === tt)); desenharTutorial(); return; }
+      const ti = e.target.closest('[data-tut-ir], [data-tut-passo]');
+      if (ti) { TUT.passo = ti.dataset.tutPasso != null ? Number(ti.dataset.tutPasso) : TUT.passo + Number(ti.dataset.tutIr); desenharTutorial(); return; }
       const ea = e.target.closest('[data-editar-acesso]');
       if (ea) { editarAcesso(ea.dataset.editarAcesso); return; }
       const ra = e.target.closest('[data-remover-acesso]');
