@@ -138,12 +138,43 @@ def build(check_only=False, quiet=False):
         (hc.ROOT / "THIRD_PARTY_NOTICES.md").write_text(aviso + "\n", encoding="utf-8")
     write_marketplace(cfg, cats, items, bundles, version)
     catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta, academia, planos)
+    vazou = dados_privados_expostos()
+    if vazou:
+        for arq in vazou:
+            log("ERRO: e-mail de administrador encontrado em", arq)
+        shutil.rmtree(hc.DIST, ignore_errors=True)
+        raise SystemExit("Build interrompido: tire os e-mails de administrador desses arquivos (eles ficam só em .privado/).")
     for w in warnings:
         log("aviso:", w)
     counts = ", ".join(f"{t['label']} {catalog['counts'].get(t['id'], 0)}" for t in hc.TYPES)
     log(f"Catálogo: {len(items)} componentes ({counts}).")
     log(f"Pacotes do marketplace: {len(bundles)}. Site gerado em dist/.")
     return {"items": items, "warnings": warnings, "catalog": catalog}
+
+
+# ---------------------------------------------------------------- privacidade
+PASTAS_FORA = {".git", ".privado", "particular", "node_modules", "__pycache__", ".cache", ".trash"}
+
+
+def dados_privados_expostos():
+    """Procura os e-mails de .privado/admins.json no projeto e no site gerado.
+    Sem o arquivo (por exemplo, no GitHub Actions), não há o que procurar."""
+    priv = hc.load_json(hc.ROOT / ".privado" / "admins.json", {}) or {}
+    alvos = [e.strip().lower().encode() for e in priv.get("admins", []) if isinstance(e, str) and "@" in e]
+    if not alvos:
+        return []
+    achados = []
+    for arq in hc.ROOT.rglob("*"):
+        rel = arq.relative_to(hc.ROOT)
+        if not arq.is_file() or PASTAS_FORA.intersection(rel.parts) or arq.stat().st_size > 5_000_000:
+            continue
+        try:
+            dado = arq.read_bytes().lower()
+        except OSError:
+            continue
+        if any(a in dado for a in alvos):
+            achados.append(str(rel))
+    return achados
 
 
 # ---------------------------------------------------------------- bundles

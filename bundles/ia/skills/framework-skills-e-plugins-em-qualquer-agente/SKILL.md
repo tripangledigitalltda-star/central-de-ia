@@ -52,11 +52,11 @@ O ranking público de skills fica em sites/ia/skills-sh.
 ### 1. Instalar
 **Pela Central (tahub)**, dentro da pasta do projeto (no Mac e no Linux):
 ```bash
-python3 <(curl -fsSL https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py) --skill categoria/nome
+python3 <(curl -fsSL https://central.tripangle.com.br/tahub.py) --skill categoria/nome
 ```
 No Windows:
 ```
-py -c "import urllib.request as u;exec(u.urlopen('https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py').read())" --skill categoria/nome
+py -c "import urllib.request as u;exec(u.urlopen('https://central.tripangle.com.br/tahub.py').read())" --skill categoria/nome
 ```
 Troque `categoria/nome` pelo id que aparece no site (ex.: `copy/copywriting`). Com `--framework ia/skills-e-plugins-em-qualquer-agente`, este framework vira skill; com `--prompts`, um prompt mestre vira comando.
 

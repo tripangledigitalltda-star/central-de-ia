@@ -16,7 +16,7 @@ variables:
   o_que_ja_existe: "[opcional] Árvore da pasta e conteúdo de CLAUDE.md, .claude/commands, .claude/agents, .claude/skills, .mcp.json e settings que já existem"
   limites_de_acao: "[padrão = ler, pesquisar, escrever arquivos da pasta e criar rascunhos sem perguntar; instalar, conectar conta, publicar, enviar, gastar, ativar e apagar exige sim no chat] O que os agentes podem fazer sozinhos"
   horas_para_implantar: "[padrão = 1 hora por dia durante 7 dias] Tempo disponível para a adoção"
-  site_da_central: "[padrão = https://tripangledigitalltda-star.github.io/central-de-ia] Endereço da Central para conferir os IDs em llms.txt e api/catalog.json"
+  site_da_central: "[padrão = https://central.tripangle.com.br] Endereço da Central para conferir os IDs em llms.txt e api/catalog.json"
   decisoes_travadas: "[opcional] Ferramentas que ficam ou saem, pastas e nomes que não mudam"
   contexto_da_oferta: "[opcional] Bloco gerado pelo prompt estrategia/contexto-da-oferta"
   anexos: "[opcional] Lista do que foi enviado - planilha de horas, prints, árvore da pasta"
@@ -161,8 +161,8 @@ Regras dos insumos: campo opcional vazio usa o padrão do rótulo, declarado no 
 | Rotina | ia/arquiteto-de-prompts | frameworks produtividade/sprint-semanal-de-operacao, produtividade/ice-de-prioridades | Não se aplica | automacao/notion; setting produtividade/context-monitor |
 
 2. **Comandos do instalador** (vários itens separados por vírgula; rode na pasta do projeto ou use `-d PASTA`; `--dry-run` mostra o plano sem gravar; `--scope project` grava settings e hooks para toda a equipe):
-   - macOS e Linux: `python3 <(curl -fsSL https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py) --prompts categoria/nome`
-   - Windows: `py -c "import urllib.request as u;exec(u.urlopen('https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py').read())" --prompts categoria/nome`
+   - macOS e Linux: `python3 <(curl -fsSL https://central.tripangle.com.br/tahub.py) --prompts categoria/nome`
+   - Windows: `py -c "import urllib.request as u;exec(u.urlopen('https://central.tripangle.com.br/tahub.py').read())" --prompts categoria/nome`
    - Troque `--prompts` por `--skill`, `--framework` (vira a skill `framework-nome`), `--agent`, `--command`, `--mcp`, `--setting`, `--hook` ou `--template`, sempre no formato `categoria/nome`. Monte uma linha por função, com `--dry-run` primeiro.
 3. **Kits pelo marketplace**, dentro do Claude Code: `/plugin marketplace add tripangledigitalltda-star/central-de-ia` e depois `/plugin install ta-copy@trip-angle` (kits por categoria, como ta-pesquisa, ta-criativos, ta-trafego, ta-analytics, ta-vendas, ta-email-whatsapp, ta-produtividade, ta-ia). Kit quando a função usa quase tudo da categoria; item avulso quando usa 1 ou 2.
 4. **Métodos de tarefas** (opcional, nível técnico 3 ou mais, no máximo um no começo): repos produtividade/knowledge-work-plugins (plugins oficiais da Anthropic para marketing, vendas e pequenas empresas), produtividade/spec-kit, produtividade/claude-task-master, estrategia/bmad-method, produtividade/superclaude, produtividade/paperclip (interface visual, para quem não programa).

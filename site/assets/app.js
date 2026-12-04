@@ -801,8 +801,8 @@
   // antes de ligar o login, abra o site com ?simular=visitante | gratis | completo.
   const authCfg = () => hub().auth || {};
   // pré-visualização dos planos só enquanto o login real não está ligado
-  const simulado = () => { if (authCfg().provider) return ''; try { const v = new URLSearchParams(location.search).get('simular') || ''; return ['visitante', 'gratis', 'completo'].includes(v) ? v : ''; } catch (e) { return ''; } };
-  const planosAtivos = () => !!(authCfg().provider || simulado());
+  const simulado = () => { if (authCfg().provider && authCfg().bloqueio) return ''; try { const v = new URLSearchParams(location.search).get('simular') || ''; return ['visitante', 'gratis', 'completo'].includes(v) ? v : ''; } catch (e) { return ''; } };
+  const planosAtivos = () => !!((authCfg().provider && authCfg().bloqueio) || simulado());
   function sessao() {
     const sim = simulado();
     if (sim) return { logado: sim !== 'visitante', plano: sim, email: sim === 'visitante' ? '' : 'aluno@exemplo.com', simulado: true };
@@ -863,11 +863,11 @@
     const np = $('#navPlanos');
     if (np) np.hidden = !planosAtivos() || temCompleto();
     if (!b) return;
-    if (!planosAtivos()) { b.hidden = true; return; }
     const s = sessao();
+    if (!planosAtivos() && !(SB() && s.logado)) { b.hidden = true; return; }
     b.hidden = false;
     b.href = s.logado ? '#/conta' : '#/entrar';
-    b.innerHTML = s.logado ? `${s.plano === 'completo' ? '<span class="chip-plano completo">Completo</span>' : '<span class="chip-plano gratis">Grátis</span>'}<span class="txt-conta">Minha conta</span>` : 'Entrar';
+    b.innerHTML = s.logado ? `${s.admin ? '<span class="chip-plano completo">Admin</span>' : (s.plano === 'completo' ? '<span class="chip-plano completo">Completo</span>' : '<span class="chip-plano gratis">Grátis</span>')}<span class="txt-conta">Minha conta</span>` : 'Entrar';
   }
   // ícones da página de vendas (traço, 24×24)
   const IV = (() => {
@@ -1045,8 +1045,7 @@
       </div>`;
   }
   function paginaEntrar(p) {
-    const criar = p.get('criar') === '1';
-    if (!authCfg().provider) {
+    if (!SB()) {
       return `<section class="bloco"><div class="wrap" style="max-width:560px">
         <span class="colchete">Entrar</span>
         <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">Login em <em class="neon-it">configuração</em></h1>
@@ -1054,19 +1053,24 @@
         <div class="acoes-prompt"><a class="btn vermelho" href="#/academia">Abrir a Academia</a><a class="btn contorno" href="#/projetos">Meus projetos</a></div>
       </div></section>`;
     }
+    const s = sessao();
+    if (s.logado && !s.simulado) { setTimeout(() => { location.hash = p.get('voltar') === 'painel' ? '#/painel' : '#/conta'; }, 0); return ''; }
+    const modo = p.get('modo') === 'senha' ? 'senha' : (p.get('criar') === '1' ? 'criar' : 'entrar');
+    const voltar = p.get('voltar') ? `&voltar=${encodeURIComponent(p.get('voltar'))}` : '';
+    const titulo = { entrar: 'Bem-vindo <em class="neon-it">de volta</em>', criar: 'Crie a sua <em class="neon-it">conta grátis</em>', senha: 'Recupere a sua <em class="neon-it">senha</em>' }[modo];
     return `<section class="bloco"><div class="wrap" style="max-width:520px">
-      <span class="colchete">${criar ? 'Criar conta' : 'Entrar'}</span>
-      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${criar ? 'Crie a sua <em class="neon-it">conta grátis</em>' : 'Bem-vindo <em class="neon-it">de volta</em>'}</h1>
-      <form class="form form-login" id="formLogin" autocomplete="on">
-        <label>E-mail (use o mesmo Gmail que vai informar à equipe)<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
-        <label>Senha<input name="senha" type="password" required minlength="8" autocomplete="${criar ? 'new-password' : 'current-password'}"></label>
-        <button class="btn vermelho grande" type="submit">${criar ? 'Criar conta' : 'Entrar'}</button>
-        <p class="nota" id="loginStatus"></p>
+      <span class="colchete">${{ entrar: 'Entrar', criar: 'Criar conta', senha: 'Esqueci a senha' }[modo]}</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${titulo}</h1>
+      <form class="form form-login" id="formLogin" data-modo="${modo}" autocomplete="on" novalidate>
+        <label>E-mail${modo === 'criar' ? ' <small class="muted">(use o mesmo Gmail que vai informar à equipe)</small>' : ''}<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
+        ${modo !== 'senha' ? `<label>Senha<input name="senha" type="password" required minlength="${modo === 'criar' ? 8 : 6}" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}"></label>` : ''}
+        ${modo === 'criar' ? '<label>Repita a senha<input name="senha2" type="password" required minlength="8" autocomplete="new-password"></label>' : ''}
+        <button class="btn vermelho grande" type="submit">${{ entrar: 'Entrar', criar: 'Criar conta', senha: 'Enviar link de nova senha' }[modo]}</button>
+        <p class="nota" id="loginStatus" role="status"></p>
       </form>
-      <p class="nota">${criar ? 'Já tem conta? <a href="#/entrar" style="color:var(--neon)">Entrar</a>' : 'Ainda não tem conta? <a href="#/entrar?criar=1" style="color:var(--neon)">Criar conta grátis</a> · <a href="#" id="esqueciSenha" style="color:var(--neon)">Esqueci a senha</a>'}</p>
+      <p class="nota">${modo === 'entrar' ? `Ainda não tem conta? <a href="#/entrar?criar=1${voltar}" style="color:var(--neon)">Criar conta grátis</a> · <a href="#/entrar?modo=senha" style="color:var(--neon)">Esqueci a senha</a>` : `Já tem conta? <a href="#/entrar${voltar ? '?' + voltar.slice(1) : ''}" style="color:var(--neon)">Entrar</a>`}</p>
     </div></section>`;
   }
-
   function paginaConta() {
     const s = sessao();
     if (!s.logado) { setTimeout(() => { location.hash = '#/entrar'; }, 0); return ''; }
@@ -1081,11 +1085,11 @@
         <p>Projetos salvos neste navegador: <b>${nProj}</b></p>
         ${s.simulado ? '<p class="nota">Esta é uma simulação de visualização. Nada foi salvo em conta.</p>' : ''}
       </div></div>
-      ${completo ? '' : `<div class="painel" style="margin-top:16px"><header><span class="colchete">Libere o sistema completo</span></header><div class="corpo">
+      ${completo || !planosAtivos() ? '' : `<div class="painel" style="margin-top:16px"><header><span class="colchete">Libere o sistema completo</span></header><div class="corpo">
         <p style="margin-top:0">O acesso completo libera todos os prompts mestres, skills, agentes, kits e o instalador${menorMensal() ? `, a partir de ${brl(menorMensal())}/mês` : ''}. Se você é aluno da Central de Mercado, do TRM Private Club ou da Mentoria, envie o e-mail acima para a equipe e o acesso é liberado.</p>
         <div class="acoes-prompt"><a class="btn vermelho" href="#/planos">Ver planos</a><a class="btn contorno" href="#/planos?ver=alunos">Já sou aluno</a></div>
       </div></div>`}
-      <div class="acoes-prompt" style="margin-top:18px"><a class="btn contorno" href="#/projetos">Meus projetos</a><button class="btn" type="button" data-sair>Sair da conta</button></div>
+      <div class="acoes-prompt" style="margin-top:18px">${s.admin ? '<a class="btn vermelho" href="#/painel">Abrir o painel de acessos</a>' : ''}<a class="btn contorno" href="#/projetos">Meus projetos</a><button class="btn" type="button" data-sair>Sair da conta</button></div>
     </div></section>`;
   }
   async function sair() {
@@ -1095,6 +1099,289 @@
     atualizarConta();
     location.hash = '#/';
     toast('Você saiu da conta.');
+  }
+
+  // ---------------------------------------------------------------- login (Supabase, direto pela API, sem biblioteca)
+  // hub.config.json → auth: { provider: "supabase", url, chave (publishable), bloqueio }
+  // Com bloqueio=false o login e o painel funcionam, mas nada fica bloqueado no site.
+  const SB = () => { const a = authCfg(); const u = urlSegura(a.url); return a.provider === 'supabase' && u && a.chave ? { url: u.replace(/\/+$/, ''), chave: String(a.chave) } : null; };
+  const lerSessao = () => { const x = store.get('ta-sessao', null); return x && x.access_token && x.refresh_token ? x : null; };
+  const gravarSessao = (x) => { if (x) store.set('ta-sessao', x); else { try { localStorage.removeItem('ta-sessao'); } catch (e) { /* sem armazenamento */ } } };
+  const voltaPara = () => location.origin + location.pathname;
+  const ERROS_AUTH = [
+    [/invalid login credentials/i, 'E-mail ou senha incorretos.'],
+    [/email not confirmed/i, 'Confirme o seu e-mail pelo link que enviamos antes de entrar.'],
+    [/already registered|already been registered|user already exists/i, 'Este e-mail já tem conta. Use Entrar ou Esqueci a senha.'],
+    [/rate limit|too many/i, 'Muitas tentativas agora. Espere alguns minutos e tente de novo.'],
+    [/password should be|weak password/i, 'Senha fraca: use pelo menos 8 caracteres, com letras e números.'],
+    [/invalid email|unable to validate email/i, 'E-mail inválido.'],
+    [/signups not allowed|signup is disabled/i, 'Cadastros fechados no momento.'],
+    [/same password|different from the old/i, 'A nova senha precisa ser diferente da anterior.'],
+    [/expired|invalid.*(link|token)/i, 'O link expirou. Peça um novo.'],
+  ];
+  const traduzErro = (m) => { const t = String(m || ''); const a = ERROS_AUTH.find(([r]) => r.test(t)); return a ? a[1] : (t || 'Algo deu errado. Tente de novo.'); };
+  async function sbFetch(caminho, { metodo = 'GET', corpo, token, prefer } = {}) {
+    const sb = SB();
+    if (!sb) throw new Error('Login não configurado.');
+    const h = { apikey: sb.chave };
+    if (token) h.Authorization = 'Bearer ' + token;
+    if (corpo !== undefined) h['Content-Type'] = 'application/json';
+    if (prefer) h.Prefer = prefer;
+    const r = await fetch(sb.url + caminho, { method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo) });
+    const txt = await r.text();
+    let dado = null;
+    try { dado = txt ? JSON.parse(txt) : null; } catch (e) { dado = txt; }
+    if (!r.ok) {
+      const msg = (dado && (dado.msg || dado.error_description || dado.message || dado.error)) || ('Erro ' + r.status);
+      const err = new Error(traduzErro(msg)); err.status = r.status; throw err;
+    }
+    return dado;
+  }
+  const guardarTokens = (d) => {
+    const s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), email: String((d.user || {}).email || '').toLowerCase() };
+    gravarSessao(s); return s;
+  };
+  async function tokenValido() {
+    let s = lerSessao();
+    if (!s) return null;
+    if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
+    try { s = guardarTokens(await sbFetch('/auth/v1/token?grant_type=refresh_token', { metodo: 'POST', corpo: { refresh_token: s.refresh_token } })); return s.access_token; }
+    catch (e) { if (e.status && e.status < 500) gravarSessao(null); return null; }
+  }
+  const rpc = (fn, token) => sbFetch('/rest/v1/rpc/' + fn, { metodo: 'POST', corpo: {}, token });
+  async function carregarSessao() {
+    if (!SB()) { S.sessao = null; return; }
+    const token = await tokenValido();
+    if (!token) { S.sessao = null; return; }
+    try {
+      const [completo, admin] = await Promise.all([rpc('tem_acesso_completo', token), rpc('eh_admin', token)]);
+      S.sessao = { logado: true, email: (lerSessao() || {}).email || '', plano: completo ? 'completo' : 'gratis', admin: !!admin };
+    } catch (e) {
+      if (e.status === 401) { gravarSessao(null); S.sessao = null; } else S.sessao = { logado: true, email: (lerSessao() || {}).email || '', plano: 'gratis', admin: false };
+    }
+  }
+  // links de confirmação e de nova senha voltam com #access_token=... no endereço
+  function lerRetornoDoEmail() {
+    const h = location.hash.replace(/^#/, '');
+    if (!/(^|&)(access_token|error_description)=/.test(h)) return '';
+    const q = new URLSearchParams(h);
+    const base = location.pathname + location.search;
+    if (q.get('error_description')) { history.replaceState(null, '', base + '#/entrar'); setTimeout(() => toast(traduzErro(q.get('error_description'))), 400); return 'erro'; }
+    let email = '';
+    try { email = JSON.parse(atob(q.get('access_token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (e) { /* segue sem e-mail */ }
+    gravarSessao({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: Number(q.get('expires_at')) || Math.floor(Date.now() / 1000) + (Number(q.get('expires_in')) || 3600), email: email.toLowerCase() });
+    const tipo = q.get('type') || 'login';
+    history.replaceState(null, '', base + (tipo === 'recovery' ? '#/nova-senha' : '#/conta'));
+    if (tipo === 'signup') setTimeout(() => toast('E-mail confirmado. Bem-vindo à Central!'), 400);
+    return tipo;
+  }
+  async function entrarConta(email, senha) {
+    guardarTokens(await sbFetch('/auth/v1/token?grant_type=password', { metodo: 'POST', corpo: { email, password: senha } }));
+    await carregarSessao();
+  }
+  async function criarConta(email, senha) {
+    const d = await sbFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(voltaPara()), { metodo: 'POST', corpo: { email, password: senha } });
+    if (d && d.access_token) { guardarTokens(d); await carregarSessao(); return 'logado'; }
+    return 'confirmar';
+  }
+  const pedirNovaSenha = (email) => sbFetch('/auth/v1/recover?redirect_to=' + encodeURIComponent(voltaPara()), { metodo: 'POST', corpo: { email } });
+  async function definirSenha(senha) {
+    const token = await tokenValido();
+    if (!token) throw new Error('O link expirou. Peça um novo em Esqueci a senha.');
+    await sbFetch('/auth/v1/user', { metodo: 'PUT', corpo: { password: senha }, token });
+  }
+  window.TA_AUTH = {
+    sair: async () => { const s = lerSessao(); gravarSessao(null); if (s && SB()) { try { await sbFetch('/auth/v1/logout', { metodo: 'POST', token: s.access_token }); } catch (e) { /* já saiu localmente */ } } },
+  };
+  const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  function ligarEntrar(p) {
+    const f = $('#formLogin');
+    const st = $('#loginStatus');
+    const aviso = (msg, ok) => { if (st) { st.textContent = msg; st.classList.toggle('ok', !!ok); st.classList.toggle('erro', !ok); } };
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = f.email.value.trim().toLowerCase();
+      const modo = f.dataset.modo;
+      const btn = f.querySelector('button[type=submit]');
+      if (!emailOk(email)) { aviso('Confira o e-mail.'); return; }
+      btn.disabled = true;
+      try {
+        if (modo === 'senha') {
+          await pedirNovaSenha(email);
+          aviso(`Se existir conta para ${email}, enviamos um link para criar uma nova senha. Confira também o spam.`, true);
+        } else if (modo === 'criar') {
+          const senha = f.senha.value;
+          if (senha.length < 8) { aviso('Use uma senha com pelo menos 8 caracteres.'); return; }
+          if (senha !== f.senha2.value) { aviso('As duas senhas não são iguais.'); return; }
+          const r = await criarConta(email, senha);
+          if (r === 'logado') { atualizarConta(); location.hash = '#/conta'; return; }
+          f.reset();
+          aviso(`Conta criada. Enviamos um link de confirmação para ${email}: abra o e-mail e clique no link para entrar. Confira também o spam.`, true);
+        } else {
+          await entrarConta(email, f.senha.value);
+          atualizarConta();
+          toast('Você entrou na Central.');
+          location.hash = p.get('voltar') === 'painel' || (S.sessao && S.sessao.admin) ? '#/painel' : '#/conta';
+        }
+      } catch (err) { aviso(err.message); } finally { btn.disabled = false; }
+    });
+  }
+  function paginaNovaSenha() {
+    if (!SB()) return paginaEntrar(new URLSearchParams());
+    return `<section class="bloco"><div class="wrap" style="max-width:520px">
+      <span class="colchete">Nova senha</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">Crie a sua <em class="neon-it">nova senha</em></h1>
+      <form class="form form-login" id="formNovaSenha">
+        <label>Nova senha<input name="senha" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label>Repita a nova senha<input name="senha2" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn vermelho grande" type="submit">Salvar nova senha</button>
+        <p class="nota" id="novaSenhaStatus"></p>
+      </form>
+    </div></section>`;
+  }
+  function ligarNovaSenha() {
+    const f = $('#formNovaSenha');
+    if (!f) return;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('#novaSenhaStatus');
+      if (f.senha.value.length < 8) { st.textContent = 'Use pelo menos 8 caracteres.'; return; }
+      if (f.senha.value !== f.senha2.value) { st.textContent = 'As duas senhas não são iguais.'; return; }
+      try { await definirSenha(f.senha.value); await carregarSessao(); atualizarConta(); toast('Senha atualizada.'); location.hash = '#/conta'; }
+      catch (err) { st.textContent = err.message; }
+    });
+  }
+
+  // ---------------------------------------------------------------- painel de acessos (só admins)
+  const ORIGENS = [['mensal', 'Assinatura mensal'], ['quadrimestral', 'Assinatura 4 meses'], ['anual', 'Assinatura anual'], ['central-de-mercado', 'Central de Mercado'], ['trm-private-club', 'TRM Private Club'], ['mentoria', 'Mentoria'], ['cortesia', 'Cortesia'], ['assinatura', 'Outra assinatura']];
+  const MESES_ORIGEM = { mensal: 1, quadrimestral: 4, anual: 12, mentoria: 12 };
+  const nomeOrigem = (v) => (ORIGENS.find((o) => o[0] === v) || [v, v])[1];
+  const isoLocal = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const hojeIso = () => isoLocal(new Date());
+  const somaMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return isoLocal(d); };
+  const somaDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoLocal(d); };
+  const validadeBR = (iso) => (iso ? fmtData(iso) : 'sem data de fim');
+  const PAINEL = { lista: [], erro: '', editando: '' };
+  function paginaPainel() {
+    const s = sessao();
+    if (!SB()) return '<section class="bloco"><div class="wrap"><p class="muted">O login ainda não está configurado.</p></div></section>';
+    if (!s.logado || s.simulado) { setTimeout(() => { location.hash = '#/entrar?voltar=painel'; }, 0); return ''; }
+    if (!s.admin) return `<section class="bloco"><div class="wrap" style="max-width:640px"><span class="colchete">Painel</span><h1 class="titulo-premium" style="font-size:clamp(34px,5vw,56px);margin:12px 0">Acesso <em class="neon-it">restrito.</em></h1><p class="muted">Esta área é só para os administradores da Central.</p></div></section>`;
+    return `<section class="bloco painel-admin"><div class="wrap">
+      <span class="colchete">Painel de acessos</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,64px);margin:12px 0 6px">Controle <em class="neon-it">dos alunos.</em></h1>
+      <p class="muted" style="max-width:760px">Libere o acesso completo pelo e-mail do aluno. Vale assim que ele entrar na Central com esse mesmo e-mail. Para tirar o acesso, remova ou deixe a data vencer.</p>
+      <div class="painel-stats" id="painelStats"></div>
+      <div class="painel-grid">
+        <form class="painel form form-acesso" id="formAcesso"><div class="corpo">
+          <h2 class="h3" style="margin-top:0" id="formAcessoTitulo">Liberar acesso</h2>
+          <label>E-mails <small class="muted">(um por linha para liberar vários)</small><textarea name="emails" rows="4" required placeholder="aluno@gmail.com"></textarea></label>
+          <label>Origem<select name="origem">${ORIGENS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+          <label>Válido até<input name="valido_ate" type="date"></label>
+          <div class="atalhos-data"><button type="button" class="btn peq" data-meses="1">+1 mês</button><button type="button" class="btn peq" data-meses="4">+4 meses</button><button type="button" class="btn peq" data-meses="12">+12 meses</button><button type="button" class="btn peq" data-meses="0">Sem data de fim</button></div>
+          <label>Observação<input name="observacao" type="text" maxlength="200" placeholder="Ex.: turma de dezembro, pedido 1234"></label>
+          <div class="acoes-prompt"><button class="btn vermelho grande" type="submit">Salvar acesso</button><button class="btn contorno" type="button" data-cancelar-edicao hidden>Cancelar edição</button></div>
+          <p class="nota" id="acessoStatus"></p>
+        </div></form>
+        <div class="painel lista-acessos"><div class="corpo">
+          <div class="lista-topo"><input type="search" id="buscaAcesso" placeholder="Buscar por e-mail, origem ou observação" aria-label="Buscar aluno"><button class="btn peq" type="button" data-exportar-acessos>Exportar CSV</button><button class="btn peq" type="button" data-recarregar-acessos>Atualizar</button></div>
+          <div id="tabelaAcessos"><p class="muted">Carregando…</p></div>
+        </div></div>
+      </div>
+    </div></section>`;
+  }
+  async function carregarAcessos() {
+    const token = await tokenValido();
+    if (!token) { location.hash = '#/entrar?voltar=painel'; return; }
+    try { PAINEL.lista = (await sbFetch('/rest/v1/acessos?select=*&order=atualizado_em.desc', { token })) || []; PAINEL.erro = ''; }
+    catch (e) { PAINEL.erro = e.message; }
+    desenharAcessos();
+  }
+  function desenharAcessos() {
+    const el = $('#tabelaAcessos');
+    if (!el) return;
+    const l = PAINEL.lista;
+    const hoje = hojeIso();
+    const em7 = somaDias(7);
+    const ativos = l.filter((a) => !a.valido_ate || a.valido_ate >= hoje);
+    const st = $('#painelStats');
+    if (st) st.innerHTML = [[l.length, 'liberados no total'], [ativos.length, 'com acesso ativo'], [l.filter((a) => a.valido_ate && a.valido_ate >= hoje && a.valido_ate <= em7).length, 'vencem em 7 dias'], [l.length - ativos.length, 'vencidos']]
+      .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('');
+    if (PAINEL.erro) { el.innerHTML = `<p class="aviso">${esc(PAINEL.erro)}</p>`; return; }
+    const q = norm(($('#buscaAcesso') || {}).value || '');
+    const vis = l.filter((a) => !q || norm(`${a.email} ${nomeOrigem(a.origem)} ${a.observacao || ''}`).includes(q));
+    if (!vis.length) { el.innerHTML = `<p class="muted">${l.length ? 'Nenhum aluno encontrado nessa busca.' : 'Nenhum acesso liberado ainda. Use o formulário ao lado.'}</p>`; return; }
+    el.innerHTML = `<div class="tabela-acessos" role="table">${vis.map((a) => {
+      const ativo = !a.valido_ate || a.valido_ate >= hoje;
+      const vence = ativo && a.valido_ate && a.valido_ate <= em7;
+      return `<div class="linha-acesso" role="row">
+        <div class="la-email"><b class="mono">${esc(a.email)}</b><small>${esc(nomeOrigem(a.origem))}${a.observacao ? ' · ' + esc(a.observacao) : ''}</small></div>
+        <div class="la-validade"><span class="chip-status ${ativo ? (vence ? 'vence' : 'ativo') : 'vencido'}">${ativo ? (vence ? 'Vence logo' : 'Ativo') : 'Vencido'}</span><small>${esc(validadeBR(a.valido_ate))}</small></div>
+        <div class="la-acoes"><button class="btn peq" type="button" data-editar-acesso="${esc(a.email)}">Editar</button><button class="btn peq" type="button" data-remover-acesso="${esc(a.email)}">Remover</button></div>
+      </div>`;
+    }).join('')}</div><p class="nota">${vis.length} de ${l.length} aluno(s).</p>`;
+  }
+  function editarAcesso(email) {
+    const a = PAINEL.lista.find((x) => x.email === email);
+    const f = $('#formAcesso');
+    if (!a || !f) return;
+    PAINEL.editando = email;
+    f.emails.value = a.email; f.emails.readOnly = true;
+    f.origem.value = a.origem; f.valido_ate.value = a.valido_ate || ''; f.observacao.value = a.observacao || '';
+    $('#formAcessoTitulo').textContent = 'Editar acesso';
+    $('[data-cancelar-edicao]').hidden = false;
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function limparFormAcesso() {
+    const f = $('#formAcesso');
+    if (!f) return;
+    PAINEL.editando = '';
+    f.reset(); f.emails.readOnly = false;
+    $('#formAcessoTitulo').textContent = 'Liberar acesso';
+    $('[data-cancelar-edicao]').hidden = true;
+  }
+  function ligarPainel() {
+    const f = $('#formAcesso');
+    if (!f) return;
+    carregarAcessos();
+    f.origem.addEventListener('change', () => { const m = MESES_ORIGEM[f.origem.value]; if (m && !f.valido_ate.value) f.valido_ate.value = somaMeses(m); });
+    $$('[data-meses]').forEach((b) => b.addEventListener('click', () => { const n = Number(b.dataset.meses); f.valido_ate.value = n ? somaMeses(n) : ''; }));
+    const busca = $('#buscaAcesso');
+    if (busca) busca.addEventListener('input', desenharAcessos);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('#acessoStatus');
+      const emails = [...new Set(f.emails.value.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean))];
+      const ruins = emails.filter((x) => !emailOk(x));
+      if (!emails.length || ruins.length) { st.textContent = ruins.length ? `Confira: ${ruins.join(', ')}` : 'Informe pelo menos um e-mail.'; return; }
+      const token = await tokenValido();
+      if (!token) { location.hash = '#/entrar?voltar=painel'; return; }
+      const corpo = emails.map((email) => ({ email, origem: f.origem.value, valido_ate: f.valido_ate.value || null, observacao: f.observacao.value.trim() || null }));
+      const btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        await sbFetch('/rest/v1/acessos?on_conflict=email', { metodo: 'POST', corpo, token, prefer: 'resolution=merge-duplicates,return=minimal' });
+        toast(emails.length === 1 ? 'Acesso salvo.' : `${emails.length} acessos salvos.`);
+        st.textContent = '';
+        limparFormAcesso();
+        await carregarAcessos();
+      } catch (err) { st.textContent = err.message; } finally { btn.disabled = false; }
+    });
+  }
+  async function removerAcesso(email) {
+    if (!confirm(`Remover o acesso completo de ${email}? A pessoa volta para o plano grátis.`)) return;
+    const token = await tokenValido();
+    if (!token) { location.hash = '#/entrar?voltar=painel'; return; }
+    try { await sbFetch('/rest/v1/acessos?email=eq.' + encodeURIComponent(email), { metodo: 'DELETE', token }); toast('Acesso removido.'); if (PAINEL.editando === email) limparFormAcesso(); await carregarAcessos(); }
+    catch (err) { toast(err.message); }
+  }
+  function exportarAcessos() {
+    const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const linhas = [['email', 'origem', 'valido_ate', 'observacao', 'liberado_por', 'atualizado_em']].concat(PAINEL.lista.map((a) => [a.email, nomeOrigem(a.origem), a.valido_ate || '', a.observacao || '', a.liberado_por || '', a.atualizado_em || '']));
+    const blob = new Blob(['﻿' + linhas.map((l) => l.map(cel).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `acessos-central-${hojeIso()}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   // ---------------------------------------------------------------- meus projetos
@@ -1959,6 +2246,10 @@
       html = paginaEntrar(p);
     } else if (caminho === '/conta') {
       html = paginaConta();
+    } else if (caminho === '/painel') {
+      html = paginaPainel(); ativo = 'painel';
+    } else if (caminho === '/nova-senha') {
+      html = paginaNovaSenha();
     } else if (caminho === '/projetos') {
       html = paginaProjetos(p); ativo = 'projetos';
     } else if (caminho.startsWith('/projeto/')) {
@@ -1994,6 +2285,9 @@
   }
 
   function pos(caminho, p) {
+    if (caminho === '/entrar') ligarEntrar(p);
+    if (caminho === '/painel') ligarPainel();
+    if (caminho === '/nova-senha') ligarNovaSenha();
     if (caminho.startsWith('/item/')) {
       const it = S.byId.get(dec(caminho.slice(6)));
       if (it && (it.files || []).length && !bloqueio(it)) abrirArquivo(it, it.files[principal(it)]);
@@ -2123,6 +2417,13 @@
         return;
       }
       if (e.target.closest('[data-sair]')) { sair(); return; }
+      const ea = e.target.closest('[data-editar-acesso]');
+      if (ea) { editarAcesso(ea.dataset.editarAcesso); return; }
+      const ra = e.target.closest('[data-remover-acesso]');
+      if (ra) { removerAcesso(ra.dataset.removerAcesso); return; }
+      if (e.target.closest('[data-exportar-acessos]')) { exportarAcessos(); return; }
+      if (e.target.closest('[data-recarregar-acessos]')) { carregarAcessos(); return; }
+      if (e.target.closest('[data-cancelar-edicao]')) { limparFormAcesso(); return; }
       const rl = e.target.closest('[data-rolar]');
       if (rl) { const alvo = document.getElementById(rl.dataset.rolar); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const ap = e.target.closest('[data-ativar-projeto]');
@@ -2228,6 +2529,8 @@
     if (h.githubRepo) { const rl = $('#repoLink'); rl.hidden = false; rl.href = `https://github.com/${h.githubRepo}`; rl.target = '_blank'; rl.rel = 'noopener'; }
     const yt = (h.cta || {}).youtube;
     if (yt && urlSegura(yt.url)) { const yl = $('#ytLink'); yl.hidden = false; yl.href = yt.url; }
+    lerRetornoDoEmail();
+    if (SB()) { try { await Promise.race([carregarSessao(), new Promise((r) => setTimeout(r, 4000))]); } catch (e) { /* segue sem sessão */ } }
     atualizarFavs();
     atualizarChipProjeto();
     atualizarConta();

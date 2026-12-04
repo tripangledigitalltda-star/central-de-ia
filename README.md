@@ -91,13 +91,13 @@ python3 tools/build.py
 No site, cada componente mostra o comando. O formato:
 
 ```bash
-python3 <(curl -fsSL https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py) --skill copy/copywriting
+python3 <(curl -fsSL https://central.tripangle.com.br/tahub.py) --skill copy/copywriting
 ```
 
 No Windows (PowerShell ou Prompt de Comando), que não tem `<(...)`:
 
 ```
-py -c "import urllib.request as u;exec(u.urlopen('https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py').read())" --skill copy/copywriting
+py -c "import urllib.request as u;exec(u.urlopen('https://central.tripangle.com.br/tahub.py').read())" --skill copy/copywriting
 ```
 
 Rode dentro da pasta do projeto. Na pasta pessoal (`~`) o instalador para e avisa, para não deixar tudo global sem querer.
@@ -105,7 +105,7 @@ Rode dentro da pasta do projeto. Na pasta pessoal (`~`) o instalador para e avis
 Vários de uma vez (é o que o botão **Stack** do site monta):
 
 ```bash
-python3 <(curl -fsSL https://tripangledigitalltda-star.github.io/central-de-ia/tahub.py) --skill copy/copywriting,estrategia/offers --agent conteudo/content-marketer --command copy/hooks-anuncio
+python3 <(curl -fsSL https://central.tripangle.com.br/tahub.py) --skill copy/copywriting,estrategia/offers --agent conteudo/content-marketer --command copy/hooks-anuncio
 ```
 
 Prompts viram comandos e frameworks viram skills: `--prompts estrategia/criar-avatar-completo`, `--framework copy/pas`. Para ver um prompt preenchido no terminal: `--show prompts/estrategia/big-idea --var produto="Curso X"`. Outras opções: `--search`, `--list`, `--info`, `--dry-run`, `--yes`, `--scope local|project|user`, `-d <pasta>`, `--prompt`, `--health-check`, `--analytics`, `--chats`. Sem argumentos abre um menu interativo. A lista completa está em **Como usar** no site.
