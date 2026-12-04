@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/LearnPrompt/awesome-seedance",
+  "title": "Awesome Seedance",
+  "description": "Awesome Seedance: mais de 1.000 casos e 27 modelos de prompt para o Seedance 2.0 e 2.5.",
+  "stars": 2758,
+  "language": "JavaScript",
+  "license": "MIT",
+  "homepage": "https://goodcase.ai/?utm_source=awesome-seedance&utm_medium=github&utm_campaign=repo-home#contrast",
+  "updatedAt": "2026-12-04T02:34:17Z",
+  "tags": [
+    "seedance",
+    "prompts",
+    "vídeo",
+    "agent-skill",
+    "ai-video",
+    "ai-video-generation",
+    "awesome",
+    "awesome-list",
+    "bytedance",
+    "claude-code",
+    "codex",
+    "goodcase",
+    "minimax",
+    "prompt-engineering",
+    "prompt-library",
+    "prompt-templates",
+    "reproducibility",
+    "seedance-2-0",
+    "seedance-2-5",
+    "text-to-video",
+    "video-generation"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "sergebulaev/linkedin-skills",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/sergebulaev/linkedin-skills"
+  },
+  "author": "sergebulaev",
+  "addedAt": "2026-12-04"
+}

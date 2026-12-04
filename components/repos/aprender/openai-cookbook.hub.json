@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "openai/openai-cookbook",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/openai/openai-cookbook"
+  },
+  "author": "openai",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "enescingoz/awesome-n8n-templates",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/enescingoz/awesome-n8n-templates"
+  },
+  "author": "enescingoz",
+  "addedAt": "2026-12-04"
+}

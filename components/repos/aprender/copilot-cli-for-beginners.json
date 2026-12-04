@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/github/copilot-cli-for-beginners",
+  "title": "Copilot CLI para Iniciantes (GitHub)",
+  "description": "Copilot CLI para Iniciantes (GitHub): curso oficial e grátis para usar o agente do Copilot no terminal.",
+  "stars": 2931,
+  "language": "Tape",
+  "license": "MIT",
+  "homepage": "https://gh.io/copilot-cli-course",
+  "updatedAt": "2026-12-02T13:50:39Z",
+  "tags": [
+    "curso",
+    "copilot",
+    "agentes",
+    "ai-ready"
+  ]
+}

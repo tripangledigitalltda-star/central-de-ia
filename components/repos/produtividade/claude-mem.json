@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/thedotmack/claude-mem",
+  "title": "claude-mem",
+  "description": "claude-mem: memória entre sessões do Claude Code, para ele lembrar a marca, a oferta e as decisões.",
+  "stars": 121746,
+  "language": "TypeScript",
+  "license": "Apache-2.0",
+  "homepage": "https://claude-mem.ai",
+  "updatedAt": "2026-12-04T18:40:03Z",
+  "tags": [
+    "memória",
+    "claude-code",
+    "ai",
+    "ai-agents",
+    "ai-memory",
+    "anthropic",
+    "artificial-intelligence",
+    "chromadb",
+    "claude",
+    "claude-agent-sdk",
+    "claude-agents",
+    "claude-code-plugin",
+    "claude-skills",
+    "embeddings",
+    "long-term-memory",
+    "mem0",
+    "memory-engine",
+    "openmemory",
+    "rag",
+    "sqlite",
+    "supermemory"
+  ]
+}

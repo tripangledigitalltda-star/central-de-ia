@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "open-webui/open-webui",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/open-webui/open-webui"
+  },
+  "author": "open-webui",
+  "addedAt": "2026-12-04"
+}

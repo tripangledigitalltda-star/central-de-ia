@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "czlonkowski/n8n-skills",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/czlonkowski/n8n-skills"
+  },
+  "author": "czlonkowski",
+  "addedAt": "2026-12-04"
+}

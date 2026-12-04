@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "thedotmack/claude-mem",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/thedotmack/claude-mem"
+  },
+  "author": "thedotmack",
+  "addedAt": "2026-12-04"
+}

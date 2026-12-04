@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/pbakaus/impeccable",
+  "title": "Impeccable",
+  "description": "Impeccable: vocabulário de design e comandos de crítica que apontam o \"jeito de IA\" antes de publicar uma página.",
+  "stars": 121988,
+  "language": "Rust",
+  "license": "Apache-2.0",
+  "homepage": "https://impeccable.style",
+  "updatedAt": "2026-12-04T18:34:29Z",
+  "tags": [
+    "design",
+    "skill",
+    "revisão",
+    "agent-skills",
+    "ai",
+    "anti-slop",
+    "slop"
+  ]
+}

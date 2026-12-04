@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "ollama/ollama",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/ollama/ollama"
+  },
+  "author": "ollama",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "url": "https://github.com/HKUDS/DeepTutor",
+  "title": "DeepTutor",
+  "description": "DeepTutor: tutor de IA personalizado que ensina a partir dos seus próprios materiais.",
+  "stars": 65597,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "http://arxiv.org/abs/2604.26962",
+  "updatedAt": "2026-12-04T18:15:10Z",
+  "tags": [
+    "estudo",
+    "tutor",
+    "ia",
+    "ai-agents",
+    "ai-tutor",
+    "clawbot",
+    "cli-tool",
+    "deepresearch",
+    "interactive-learning",
+    "learning",
+    "multi-agent-systems",
+    "rag"
+  ]
+}

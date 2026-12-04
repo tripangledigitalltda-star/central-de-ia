@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "lemomo-ai/lemo-opuscar",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/lemomo-ai/lemo-opuscar"
+  },
+  "author": "lemomo-ai",
+  "addedAt": "2026-12-04"
+}

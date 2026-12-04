@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "microsoft/skill-recorder",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/microsoft/skill-recorder"
+  },
+  "author": "microsoft",
+  "addedAt": "2026-12-04"
+}

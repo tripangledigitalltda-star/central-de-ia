@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "Mintplex-Labs/anything-llm",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/Mintplex-Labs/anything-llm"
+  },
+  "author": "Mintplex-Labs",
+  "addedAt": "2026-12-04"
+}

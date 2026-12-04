@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/diwennee/openreply",
+  "title": "OpenReply",
+  "description": "OpenReply: ManyChat de código aberto: comentário com palavra-chave no Instagram dispara a DM pela API oficial da Meta.",
+  "stars": 3690,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://openreply.dev",
+  "updatedAt": "2026-11-26T23:26:05Z",
+  "tags": [
+    "instagram",
+    "dm",
+    "automação",
+    "automation",
+    "comment-to-dm",
+    "manychat"
+  ]
+}

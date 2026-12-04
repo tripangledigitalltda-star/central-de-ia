@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/aaif-goose/goose",
+  "title": "goose",
+  "description": "goose: agente de desktop de código aberto que funciona com qualquer modelo (agora na Agentic AI Foundation).",
+  "stars": 57306,
+  "language": "Rust",
+  "license": "Apache-2.0",
+  "homepage": "https://goose-docs.ai/",
+  "updatedAt": "2026-12-04T18:38:00Z",
+  "tags": [
+    "agente",
+    "desktop",
+    "código aberto",
+    "acp",
+    "ai",
+    "ai-agents",
+    "mcp"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Dá ao Claude acesso aos seus repositórios, issues, pull requests e GitHub Pages. Servidor remoto oficial do GitHub: depois de instalar, rode /mcp para entrar (ou use um token pessoal em variável de ambiente).",
+  "mcpServers": {
+    "github": {
+      "description": "Dá ao Claude acesso aos seus repositórios, issues, pull requests e GitHub Pages. Servidor remoto oficial do GitHub: depois de instalar, rode /mcp para entrar (ou use um token pessoal em variável de ambiente).",
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}

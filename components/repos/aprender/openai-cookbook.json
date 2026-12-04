@@ -1,0 +1,18 @@
+{
+  "url": "https://github.com/openai/openai-cookbook",
+  "title": "OpenAI Cookbook",
+  "description": "OpenAI Cookbook: receitas oficiais de imagem, voz em tempo real, agentes e Codex (nível avançado).",
+  "stars": 77639,
+  "language": "Jupyter Notebook",
+  "license": "MIT",
+  "homepage": "https://cookbook.openai.com",
+  "updatedAt": "2026-12-03T11:42:47Z",
+  "tags": [
+    "openai",
+    "receitas",
+    "avançado",
+    "chatgpt",
+    "gpt-4",
+    "openai-api"
+  ]
+}

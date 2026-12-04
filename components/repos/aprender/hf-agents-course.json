@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/huggingface/agents-course",
+  "title": "Curso de Agentes da Hugging Face",
+  "description": "Curso de Agentes da Hugging Face: grátis, com certificado, em 4 unidades (precisa de Python básico).",
+  "stars": 35862,
+  "language": "MDX",
+  "license": "Apache-2.0",
+  "homepage": null,
+  "updatedAt": "2026-12-01T00:56:11Z",
+  "tags": [
+    "curso",
+    "agentes",
+    "certificado",
+    "agentic-ai",
+    "agents",
+    "course",
+    "huggingface",
+    "langchain",
+    "llamaindex",
+    "smolagents"
+  ]
+}

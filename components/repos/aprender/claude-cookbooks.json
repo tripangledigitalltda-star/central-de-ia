@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/anthropics/claude-cookbooks",
+  "title": "Claude Cookbooks",
+  "description": "Claude Cookbooks: receitas oficiais da Anthropic para ferramentas, skills, multimodal e agentes (nível avançado, para quem programa).",
+  "stars": 55658,
+  "language": "Jupyter Notebook",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-11-20T22:16:45Z",
+  "tags": [
+    "claude",
+    "receitas",
+    "avançado"
+  ]
+}

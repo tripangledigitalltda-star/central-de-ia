@@ -1,0 +1,11 @@
+{
+  "url": "https://agentskills.io",
+  "title": "Agent Skills (padrão aberto)",
+  "description": "Explica o padrão SKILL.md: a mesma skill funciona no Claude, Codex, Copilot, Cursor e outros agentes.",
+  "tags": [
+    "skills",
+    "padrão",
+    "agentes"
+  ],
+  "pricing": "grátis"
+}

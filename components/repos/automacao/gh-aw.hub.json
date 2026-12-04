@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "github/gh-aw",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/github/gh-aw"
+  },
+  "author": "github",
+  "addedAt": "2026-12-04"
+}

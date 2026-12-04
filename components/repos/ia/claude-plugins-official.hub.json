@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "anthropics/claude-plugins-official",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "author": "anthropics",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "n8n-io/self-hosted-ai-starter-kit",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/n8n-io/self-hosted-ai-starter-kit"
+  },
+  "author": "n8n-io",
+  "addedAt": "2026-12-04"
+}

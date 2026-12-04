@@ -1,0 +1,11 @@
+{
+  "url": "https://learn.github.com/skills",
+  "title": "GitHub Skills",
+  "description": "Exercícios grátis dentro do seu próprio repositório: introdução ao GitHub, GitHub Pages, Copilot, agente do Copilot sem ambiente de código e MCP.",
+  "tags": [
+    "curso",
+    "github",
+    "copilot"
+  ],
+  "pricing": "grátis"
+}

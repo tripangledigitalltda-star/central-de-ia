@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "lmstudio-ai/lms",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/lmstudio-ai/lms"
+  },
+  "author": "lmstudio-ai",
+  "addedAt": "2026-12-04"
+}

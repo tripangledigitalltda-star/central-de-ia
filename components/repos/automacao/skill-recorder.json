@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/microsoft/skill-recorder",
+  "title": "Skill Recorder (Microsoft)",
+  "description": "Skill Recorder (Microsoft): grava a tela enquanto você faz uma tarefa e transforma em skill reutilizável pelo agente.",
+  "stars": 5973,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-11-25T11:44:37Z",
+  "tags": [
+    "skills",
+    "sop",
+    "automação",
+    "agent-skills",
+    "ai-agents",
+    "automation",
+    "copilot",
+    "copilot-cli",
+    "copilot-cowork",
+    "copilot-studio",
+    "electron",
+    "microsoft-scout",
+    "screen-recording"
+  ]
+}

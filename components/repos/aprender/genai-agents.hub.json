@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "NirDiamant/GenAI_Agents",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/NirDiamant/GenAI_Agents"
+  },
+  "author": "NirDiamant",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,249 @@
+{
+  "atualizadoEm": "2026-12-04",
+  "intro": "Do zero ao avançado: 12 módulos com os melhores materiais grátis (com português primeiro), uma prática de marketing em cada um e os prompts da Central para aplicar no seu negócio.",
+  "modulos": [
+    {
+      "id": "o-que-e-ia",
+      "titulo": "O que é IA e um modelo de linguagem",
+      "nivel": "iniciante",
+      "tempo": "2 h",
+      "objetivo": "Entender o que um modelo de linguagem faz, por que ele inventa coisas às vezes e onde ele é forte ou fraco no marketing.",
+      "aprenda": [
+        "sites/aprender/microsoft-learn-ia-generativa",
+        "sites/aprender/openai-academy",
+        "repos/aprender/generative-ai-for-beginners",
+        "sites/aprender/anthropic-academy",
+        "sites/aprender/ia-para-todos-coursera",
+        "sites/aprender/elements-of-ai"
+      ],
+      "pratica": "Pergunte a três IAs sobre o seu nicho, anote o que cada uma errou ou inventou e escreva em 5 linhas o que a IA sabe e não sabe sobre o seu público.",
+      "use": [
+        "frameworks/ia/qual-ia-usar-para-cada-tarefa"
+      ]
+    },
+    {
+      "id": "prompts",
+      "titulo": "Prompts do básico ao avançado",
+      "nivel": "iniciante",
+      "tempo": "3 h",
+      "objetivo": "Escrever pedidos com papel, contexto, tarefa, formato, exemplos e checagem, para a IA acertar de primeira e gastar menos créditos.",
+      "aprenda": [
+        "sites/aprender/livro-de-prompts-prompts-chat",
+        "sites/aprender/prompting-guide-pt",
+        "repos/aprender/prompt-eng-interactive-tutorial",
+        "repos/aprender/prompt-engineering-guide"
+      ],
+      "pratica": "Transforme \"faça 10 hooks para o meu produto\" num pedido completo com o ciclo CRIA e compare as duas respostas lado a lado.",
+      "use": [
+        "frameworks/ia/delegar-tarefa-para-ia",
+        "prompts/ia/arquiteto-de-prompts"
+      ]
+    },
+    {
+      "id": "qual-modelo",
+      "titulo": "Qual IA usar para cada tarefa",
+      "nivel": "iniciante",
+      "tempo": "1 h",
+      "objetivo": "Saber quando usar Claude, ChatGPT, Gemini, Copilot ou um modelo aberto, e montar a sua stack sem pagar o que não usa.",
+      "aprenda": [
+        "frameworks/ia/qual-ia-usar-para-cada-tarefa",
+        "sites/aprender/openai-academy",
+        "sites/aprender/anthropic-academy",
+        "sites/ia/google-ai-studio"
+      ],
+      "pratica": "Dê o mesmo briefing de anúncio para três assistentes e dê nota de 0 a 5 para o tom em português, a precisão e o custo.",
+      "use": [
+        "prompts/ia/diagnostico-de-stack-de-ia"
+      ]
+    },
+    {
+      "id": "recursos-do-chat",
+      "titulo": "Recursos do chat que pouca gente usa",
+      "nivel": "iniciante",
+      "tempo": "2 h",
+      "objetivo": "Usar projetos, memória, busca, pesquisa profunda, artifacts, voz e conectores para trabalhar com contexto e sem repetir explicações.",
+      "aprenda": [
+        "frameworks/ia/recursos-do-chat-que-pouca-gente-usa",
+        "sites/aprender/anthropic-academy",
+        "sites/pesquisa/gemini-notebook"
+      ],
+      "pratica": "Crie um Projeto da oferta com o bloco de contexto, rode uma pesquisa profunda sobre três concorrentes e gere uma calculadora ou um quiz como artifact.",
+      "use": [
+        "prompts/estrategia/contexto-da-oferta"
+      ]
+    },
+    {
+      "id": "imagem-video-voz",
+      "titulo": "Imagem, vídeo e voz com IA",
+      "nivel": "intermediário",
+      "tempo": "3 h",
+      "objetivo": "Gerar estáticos, vídeos e locuções para anúncios e conteúdo, escolhendo o modelo certo para cada cena.",
+      "aprenda": [
+        "prompts/criativos/matriz-de-modelos-de-video-ia",
+        "repos/aprender/gemini-cookbook",
+        "sites/video-ia/google-flow",
+        "sites/ia/google-ai-studio",
+        "repos/video-ia/awesome-seedance",
+        "repos/audio-voz/voicestudio"
+      ],
+      "pratica": "Para a mesma persona, gere 5 estáticos, um vídeo de 8 segundos e uma locução, e monte um criativo completo.",
+      "use": [
+        "prompts/criativos/ugc-e-avatar-com-ia",
+        "prompts/criativos/prompts-de-imagem-para-anuncio",
+        "prompts/criativos/edicao-de-video-com-ia"
+      ],
+      "jornada": "criativos-e-video-ia"
+    },
+    {
+      "id": "agentes",
+      "titulo": "Agentes que usam o navegador e o computador",
+      "nivel": "intermediário",
+      "tempo": "3 h",
+      "objetivo": "Entender o que é um agente, delegar tarefas de várias etapas e supervisionar o que ele faz na web e no computador.",
+      "aprenda": [
+        "repos/aprender/ai-agents-for-beginners",
+        "sites/aprender/anthropic-academy",
+        "sites/aprender/deeplearning-ai-short-courses",
+        "repos/ia/openworker",
+        "repos/automacao/n8n-nod",
+        "repos/automacao/agent-browser"
+      ],
+      "pratica": "Com supervisão, peça a um agente que colete 20 anúncios de um tema na Biblioteca de Anúncios e organize numa planilha.",
+      "use": [
+        "prompts/pesquisa/radar-de-ofertas",
+        "frameworks/ia/equipe-de-agentes-por-funcao"
+      ]
+    },
+    {
+      "id": "agentes-de-terminal",
+      "titulo": "Claude Code, Codex, Copilot e Antigravity para quem não programa",
+      "nivel": "intermediário",
+      "tempo": "3 h",
+      "objetivo": "Usar os agentes que trabalham numa pasta do seu computador para escrever, organizar arquivos, editar vídeo e montar páginas.",
+      "aprenda": [
+        "frameworks/ia/agentes-de-terminal-comparados",
+        "sites/aprender/anthropic-academy",
+        "repos/aprender/copilot-app-for-beginners",
+        "repos/aprender/copilot-cli-for-beginners",
+        "sites/aprender/github-skills",
+        "repos/ia/openai-codex",
+        "repos/ia/antigravity-cli"
+      ],
+      "pratica": "Crie uma pasta de projeto com CLAUDE.md e um comando que transforma a transcrição de uma live em 10 posts.",
+      "use": [
+        "prompts/ia/equipe-de-agentes-no-claude-code"
+      ],
+      "jornada": "claude-code-para-marketing"
+    },
+    {
+      "id": "mcp-e-skills",
+      "titulo": "MCP, skills e plugins",
+      "nivel": "intermediário",
+      "tempo": "3 h",
+      "objetivo": "Conectar a IA às suas ferramentas (analytics, anúncios, planilhas) e instalar habilidades prontas em qualquer agente.",
+      "aprenda": [
+        "frameworks/ia/skills-e-plugins-em-qualquer-agente",
+        "repos/aprender/mcp-for-beginners",
+        "sites/automacao/github-mcp-registry",
+        "repos/ia/claude-plugins-official",
+        "repos/ia/vercel-skills",
+        "sites/ia/agent-skills-padrao",
+        "repos/aprender/awesome-mcp-servers"
+      ],
+      "pratica": "Conecte o MCP do Google Analytics para gerar um relatório semanal e crie uma skill com a voz da sua marca.",
+      "use": [
+        "mcps/analytics/google-analytics-oficial",
+        "skills/ia/central-trip-angle"
+      ]
+    },
+    {
+      "id": "automacao",
+      "titulo": "Automação com n8n e Make",
+      "nivel": "intermediário",
+      "tempo": "4 h",
+      "objetivo": "Montar fluxos que rodam sozinhos: captura, qualificação com IA, follow-up e relatórios.",
+      "aprenda": [
+        "sites/aprender/n8n-courses",
+        "repos/automacao/n8n-self-hosted-ai-starter-kit",
+        "repos/automacao/awesome-n8n-templates",
+        "repos/automacao/n8n-skills",
+        "mcps/automacao/n8n-mcp",
+        "sites/automacao/make"
+      ],
+      "pratica": "Monte o fluxo: formulário de lead, IA qualifica, e-mail ou WhatsApp de follow-up e registro na planilha.",
+      "use": [
+        "frameworks/produtividade/sop-com-ia",
+        "prompts/email-whatsapp/agente-de-vendas-no-whatsapp"
+      ]
+    },
+    {
+      "id": "apps-com-ia",
+      "titulo": "Criar apps e páginas com IA",
+      "nivel": "intermediário",
+      "tempo": "4 h",
+      "objetivo": "Sair da ideia para um app, quiz, calculadora ou área de membros publicada, usando construtores com IA.",
+      "aprenda": [
+        "sites/aprender/github-skills",
+        "sites/aprender/deeplearning-ai-short-courses",
+        "sites/funil/lovable",
+        "sites/dev/bolt-new",
+        "sites/dev/v0"
+      ],
+      "pratica": "Construa e publique uma calculadora ou um quiz de captura para a sua oferta.",
+      "use": [
+        "prompts/produto/web-app-do-zero",
+        "prompts/produto/construcao-por-etapas-com-ia"
+      ],
+      "jornada": "apps-e-saas"
+    },
+    {
+      "id": "ia-local",
+      "titulo": "Modelos locais e privados",
+      "nivel": "avançado",
+      "tempo": "2 h",
+      "objetivo": "Rodar IA no seu computador, sem custo por uso e sem enviar dados para fora, e saber quando isso vale a pena.",
+      "aprenda": [
+        "repos/ia/ollama",
+        "repos/ia/open-webui",
+        "repos/ia/anything-llm",
+        "repos/ia/jan",
+        "repos/ia/lm-studio-cli",
+        "repos/aprender/ai-agents-for-beginners"
+      ],
+      "pratica": "Resuma 50 mensagens de suporte ou de leads com um modelo rodando offline no seu computador.",
+      "use": [
+        "frameworks/ia/agentes-de-terminal-comparados"
+      ]
+    },
+    {
+      "id": "projeto-final",
+      "titulo": "Projeto final: uma semana de lançamento com IA",
+      "nivel": "avançado",
+      "tempo": "6 h",
+      "objetivo": "Juntar tudo numa semana de trabalho real: pesquisa, copy, criativos, funil e relatório automático.",
+      "aprenda": [
+        "sites/aprender/anthropic-academy",
+        "sites/aprender/openai-academy",
+        "frameworks/produtividade/sprint-semanal-de-operacao"
+      ],
+      "pratica": "Rode um sprint de uma semana com as jornadas da Central: pesquisa, copy, criativos, funil e um relatório automático na sexta.",
+      "use": [
+        "prompts/ia/plano-de-estudos-de-ia",
+        "frameworks/produtividade/ice-de-prioridades"
+      ],
+      "jornada": "direct-response"
+    }
+  ],
+  "avancado": {
+    "titulo": "Trilha avançada (opcional, para quem programa)",
+    "itens": [
+      "repos/aprender/claude-cookbooks",
+      "repos/aprender/openai-cookbook",
+      "repos/aprender/hf-agents-course",
+      "sites/aprender/hugging-face-learn",
+      "repos/aprender/llm-course",
+      "repos/aprender/genai-agents",
+      "repos/aprender/deeptutor"
+    ]
+  }
+}

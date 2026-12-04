@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "msitarzewski/agency-agents",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/msitarzewski/agency-agents"
+  },
+  "author": "msitarzewski",
+  "addedAt": "2026-12-04"
+}

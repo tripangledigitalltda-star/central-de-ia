@@ -39,9 +39,10 @@ Os 33 módulos (partes de missão feitas sozinhas) seguem o mesmo esqueleto. `py
 
 ## Recursos do site
 
+- **Academia de IA** (`#/academia`, dados em `academia.json`): trilha do zero ao avançado em 12 módulos, com cursos grátis (português primeiro), prática de marketing, os prompts da Central para aplicar, progresso salvo no navegador e um prompt que monta o plano de estudos personalizado.
 - **Em alta** (`#/em-alta`, dados em `trends.json`): as tendências do mercado digital com fontes datadas e os itens da Central para cada uma. Também aparece na página inicial.
 - **Filtro de preço** em Ferramentas & Sites (grátis, tem plano grátis, pago), com selo "Grátis" nos cards.
-- **Comece aqui: jornadas por objetivo** (`#/jornadas`, dados em `journeys.json`): 11 jornadas com a sequência certa de passos. Cada passo traz o prompt principal, o apoio (frameworks, skills, MCPs, repositórios e ferramentas), a entrega e o que levar ao passo seguinte. Progresso salvo no navegador e botão para pôr a jornada inteira na stack.
+- **Comece aqui: jornadas por objetivo** (`#/jornadas`, dados em `journeys.json`): 12 jornadas com a sequência certa de passos. Cada passo traz o prompt principal, o apoio (frameworks, skills, MCPs, repositórios e ferramentas), a entrega e o que levar ao passo seguinte. Progresso salvo no navegador e botão para pôr a jornada inteira na stack.
 - **Central de repositórios de IA**: cerca de 360 repositórios do GitHub (vídeo, áudio e voz, lip sync e avatares, MCPs) com ficha técnica completa (função, melhor uso, roda no Mac, hardware, licenças, uso comercial, status) e filtros por subcategoria, Mac e uso comercial, mais as ferramentas comerciais equivalentes. Atualize com `python3 tools/importar_catalogo_repos.py <pasta-dados>`.
 - **Montador de prompt mestre** (`#/montador`): o membro preenche missão, insumos e etapas e o prompt sai no padrão da Central, com o guia "como formular prompts" ao lado. Copia ou baixa o `.md`.
 - **Favoritos** (`#/favoritos`): estrela em qualquer item, lista própria e botão para pôr tudo na stack.

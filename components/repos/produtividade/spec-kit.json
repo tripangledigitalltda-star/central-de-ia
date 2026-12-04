@@ -1,7 +1,7 @@
 {
   "url": "https://github.com/github/spec-kit",
   "title": "Spec Kit (GitHub)",
-  "description": "Spec Kit (GitHub): desenvolvimento guiado por especificação. Comandos /speckit-constitution, /speckit-specify, /speckit-plan e /speckit-tasks transformam uma ideia em plano e lista de tarefas para o agente. No marketing: \"constituição\" da marca, especificação de lançamento e tarefas.",
+  "description": "Spec Kit (GitHub): desenvolvimento guiado por especificação, já na versão 1.x com integração ao Copilot, Codex e Claude Code. Os comandos /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks e /speckit-implement transformam uma ideia em plano e lista de tarefas para o agente. No marketing: \"constituição\" da marca, especificação de lançamento e tarefas.",
   "stars": 153786,
   "language": "Python",
   "license": "MIT",

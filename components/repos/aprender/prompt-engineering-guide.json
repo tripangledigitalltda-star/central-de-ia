@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+  "title": "Prompt Engineering Guide",
+  "description": "Prompt Engineering Guide: o guia mais completo de técnicas de prompt e engenharia de contexto, com parte das páginas em português (promptingguide.ai/pt).",
+  "stars": 80567,
+  "language": "MDX",
+  "license": "MIT",
+  "homepage": "https://www.promptingguide.ai/",
+  "updatedAt": "2026-03-11T20:09:13Z",
+  "tags": [
+    "prompts",
+    "guia",
+    "técnicas",
+    "agent",
+    "agents",
+    "ai-agents",
+    "chatgpt",
+    "deep-learning",
+    "generative-ai",
+    "language-model",
+    "llms",
+    "openai",
+    "prompt-engineering",
+    "rag"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/boringmarketer/boring-marketing-skills",
+  "title": "Boring Marketing Skills",
+  "description": "Boring Marketing Skills: 32 skills que cobrem pesquisa, posicionamento, copy, páginas, SEO, busca por IA, anúncios e e-mail.",
+  "stars": 967,
+  "language": "Python",
+  "license": "MIT",
+  "homepage": "https://boringmarketing.com",
+  "updatedAt": "2026-11-17T22:53:58Z",
+  "tags": [
+    "marketing",
+    "copy",
+    "skills",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "copywriting",
+    "local-seo",
+    "seo"
+  ]
+}

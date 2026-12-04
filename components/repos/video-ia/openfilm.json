@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/openfilm/openfilm",
+  "title": "OpenFilm",
+  "description": "OpenFilm: transforma o agente de código em editor de vídeo com linha do tempo ao vivo; README em português.",
+  "stars": 10318,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://openfilm.dev",
+  "updatedAt": "2026-12-04T10:18:57Z",
+  "tags": [
+    "vídeo",
+    "edição",
+    "agentes",
+    "ai-video",
+    "claude-code",
+    "codex",
+    "coding-agents",
+    "html",
+    "motion-graphics",
+    "video-agent",
+    "video-editor"
+  ]
+}

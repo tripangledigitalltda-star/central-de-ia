@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/microsoft/ai-agents-for-beginners",
+  "title": "Agentes de IA para Iniciantes (Microsoft)",
+  "description": "Agentes de IA para Iniciantes (Microsoft): 18 aulas com vídeo e tradução para o português sobre agentes, ferramentas, memória, navegador e agentes locais.",
+  "stars": 81744,
+  "language": "Jupyter Notebook",
+  "license": "MIT",
+  "homepage": "https://aka.ms/ai-agents-beginners",
+  "updatedAt": "2026-12-03T17:30:11Z",
+  "tags": [
+    "curso",
+    "português",
+    "agentes",
+    "agentic-ai",
+    "agentic-framework",
+    "agentic-rag",
+    "ai-agents",
+    "ai-agents-framework",
+    "autogen",
+    "foundry",
+    "foundry-local",
+    "generative-ai",
+    "microsoft-foundry",
+    "semantic-kernel"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "bradautomates/claude-video",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/bradautomates/claude-video"
+  },
+  "author": "bradautomates",
+  "addedAt": "2026-12-04"
+}

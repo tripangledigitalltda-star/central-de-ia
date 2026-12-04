@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "pbakaus/impeccable",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/pbakaus/impeccable"
+  },
+  "author": "pbakaus",
+  "addedAt": "2026-12-04"
+}

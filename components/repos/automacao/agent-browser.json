@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/vercel-labs/agent-browser",
+  "title": "Agent Browser (Vercel)",
+  "description": "Agent Browser (Vercel): ferramenta para o agente navegar, preencher formulários, coletar dados e testar páginas.",
+  "stars": 55498,
+  "language": "Rust",
+  "license": "Apache-2.0",
+  "homepage": "https://agent-browser.dev",
+  "updatedAt": "2026-12-04T06:12:29Z",
+  "tags": [
+    "navegador",
+    "automação",
+    "agentes"
+  ]
+}

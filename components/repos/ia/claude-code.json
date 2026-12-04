@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/anthropics/claude-code",
+  "title": "Claude Code",
+  "description": "Claude Code: o agente da Anthropic no terminal, no app e no celular, com marketplace de plugins, skills, tarefas agendadas e controle remoto.",
+  "stars": 158098,
+  "language": "TypeScript",
+  "license": null,
+  "homepage": "https://code.claude.com/docs/en/overview",
+  "updatedAt": "2026-12-04T16:31:06Z",
+  "tags": [
+    "claude-code",
+    "agente",
+    "anthropic"
+  ]
+}

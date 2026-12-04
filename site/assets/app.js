@@ -791,6 +791,50 @@
   }
 
   // ---------------------------------------------------------------- páginas
+  // ---------------------------------------------------------------- academia de IA
+  const academia = () => (S.cat && S.cat.academia) || { modulos: [] };
+  const linhaItem = (it) => `<a class="item-aprenda" href="${urlItem(it)}">${selo(it.type === 'sites' && it.category === 'aprender' ? 'Curso' : tipo(it.type).singular, 'cinza')}<span><b>${esc(it.title)}</b><small>${esc(it.description || '')}</small></span><span class="abrir">Abrir →</span></a>`;
+  function paginaAcademia() {
+    const a = academia();
+    const mods = a.modulos || [];
+    const feitos = progresso('academia', mods.length);
+    const pct = Math.round((feitos.length / Math.max(mods.length, 1)) * 100);
+    const plano = S.byId.get('prompts/ia/plano-de-estudos-de-ia');
+    const avancado = ((a.avancado || {}).itens || []).map((id) => S.byId.get(id)).filter(Boolean);
+    return `<section class="hero" style="padding-bottom:16px">${TRI}<div class="wrap">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="colchete">Academia de IA</span>${selo('Grátis · do zero ao avançado', 'cheio brilho')}</div>
+        <h1 class="titulo" style="font-size:clamp(38px,6vw,72px);margin:12px 0 12px">Aprenda a usar <em>o melhor da IA</em></h1>
+        <p class="lead">${esc(a.intro || '')}</p>
+        <div class="barra-progresso" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+        <p class="nota">${feitos.length} de ${mods.length} módulos concluídos · salvo neste navegador${a.atualizadoEm ? ` · materiais conferidos em ${fmtData(a.atualizadoEm)}` : ''}</p>
+        <div class="acoes-prompt">${plano ? `<a class="btn vermelho" href="${urlItem(plano)}">Montar meu plano de estudos</a>` : ''}
+          ${feitos.length ? '<button class="btn fantasma" data-jornada-reset="academia">Recomeçar</button>' : ''}</div>
+        <div class="chips-cat quebra" style="display:flex;flex-wrap:wrap;margin-top:16px">${mods.map((m, i) => `<a href="#" data-ancora="m-${esc(m.id)}">${String(i + 1).padStart(2, '0')} · ${esc(m.titulo)}</a>`).join('')}</div>
+      </div></section>
+      <div class="wrap jornada" style="position:relative;z-index:1">
+      ${mods.map((m, i) => {
+        const ok = feitos.includes(i);
+        const aprenda = (m.aprenda || []).map((id) => S.byId.get(id)).filter(Boolean);
+        const use = (m.use || []).map((id) => S.byId.get(id)).filter(Boolean);
+        const jor = m.jornada ? jornadas().find((j) => j.id === m.jornada) : null;
+        return `<article class="passo ${ok ? 'feito' : ''}" id="m-${esc(m.id)}">
+          <div class="num">${String(i + 1).padStart(2, '0')}</div>
+          <div class="conteudo-passo">
+            <div class="passo-topo"><h2 class="h3">${esc(m.titulo)}</h2>
+              <label class="check"><input type="checkbox" data-passo="${i}" data-jornada="academia" ${ok ? 'checked' : ''}> Concluído</label></div>
+            <p class="muted" style="margin:4px 0 6px">${esc(m.objetivo || '')}</p>
+            <p class="nota" style="margin:0 0 12px">${selo(m.nivel || '', 'cinza')} ${m.tempo ? `<span class="mono muted">${esc(m.tempo)}</span>` : ''}</p>
+            ${aprenda.length ? `<div class="lista-aprenda"><span class="rotulo">Aprenda</span>${aprenda.map(linhaItem).join('')}</div>` : ''}
+            ${m.pratica ? `<dl class="meta" style="margin-top:12px"><dt>Pratique</dt><dd>${esc(m.pratica)}</dd></dl>` : ''}
+            ${use.length || jor ? `<div class="apoio"><span class="rotulo">Use na Central</span>${use.map((u) => `<a class="tag-x" href="${urlItem(u)}">${esc(tipo(u.type).singular)} · ${esc(u.title)}</a>`).join('')}${jor ? `<a class="tag-x" href="#/jornada/${esc(jor.id)}">Jornada · ${esc(jor.titulo)}</a>` : ''}</div>` : ''}
+          </div>
+        </article>`;
+      }).join('')}
+      ${avancado.length ? `<section class="tendencia"><div class="cab"><div><span class="colchete">Depois dos 12 módulos</span><h2 class="h2">${esc((a.avancado || {}).titulo || 'Trilha avançada')}</h2></div></div>
+        <div class="grid">${avancado.map(card).join('')}</div></section>` : ''}
+      </div>${ctaBloco('Quer aprender <em>com a Trip Angle</em>?')}`;
+  }
+
   // ---------------------------------------------------------------- em alta
   const emAlta = () => (S.cat && S.cat.emAlta && S.cat.emAlta.tendencias) || [];
   function tendenciaCard(t) {
@@ -866,6 +910,15 @@
         ${blocoCmd(`${pyCmd()} --search "meta ads"`)}
       </div>
     </div></section>
+
+    ${(academia().modulos || []).length ? `<section class="bloco"><div class="wrap">
+      <div class="cab"><div><span class="colchete">Academia de IA</span><h2 class="h2">Aprenda a usar <em>o melhor da IA</em></h2>
+        <p>${academia().modulos.length} módulos do zero ao avançado, com cursos grátis (português primeiro), prática de marketing e os prompts da Central para aplicar.</p></div>
+        <a class="btn vermelho" href="#/academia">Abrir a Academia</a></div>
+      <div class="grid kits">${academia().modulos.slice(0, 6).map((m, i) => `<a class="kit jornada-card" href="#/academia?m=${encodeURIComponent(m.id)}">
+          <div style="display:flex;gap:8px;align-items:center">${selo('Módulo ' + String(i + 1).padStart(2, '0'), 'cheio')}<span class="mono muted" style="font-size:12px">${esc(m.nivel || '')} · ${esc(m.tempo || '')}</span></div>
+          <h3 class="h3">${esc(m.titulo)}</h3><p>${esc(m.objetivo || '')}</p></a>`).join('')}</div>
+    </div></section>` : ''}
 
     ${emAlta().length ? `<section class="bloco"><div class="wrap">
       <div class="cab"><div><span class="colchete">Em alta agora</span><h2 class="h2">O que o mercado <em>está buscando</em></h2>
@@ -1402,6 +1455,8 @@
       html = paginaDocs(); ativo = 'como-usar';
     } else if (caminho === '/em-alta') {
       html = paginaEmAlta(); ativo = 'em-alta';
+    } else if (caminho === '/academia') {
+      html = paginaAcademia(); ativo = 'academia';
     } else if (caminho === '/stack') {
       // link de stack de outra pessoa: pergunta antes de mexer na stack de quem abriu
       const novos = (p.get('ids') || '').split(',').filter((id) => S.byId.has(id) && !S.stack.includes(id));
@@ -1485,6 +1540,9 @@
     const mb = $('#maisBtn');
     if (mb) mb.addEventListener('click', () => { S.limite += 60; rota({ manter: '.filtros' }); });
     $$('[data-ancora]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const el = document.getElementById(a.dataset.ancora); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    if (caminho === '/academia' && p.get('m')) {
+      setTimeout(() => { const el = document.getElementById('m-' + p.get('m')); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+    }
     if (caminho === '/em-alta' && p.get('t')) {
       setTimeout(() => { const el = document.getElementById('t-' + p.get('t')); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
     }

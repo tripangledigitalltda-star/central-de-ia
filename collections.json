@@ -1,5 +1,20 @@
 [
   {
+    "id": "academia-de-ia",
+    "title": "Academia de IA: guias e plano de estudos",
+    "description": "Os guias da Academia (qual IA usar, recursos do chat, agentes de terminal, skills e plugins), o plano de estudos personalizado e os frameworks para delegar tarefas à IA.",
+    "items": [
+      "prompts/ia/plano-de-estudos-de-ia",
+      "frameworks/ia/qual-ia-usar-para-cada-tarefa",
+      "frameworks/ia/recursos-do-chat-que-pouca-gente-usa",
+      "frameworks/ia/agentes-de-terminal-comparados",
+      "frameworks/ia/skills-e-plugins-em-qualquer-agente",
+      "frameworks/ia/delegar-tarefa-para-ia",
+      "frameworks/produtividade/sop-com-ia",
+      "prompts/ia/arquiteto-de-prompts"
+    ]
+  },
+  {
     "id": "espionagem-completa",
     "title": "Mineração e raio-x de concorrentes",
     "description": "Da Biblioteca de Anúncios até o checkout do concorrente: minerar ofertas escaladas com critério, desmontar funil, criativos e VSL e sair com hipóteses de teste.",

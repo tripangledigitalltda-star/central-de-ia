@@ -1,0 +1,11 @@
+{
+  "url": "https://openai.com/pt-BR/academy/",
+  "title": "OpenAI Academy",
+  "description": "Trilhas grátis da OpenAI (fundamentos, IA aplicada, agentes e fluxos, Codex) com guias em português; pede login no ChatGPT.",
+  "tags": [
+    "curso",
+    "chatgpt",
+    "português"
+  ],
+  "pricing": "grátis"
+}

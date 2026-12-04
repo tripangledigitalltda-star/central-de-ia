@@ -1,0 +1,33 @@
+{
+  "url": "https://github.com/JuneYaooo/rea-video",
+  "title": "rea-video",
+  "description": "rea-video: desmonta um vídeo cena a cena (filmado, IA ou código) e entrega um plano para refazer.",
+  "stars": 16206,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://www.reavideo.ai/",
+  "updatedAt": "2026-12-04T11:05:24Z",
+  "tags": [
+    "vídeo",
+    "análise",
+    "anúncios",
+    "agent-skills",
+    "ai-video",
+    "aigc-detection",
+    "claude-code",
+    "codex",
+    "ffmpeg",
+    "prompt-engineering",
+    "remotion",
+    "reverse-engineering",
+    "short-video",
+    "shot-detection",
+    "subtitles",
+    "video-analysis",
+    "video-breakdown",
+    "video-editing",
+    "video-generation",
+    "videomd",
+    "vlm"
+  ]
+}

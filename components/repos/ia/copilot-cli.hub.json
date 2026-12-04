@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "github/copilot-cli",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/github/copilot-cli"
+  },
+  "author": "github",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/vercel-labs/skills",
+  "title": "skills (Vercel)",
+  "description": "skills (Vercel): o comando `npx skills` instala qualquer skill em mais de 40 agentes de uma vez.",
+  "stars": 42342,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://skills.sh",
+  "updatedAt": "2026-12-04T04:58:31Z",
+  "tags": [
+    "skills",
+    "instalação",
+    "agentes"
+  ]
+}

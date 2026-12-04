@@ -1,0 +1,11 @@
+{
+  "url": "https://www.deeplearning.ai/courses/",
+  "title": "DeepLearning.AI: cursos rápidos",
+  "description": "Cursos curtos de 1 a 3 horas: prompts para todos, skills, Claude Code, uso do computador por IA, MCP e criar apps sem código. Vídeos grátis; certificado no plano pago.",
+  "tags": [
+    "curso",
+    "agentes",
+    "claude code"
+  ],
+  "pricing": "freemium: vídeos grátis; certificados e laboratórios no plano Pro"
+}

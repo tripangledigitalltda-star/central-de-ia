@@ -1,0 +1,16 @@
+{
+  "title": "Chrome DevTools MCP (oficial)",
+  "author": "Google Chrome DevTools",
+  "license": "Apache-2.0",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "cro"
+  ],
+  "source": {
+    "kind": "github",
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  }
+}

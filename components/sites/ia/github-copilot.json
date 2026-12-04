@@ -1,0 +1,11 @@
+{
+  "url": "https://github.com/features/copilot",
+  "title": "GitHub Copilot (app, CLI e agente)",
+  "description": "Agente de IA do GitHub: app de desktop amigável (todos os planos), Copilot CLI no terminal e agente na nuvem que recebe tarefas pelo site, celular, Slack ou Teams (planos pagos).",
+  "tags": [
+    "copilot",
+    "agente",
+    "github"
+  ],
+  "pricing": "freemium: plano Free com limites; Pro US$ 10/mês; cobrança por uso desde jun/2026 (confira)"
+}

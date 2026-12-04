@@ -1,0 +1,17 @@
+{
+  "url": "https://github.com/google-gemini/cookbook",
+  "title": "Gemini Cookbook",
+  "description": "Gemini Cookbook: guias oficiais do Google para Nano Banana, Veo, Imagen, voz, pesquisa profunda e prompts.",
+  "stars": 18130,
+  "language": "Jupyter Notebook",
+  "license": "Apache-2.0",
+  "homepage": "https://ai.google.dev/gemini-api/docs",
+  "updatedAt": "2026-12-03T06:02:07Z",
+  "tags": [
+    "gemini",
+    "receitas",
+    "imagem",
+    "vídeo",
+    "gemini-api"
+  ]
+}

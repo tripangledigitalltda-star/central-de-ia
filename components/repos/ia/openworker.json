@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/andrewyng/openworker",
+  "title": "OpenWorker (Andrew Ng)",
+  "description": "OpenWorker (Andrew Ng): \"colega de trabalho\" de IA no desktop para pesquisa, escrita e tarefas, com sua chave ou modelos locais.",
+  "stars": 20320,
+  "language": "Python",
+  "license": "MIT",
+  "homepage": "http://openworker.com",
+  "updatedAt": "2026-12-04T06:07:15Z",
+  "tags": [
+    "agente",
+    "desktop",
+    "produtividade"
+  ]
+}

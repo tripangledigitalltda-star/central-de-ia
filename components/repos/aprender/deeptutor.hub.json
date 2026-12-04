@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "HKUDS/DeepTutor",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/HKUDS/DeepTutor"
+  },
+  "author": "HKUDS",
+  "addedAt": "2026-12-04"
+}

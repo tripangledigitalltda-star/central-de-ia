@@ -30,8 +30,10 @@ Esta pasta inclui componentes de terceiros, redistribuídos conforme as licença
 | mcps/n8n-mcp | czlonkowski | MIT | https://github.com/czlonkowski/n8n-mcp |
 | mcps/notion | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/productivity/notion |
 | mcps/playwright-mcp | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/browser_automation/playwright-mcp |
+| mcps/chrome-devtools | Google Chrome DevTools | Apache-2.0 | https://github.com/ChromeDevTools/chrome-devtools-mcp |
 | mcps/figma-dev-mode | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/devtools/figma-dev-mode |
 | mcps/shadcn | shadcn | MIT | https://ui.shadcn.com/docs/mcp |
+| mcps/github-oficial | GitHub | MIT | https://github.com/github/github-mcp-server |
 | mcps/supabase-oficial | Supabase | Apache-2.0 | https://github.com/supabase/mcp |
 | mcps/markitdown | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/devtools/markitdown |
 | mcps/apify | claude-code-templates (aitmpl.com) | MIT | https://www.aitmpl.com/component/mcps/web-data/apify |

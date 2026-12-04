@@ -6,6 +6,12 @@
     "description": "Templates, skills e materiais oficiais da comunidade Trip Angle."
   },
   {
+    "id": "aprender",
+    "label": "Cursos & Aprendizado",
+    "icon": "✦",
+    "description": "Cursos grátis, guias e trilhas para aprender a usar IA do zero ao avançado."
+  },
+  {
     "id": "estrategia",
     "label": "Estratégia & Ofertas",
     "icon": "◆",

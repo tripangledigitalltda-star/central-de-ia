@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/msitarzewski/agency-agents",
+  "title": "Agency Agents",
+  "description": "Agency Agents: agentes especialistas prontos (conteúdo, comunidade, crescimento, design) para montar uma \"agência\" dentro do Claude Code.",
+  "stars": 173111,
+  "language": "Shell",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-12-03T17:06:38Z",
+  "tags": [
+    "agentes",
+    "claude-code",
+    "agência"
+  ]
+}

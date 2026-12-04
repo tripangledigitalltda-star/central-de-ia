@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "title": "AnythingLLM",
+  "description": "AnythingLLM: app de desktop para conversar com seus documentos usando modelos locais ou por API, sem programar.",
+  "stars": 68913,
+  "language": "JavaScript",
+  "license": "MIT",
+  "homepage": "https://anythingllm.com",
+  "updatedAt": "2026-11-24T21:12:02Z",
+  "tags": [
+    "ia local",
+    "documentos",
+    "desktop",
+    "agent-computer",
+    "agent-harness",
+    "agent-orchestration",
+    "agentic-ai",
+    "agentic-workflow",
+    "ai-agents",
+    "computer-use",
+    "hermes-agent",
+    "llm",
+    "local-ai",
+    "localai",
+    "multimodal",
+    "rag",
+    "self-hosted-ai",
+    "vector-database"
+  ]
+}

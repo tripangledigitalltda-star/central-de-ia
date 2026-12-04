@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "OpenMontageInc/OpenMontage",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/OpenMontageInc/OpenMontage"
+  },
+  "author": "OpenMontageInc",
+  "addedAt": "2026-12-04"
+}

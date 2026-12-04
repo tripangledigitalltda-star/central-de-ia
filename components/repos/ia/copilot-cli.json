@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/github/copilot-cli",
+  "title": "GitHub Copilot CLI",
+  "description": "GitHub Copilot CLI: o agente do Copilot no terminal, incluído até no plano grátis (com limites).",
+  "stars": 11508,
+  "language": "Python",
+  "license": "Other",
+  "homepage": null,
+  "updatedAt": "2026-12-04T17:16:51Z",
+  "tags": [
+    "copilot",
+    "agente",
+    "terminal"
+  ]
+}

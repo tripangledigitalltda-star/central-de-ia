@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/cathrynlavery/diagram-design",
+  "title": "Diagram Design",
+  "description": "Diagram Design: 54 tipos de diagrama editorial em HTML/SVG para aulas, carrosséis e materiais.",
+  "stars": 79110,
+  "language": "HTML",
+  "license": "MIT",
+  "homepage": "https://diagramdesign.dev",
+  "updatedAt": "2026-12-01T23:45:54Z",
+  "tags": [
+    "diagramas",
+    "infográfico",
+    "skill",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "data-visualization",
+    "diagrams",
+    "drawio",
+    "mermaid",
+    "svg"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://huggingface.co/learn",
+  "title": "Hugging Face Learn",
+  "description": "Cursos grátis de LLMs, agentes, contexto e modelos abertos, com certificado.",
+  "tags": [
+    "curso",
+    "modelos abertos",
+    "agentes"
+  ],
+  "pricing": "grátis"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "vercel-labs/agent-browser",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/vercel-labs/agent-browser"
+  },
+  "author": "vercel-labs",
+  "addedAt": "2026-12-04"
+}

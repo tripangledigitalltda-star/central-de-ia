@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "agentskills/agentskills",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/agentskills/agentskills"
+  },
+  "author": "agentskills",
+  "addedAt": "2026-12-04"
+}

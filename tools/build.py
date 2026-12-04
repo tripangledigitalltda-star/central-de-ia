@@ -46,6 +46,26 @@ def build(check_only=False, quiet=False):
             if passo.get("principal") not in ids:
                 passo["principal"] = None
         journeys.append(j)
+    # Academia de IA: trilha de aprendizado em módulos (academia.json)
+    jids = {j.get("id") for j in journeys}
+    aca = hc.load_json(hc.ROOT / "academia.json", {}) or {}
+    academia = {k: v for k, v in aca.items() if k not in ("modulos", "avancado")}
+    academia["modulos"] = []
+    for m in aca.get("modulos", []) or []:
+        for campo in ("aprenda", "use"):
+            for ref in m.get(campo, []):
+                if ref not in ids:
+                    warnings.append(f"academia {m.get('id')}: item não existe {ref}")
+        if m.get("jornada") and m["jornada"] not in jids:
+            warnings.append(f"academia {m.get('id')}: jornada não existe {m['jornada']}")
+        academia["modulos"].append(dict(m, aprenda=[r for r in m.get("aprenda", []) if r in ids],
+                                        use=[r for r in m.get("use", []) if r in ids],
+                                        jornada=m.get("jornada") if m.get("jornada") in jids else None))
+    av = aca.get("avancado") or {}
+    for ref in av.get("itens", []):
+        if ref not in ids:
+            warnings.append(f"academia avançado: item não existe {ref}")
+    academia["avancado"] = dict(av, itens=[r for r in av.get("itens", []) if r in ids])
     # Em alta: tendências do mercado com os itens da Central para cada uma (trends.json)
     bruto = hc.load_json(hc.ROOT / "trends.json", {}) or {}
     em_alta = {"atualizadoEm": bruto.get("atualizadoEm"), "tendencias": []}
@@ -93,7 +113,7 @@ def build(check_only=False, quiet=False):
     if aviso and not check_only:
         (hc.ROOT / "THIRD_PARTY_NOTICES.md").write_text(aviso + "\n", encoding="utf-8")
     write_marketplace(cfg, cats, items, bundles, version)
-    catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta)
+    catalog = write_dist(cfg, cats, items, bundles, collections, journeys, em_alta, academia)
     for w in warnings:
         log("aviso:", w)
     counts = ", ".join(f"{t['label']} {catalog['counts'].get(t['id'], 0)}" for t in hc.TYPES)
@@ -256,7 +276,7 @@ def write_marketplace(cfg, cats, items, bundles, version):
 
 # ---------------------------------------------------------------- dist
 
-def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=None):
+def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=None, academia=None):
     dist = hc.DIST
     if dist.exists():
         shutil.rmtree(dist)
@@ -289,6 +309,7 @@ def write_dist(cfg, cats, items, bundles, collections=(), journeys=(), em_alta=N
         "collections": list(collections),
         "journeys": list(journeys),
         "emAlta": em_alta or {"tendencias": []},
+        "academia": academia or {"modulos": []},
         "items": sorted(items, key=lambda x: (x["type"], x["category"], x["name"])),
     }
     api = dist / "api"

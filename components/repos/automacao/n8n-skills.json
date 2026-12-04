@@ -1,0 +1,17 @@
+{
+  "url": "https://github.com/czlonkowski/n8n-skills",
+  "title": "n8n Skills",
+  "description": "n8n Skills: skills para o Claude Code montar fluxos do n8n corretos (combina com o n8n MCP do catálogo).",
+  "stars": 6760,
+  "language": "Shell",
+  "license": "MIT",
+  "homepage": "https://www.n8n-skills.com",
+  "updatedAt": "2026-11-18T12:38:18Z",
+  "tags": [
+    "n8n",
+    "skills",
+    "claude-code",
+    "ai-agents",
+    "workflow-automation"
+  ]
+}

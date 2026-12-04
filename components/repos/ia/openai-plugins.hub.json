@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "openai/plugins",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/openai/plugins"
+  },
+  "author": "openai",
+  "addedAt": "2026-12-04"
+}

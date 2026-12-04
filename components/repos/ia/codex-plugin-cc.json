@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/openai/codex-plugin-cc",
+  "title": "Codex dentro do Claude Code",
+  "description": "Codex dentro do Claude Code: plugin oficial para o Codex revisar ou executar tarefas a partir do Claude Code.",
+  "stars": 35695,
+  "language": "JavaScript",
+  "license": "Apache-2.0",
+  "homepage": null,
+  "updatedAt": "2026-07-08T00:17:31Z",
+  "tags": [
+    "codex",
+    "claude-code",
+    "plugin"
+  ]
+}

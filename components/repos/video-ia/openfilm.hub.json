@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "openfilm/openfilm",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/openfilm/openfilm"
+  },
+  "author": "openfilm",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+  "title": "prompt-eng-interactive-tutorial",
+  "description": "Tutorial interativo de engenharia de prompt da Anthropic: 9 capítulos com exercícios para escrever prompts melhores para o Claude (em inglês).",
+  "stars": 40209,
+  "language": "Jupyter Notebook",
+  "license": null,
+  "homepage": null,
+  "updatedAt": "2026-08-28T05:31:39Z",
+  "tags": [
+    "prompts",
+    "claude",
+    "tutorial"
+  ]
+}

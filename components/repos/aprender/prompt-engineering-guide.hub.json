@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "dair-ai/Prompt-Engineering-Guide",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/dair-ai/Prompt-Engineering-Guide"
+  },
+  "author": "dair-ai",
+  "addedAt": "2026-12-04"
+}

@@ -15,7 +15,8 @@
         "frameworks/produtividade/sop-com-ia",
         "prompts/criativos/edicao-de-video-com-ia",
         "repos/produtividade/knowledge-work-plugins",
-        "skills/ia/central-trip-angle"
+        "skills/ia/central-trip-angle",
+        "frameworks/ia/agentes-de-terminal-comparados"
       ],
       "fontes": [
         "https://trends.google.com/trends/explore?date=today%2012-m&geo=BR&q=agente%20de%20ia,n8n,claude%20code,openclaw,lovable"
@@ -67,6 +68,71 @@
       "fontes": [
         "https://startupi.com.br/hotmart-fire-2026-belo-horizonte-inteligencia-artificial-creators/",
         "https://www.em.com.br/economia/2026/03/7373050-inteligencia-artificial-vira-produto-na-economia-criativa-diz-hotmart.html"
+      ]
+    },
+    {
+      "id": "skills-nova-loja-da-ia",
+      "icone": "✚",
+      "segmento": "Todos que usam agentes",
+      "titulo": "Skills e plugins: a nova loja de apps da IA",
+      "resumo": "Habilidades prontas (skills) e plugins viraram o jeito mais rápido de deixar Claude, Codex e Copilot especialistas em design, copy, redes sociais e SEO. A mesma skill funciona em vários agentes.",
+      "porque": "Pacotes de skills dominaram o GitHub Trending no fim de 2026: os de design como ui-ux-pro-max, taste-skill e impeccable passaram de 100 mil estrelas, e o padrão SKILL.md funciona em Claude, Codex, Copilot e Cursor.",
+      "comoUsar": "Leia o guia de skills e plugins, instale pela Central ou pelo `npx skills` e comece pelas de design e de marketing.",
+      "itens": [
+        "frameworks/ia/skills-e-plugins-em-qualquer-agente",
+        "repos/ia/vercel-skills",
+        "repos/ia/claude-plugins-official",
+        "repos/design/ui-ux-pro-max",
+        "repos/design/impeccable",
+        "repos/copy/boring-marketing-skills",
+        "repos/conteudo/linkedin-skills"
+      ],
+      "fontes": [
+        "https://agentskills.io",
+        "https://github.com/vercel-labs/skills",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+      ]
+    },
+    {
+      "id": "agentes-com-computador-proprio",
+      "icone": "◉",
+      "segmento": "Gestores e equipes enxutas",
+      "titulo": "Agentes com computador próprio e equipes de bots",
+      "resumo": "Agentes que trabalham num computador próprio, cuidam de e-mail, agenda e web e pedem confirmação antes de agir; e o Claude Code e o Codex comandados pelo celular.",
+      "porque": "Em 2026 o n8n lançou o Nod e o Andrew Ng o OpenWorker, dois agentes de trabalho de código aberto, e ferramentas como o T3 Code passaram a controlar agentes de qualquer lugar.",
+      "comoUsar": "Comece pelo módulo de agentes da Academia e monte a sua equipe por função antes de dar acesso às contas.",
+      "itens": [
+        "repos/automacao/n8n-nod",
+        "repos/ia/openworker",
+        "repos/produtividade/t3code",
+        "repos/ia/agency-agents",
+        "frameworks/ia/equipe-de-agentes-por-funcao",
+        "prompts/ia/equipe-de-agentes-no-claude-code"
+      ],
+      "fontes": [
+        "https://github.com/n8n-io/nod",
+        "https://github.com/andrewyng/openworker",
+        "https://github.com/pingdotgg/t3code"
+      ]
+    },
+    {
+      "id": "ia-local-e-gratis",
+      "icone": "◌",
+      "segmento": "Quem quer economizar e ter privacidade",
+      "titulo": "IA local e grátis no seu computador",
+      "resumo": "Com os limites e a cobrança por uso dos planos pagos, rodar modelos abertos no próprio computador virou opção para resumos, rascunhos e dados internos.",
+      "porque": "O Ollama passou de 189 mil estrelas no GitHub e o comando ollama launch abre o Claude Code ou o Codex com modelos locais; Open WebUI e AnythingLLM dão interface de chat sem programar.",
+      "comoUsar": "Siga o módulo Modelos locais e privados da Academia.",
+      "itens": [
+        "repos/ia/ollama",
+        "repos/ia/open-webui",
+        "repos/ia/anything-llm",
+        "repos/ia/jan",
+        "repos/ia/lm-studio-cli"
+      ],
+      "fontes": [
+        "https://github.com/ollama/ollama",
+        "https://ollama.com/blog/launch"
       ]
     },
     {
@@ -243,6 +309,7 @@
       "porque": "Planos grátis mudam sem aviso: o do MailerLite, por exemplo, caiu para 250 inscritos em 2026. A Central mostra o limite de cada um e a data da conferência.",
       "comoUsar": "Em Explorar → Ferramentas & Sites, use o filtro Preço: Grátis ou Tem plano grátis.",
       "itens": [
+        "sites/ia/github-copilot",
         "sites/video-ia/google-flow",
         "sites/ia/google-ai-studio",
         "sites/pesquisa/gemini-notebook",

@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/pingdotgg/t3code",
+  "title": "T3 Code",
+  "description": "T3 Code: controla o Claude Code ou o Codex de qualquer computador ou do celular.",
+  "stars": 89323,
+  "language": "TypeScript",
+  "license": "MIT",
+  "homepage": "https://t3.codes",
+  "updatedAt": "2026-12-04T19:00:28Z",
+  "tags": [
+    "claude-code",
+    "celular",
+    "controle remoto",
+    "agent-orchestration",
+    "agents",
+    "ai",
+    "chatgpt",
+    "claude",
+    "code",
+    "vibe-coding"
+  ]
+}

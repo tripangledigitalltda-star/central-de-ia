@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "google-gemini/cookbook",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/google-gemini/cookbook"
+  },
+  "author": "google-gemini",
+  "addedAt": "2026-12-04"
+}

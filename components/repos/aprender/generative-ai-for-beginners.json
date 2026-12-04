@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/microsoft/generative-ai-for-beginners",
+  "title": "IA Generativa para Iniciantes (Microsoft)",
+  "description": "IA Generativa para Iniciantes (Microsoft): 21 aulas com tradução para o português, do que é IA generativa a prompts avançados e modelos abertos. As aulas \"Learn\" não exigem programação.",
+  "stars": 124862,
+  "language": "Jupyter Notebook",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-12-04T18:56:32Z",
+  "tags": [
+    "curso",
+    "português",
+    "iniciante",
+    "prompts",
+    "ai",
+    "azure",
+    "chatgpt",
+    "dall-e",
+    "generative-ai",
+    "generativeai",
+    "gpt",
+    "language-model",
+    "llms",
+    "microsoft-for-beginners",
+    "openai",
+    "prompt-engineering",
+    "semantic-search",
+    "transformers"
+  ]
+}

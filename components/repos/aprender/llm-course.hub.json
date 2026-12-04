@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "mlabonne/llm-course",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/mlabonne/llm-course"
+  },
+  "author": "mlabonne",
+  "addedAt": "2026-12-04"
+}

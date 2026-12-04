@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "github/awesome-copilot",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/github/awesome-copilot"
+  },
+  "author": "github",
+  "addedAt": "2026-12-04"
+}

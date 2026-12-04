@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/google-antigravity/antigravity-cli",
+  "title": "Antigravity CLI (Google)",
+  "description": "Antigravity CLI (Google): agente do Gemini no terminal, substituto do Gemini CLI para contas pessoais desde jun/2026, com cota grátis semanal.",
+  "stars": 3474,
+  "language": null,
+  "license": null,
+  "homepage": null,
+  "updatedAt": "2026-12-04T06:02:57Z",
+  "tags": [
+    "gemini",
+    "agente",
+    "terminal"
+  ]
+}

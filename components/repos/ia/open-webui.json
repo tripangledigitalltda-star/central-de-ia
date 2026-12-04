@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/open-webui/open-webui",
+  "title": "Open WebUI",
+  "description": "Open WebUI: um \"ChatGPT próprio\" com modelos locais ou por API, com busca em documentos e uso em equipe.",
+  "stars": 160239,
+  "language": "Svelte",
+  "license": "Other",
+  "homepage": "https://openwebui.com",
+  "updatedAt": "2026-12-04T04:26:54Z",
+  "tags": [
+    "ia local",
+    "chat",
+    "equipe",
+    "ai",
+    "llm",
+    "llm-ui",
+    "llm-webui",
+    "llms",
+    "mcp",
+    "ollama",
+    "ollama-webui",
+    "open-webui",
+    "openai",
+    "openapi",
+    "rag",
+    "self-hosted",
+    "ui",
+    "webui"
+  ]
+}

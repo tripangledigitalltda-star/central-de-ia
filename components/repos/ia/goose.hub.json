@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "aaif-goose/goose",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/aaif-goose/goose"
+  },
+  "author": "aaif-goose",
+  "addedAt": "2026-12-04"
+}

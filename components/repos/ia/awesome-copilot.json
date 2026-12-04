@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/github/awesome-copilot",
+  "title": "Awesome Copilot (GitHub)",
+  "description": "Awesome Copilot (GitHub): agentes, skills e plugins da comunidade para o Copilot, com um Learning Hub; instala com `copilot plugin install nome@awesome-copilot`.",
+  "stars": 41829,
+  "language": "JavaScript",
+  "license": "MIT",
+  "homepage": "https://awesome-copilot.github.com/",
+  "updatedAt": "2026-12-04T03:42:53Z",
+  "tags": [
+    "copilot",
+    "skills",
+    "plugins",
+    "agent-skills",
+    "agents",
+    "ai",
+    "awesome",
+    "custom-agents",
+    "github-copilot",
+    "hacktoberfest",
+    "prompt-engineering"
+  ]
+}

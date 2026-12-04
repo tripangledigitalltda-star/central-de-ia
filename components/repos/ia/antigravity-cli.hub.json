@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "google-antigravity/antigravity-cli",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/google-antigravity/antigravity-cli"
+  },
+  "author": "google-antigravity",
+  "addedAt": "2026-12-04"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://github.com/anthropics/claude-plugins-official",
+  "title": "Diretório oficial de plugins do Claude",
+  "description": "Diretório oficial de plugins do Claude: mais de 300 plugins, incluindo Mercado Pago, Canva, Figma, HubSpot, ActiveCampaign, Wix e Shopify. Instala com `/plugin install nome@claude-plugins-official`.",
+  "stars": 49150,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://code.claude.com/docs/en/plugins",
+  "updatedAt": "2026-12-04T18:56:16Z",
+  "tags": [
+    "plugins",
+    "claude-code",
+    "oficial",
+    "mcp",
+    "skills"
+  ]
+}

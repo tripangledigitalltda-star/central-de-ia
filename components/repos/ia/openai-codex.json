@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/openai/codex",
+  "title": "OpenAI Codex",
+  "description": "OpenAI Codex: agente da OpenAI no terminal, no app e na nuvem; tem uso leve no plano grátis do ChatGPT. Principal alternativa ao Claude Code.",
+  "stars": 137328,
+  "language": "Rust",
+  "license": "Apache-2.0",
+  "homepage": null,
+  "updatedAt": "2026-12-04T18:50:26Z",
+  "tags": [
+    "agente",
+    "codex",
+    "openai"
+  ]
+}

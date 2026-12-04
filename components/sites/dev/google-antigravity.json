@@ -1,11 +1,11 @@
 {
   "url": "https://antigravity.google",
   "title": "Google Antigravity",
-  "description": "IDE e linha de comando de agentes do Google para construir apps com Gemini.",
+  "description": "IDE e linha de comando (Antigravity CLI) de agentes do Google com Gemini. Desde jun/2026 o Antigravity CLI substitui o Gemini CLI para contas pessoais (grátis, AI Pro e Ultra); o Gemini CLI segue só com chave de API paga ou enterprise.",
   "tags": [
     "agentes",
     "gemini",
     "código"
   ],
-  "pricing": "freemium: cota grátis de agentes renovada toda semana"
+  "pricing": "freemium: cota grátis de agentes renovada toda semana (confira os limites)"
 }

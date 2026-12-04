@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "anomalyco/hex",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/anomalyco/hex"
+  },
+  "author": "anomalyco",
+  "addedAt": "2026-12-04"
+}

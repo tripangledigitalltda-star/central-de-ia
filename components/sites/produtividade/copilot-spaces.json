@@ -1,0 +1,10 @@
+{
+  "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces",
+  "title": "Copilot Spaces",
+  "description": "Base de conhecimento do Copilot: junte arquivos e instruções e faça perguntas; funciona no plano grátis e pode ser compartilhada.",
+  "tags": [
+    "copilot",
+    "base de conhecimento"
+  ],
+  "pricing": "grátis (dentro do limite do Copilot Free)"
+}

@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "vercel-labs/skills",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/vercel-labs/skills"
+  },
+  "author": "vercel-labs",
+  "addedAt": "2026-12-04"
+}

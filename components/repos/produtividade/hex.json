@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/anomalyco/hex",
+  "title": "Hex",
+  "description": "Hex: ditado por voz local no Mac, Windows e Linux para falar prompts e textos.",
+  "stars": 9626,
+  "language": "Rust",
+  "license": "MIT",
+  "homepage": "https://anoma.ly/hex",
+  "updatedAt": "2026-12-04T18:44:09Z",
+  "tags": [
+    "voz",
+    "ditado",
+    "produtividade",
+    "dictation",
+    "linux",
+    "local-first",
+    "macos",
+    "mcp",
+    "meeting-transcription",
+    "offline",
+    "open-source",
+    "parakeet",
+    "rust",
+    "speech-recognition",
+    "speech-to-text",
+    "voice-control",
+    "voice-dictation",
+    "whisper"
+  ]
+}

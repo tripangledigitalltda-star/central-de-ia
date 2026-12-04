@@ -1,0 +1,13 @@
+{
+  "description": "O agente abre a sua página no Chrome e mede velocidade, erros e problemas de layout, como um auditor de landing page.",
+  "mcpServers": {
+    "chrome-devtools": {
+      "description": "O agente abre a sua página no Chrome e mede velocidade, erros e problemas de layout, como um auditor de landing page.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    }
+  }
+}

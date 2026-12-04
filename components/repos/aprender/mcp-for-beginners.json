@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/microsoft/mcp-for-beginners",
+  "title": "MCP para Iniciantes (Microsoft)",
+  "description": "MCP para Iniciantes (Microsoft): curso em português sobre o Model Context Protocol, já na especificação de jul/2026. Para quem não programa, os módulos 00, 01, 02 e 3.12.",
+  "stars": 17801,
+  "language": "Jupyter Notebook",
+  "license": "MIT",
+  "homepage": null,
+  "updatedAt": "2026-12-04T18:23:57Z",
+  "tags": [
+    "curso",
+    "português",
+    "mcp",
+    "csharp",
+    "java",
+    "javascript",
+    "javascript-applications",
+    "mcp-client",
+    "mcp-security",
+    "mcp-server",
+    "model",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "python",
+    "rust",
+    "typescript"
+  ]
+}

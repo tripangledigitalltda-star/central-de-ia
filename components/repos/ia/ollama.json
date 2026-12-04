@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/ollama/ollama",
+  "title": "Ollama",
+  "description": "Ollama: roda modelos de IA abertos no seu computador, de graça e com privacidade; `ollama launch` abre o Claude Code ou o Codex com modelos locais.",
+  "stars": 189122,
+  "language": "Go",
+  "license": "MIT",
+  "homepage": "https://ollama.com",
+  "updatedAt": "2026-12-04T18:26:27Z",
+  "tags": [
+    "ia local",
+    "modelos abertos",
+    "grátis",
+    "deepseek",
+    "gemma",
+    "glm",
+    "go",
+    "golang",
+    "gpt-oss",
+    "llama",
+    "llm",
+    "llms",
+    "minimax",
+    "mistral",
+    "muse",
+    "ollama",
+    "qwen"
+  ]
+}

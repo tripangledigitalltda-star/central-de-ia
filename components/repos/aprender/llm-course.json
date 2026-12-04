@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/mlabonne/llm-course",
+  "title": "LLM Course",
+  "description": "LLM Course: roteiros e notebooks para quem quer entender modelos de linguagem por dentro (trilha avançada).",
+  "stars": 85480,
+  "language": null,
+  "license": "Apache-2.0",
+  "homepage": "https://mlabonne.github.io/blog/",
+  "updatedAt": "2026-02-05T13:09:26Z",
+  "tags": [
+    "curso",
+    "llm",
+    "avançado",
+    "course",
+    "large-language-models",
+    "machine-learning",
+    "roadmap"
+  ]
+}

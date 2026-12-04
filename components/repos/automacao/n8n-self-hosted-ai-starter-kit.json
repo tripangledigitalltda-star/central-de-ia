@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/n8n-io/self-hosted-ai-starter-kit",
+  "title": "self-hosted-ai-starter-kit",
+  "description": "Kit oficial do n8n com IA local (n8n, Ollama e banco) pronto para subir com Docker.",
+  "stars": 15422,
+  "language": null,
+  "license": "Apache-2.0",
+  "homepage": "https://n8n.io",
+  "updatedAt": "2026-12-03T07:29:38Z",
+  "tags": [
+    "n8n",
+    "ia local",
+    "docker",
+    "ai",
+    "ai-agents",
+    "low-code",
+    "self-hosted",
+    "starter-kit"
+  ]
+}

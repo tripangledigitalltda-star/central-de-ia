@@ -1,7 +1,7 @@
 {
   "url": "https://github.com/n8n-io/n8n",
-  "title": "n8n-io/n8n",
-  "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+  "title": "n8n",
+  "description": "n8n: automação visual com IA nativa (mais de 400 integrações), na nuvem ou no seu servidor. A versão 3.0 (beta desde out/2026) instala por Docker; a instalação por npm deixou de ser suportada. Combina com o n8n MCP e as n8n Skills do catálogo.",
   "stars": 210565,
   "language": "TypeScript",
   "license": "Other",

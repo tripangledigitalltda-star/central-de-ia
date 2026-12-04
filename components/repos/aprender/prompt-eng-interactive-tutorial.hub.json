@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "anthropics/prompt-eng-interactive-tutorial",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+  },
+  "author": "anthropics",
+  "addedAt": "2026-12-04"
+}

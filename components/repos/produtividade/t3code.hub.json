@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "pingdotgg/t3code",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/pingdotgg/t3code"
+  },
+  "author": "pingdotgg",
+  "addedAt": "2026-12-04"
+}

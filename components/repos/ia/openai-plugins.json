@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/openai/plugins",
+  "title": "plugins",
+  "description": "Plugins oficiais do Codex (substituiu o openai/skills): Figma, Notion, Remotion, slides e outros.",
+  "stars": 8553,
+  "language": "JavaScript",
+  "license": null,
+  "homepage": null,
+  "updatedAt": "2026-11-18T19:14:28Z",
+  "tags": [
+    "plugins",
+    "codex",
+    "skills"
+  ]
+}

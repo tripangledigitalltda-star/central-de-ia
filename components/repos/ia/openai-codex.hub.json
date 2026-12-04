@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "openai/codex",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/openai/codex"
+  },
+  "author": "openai",
+  "addedAt": "2026-12-04"
+}

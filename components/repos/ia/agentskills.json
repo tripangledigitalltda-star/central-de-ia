@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/agentskills/agentskills",
+  "title": "Agent Skills",
+  "description": "Agent Skills: o padrão aberto do SKILL.md, que faz a mesma skill funcionar no Claude, Codex, Copilot, Cursor e outros.",
+  "stars": 27880,
+  "language": "Python",
+  "license": "Apache-2.0",
+  "homepage": "https://agentskills.io",
+  "updatedAt": "2026-11-04T19:47:27Z",
+  "tags": [
+    "skills",
+    "padrão",
+    "agentes",
+    "agent-skills"
+  ]
+}

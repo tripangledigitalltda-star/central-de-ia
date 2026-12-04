@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "microsoft/generative-ai-for-beginners",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/microsoft/generative-ai-for-beginners"
+  },
+  "author": "microsoft",
+  "addedAt": "2026-12-04"
+}

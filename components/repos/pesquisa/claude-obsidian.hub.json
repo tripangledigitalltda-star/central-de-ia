@@ -1,0 +1,11 @@
+{
+  "source": {
+    "kind": "github",
+    "repo": "AgriciDaniel/claude-obsidian",
+    "path": ".",
+    "commit": null,
+    "url": "https://github.com/AgriciDaniel/claude-obsidian"
+  },
+  "author": "AgriciDaniel",
+  "addedAt": "2026-12-04"
+}

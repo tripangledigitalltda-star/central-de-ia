@@ -1,0 +1,19 @@
+{
+  "url": "https://github.com/github/copilot-app-for-beginners",
+  "title": "Copilot App para Iniciantes (GitHub)",
+  "description": "Copilot App para Iniciantes (GitHub): curso oficial e grátis do app desktop do Copilot, o jeito mais fácil de usar agentes sem programar.",
+  "stars": 200,
+  "language": null,
+  "license": "MIT",
+  "homepage": "https://gh.io/copilot-app-course",
+  "updatedAt": "2026-12-01T13:39:28Z",
+  "tags": [
+    "curso",
+    "copilot",
+    "iniciante",
+    "agentic-coding",
+    "ai",
+    "ai-agents",
+    "github-copilot-app"
+  ]
+}

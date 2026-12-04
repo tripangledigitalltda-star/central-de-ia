@@ -1,0 +1,16 @@
+{
+  "title": "GitHub MCP Server (oficial)",
+  "author": "GitHub",
+  "license": "MIT",
+  "addedAt": "2026-12-04",
+  "tags": [
+    "mcp",
+    "oficial",
+    "dev"
+  ],
+  "source": {
+    "kind": "github",
+    "repo": "github/github-mcp-server",
+    "url": "https://github.com/github/github-mcp-server"
+  }
+}

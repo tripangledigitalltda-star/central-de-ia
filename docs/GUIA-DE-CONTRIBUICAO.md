@@ -32,6 +32,10 @@ Este guia vale para quem cria ou revisa prompts da Central, seja pelo painel adm
 - Nada de cloaking, contas de terceiros, burlar revisão de anúncios, raspagem atrás de login ou conteúdo pirata.
 - Copy com força e sem avisos legais dentro das peças, mas sem inventar depoimento, prova, número ou resultado: o que depende de prova fica `[PROVA A INSERIR]` e os riscos vão na seção 8.
 
+## Atualizar a Academia de IA
+
+Edite `academia.json` na raiz. Cada módulo tem `id`, `titulo`, `nivel`, `tempo`, `objetivo`, `aprenda` (ids de cursos, guias e ferramentas, com o material em português primeiro), `pratica` (um exercício de marketing), `use` (ids da Central para aplicar) e `jornada` (opcional). Cursos de fora do GitHub entram como ferramenta na categoria `aprender`. O build avisa sobre id ou jornada que não existe.
+
 ## Atualizar a seção Em alta
 
 Edite `trends.json` na raiz. Cada tendência tem `id`, `titulo`, `icone`, `segmento`, `resumo`, `porque` (o motivo com dado e data), `comoUsar`, `itens` (ids do catálogo, na ordem em que aparecem) e `fontes` (links http ou https que comprovam o `porque`). Atualize `atualizadoEm` a cada revisão. O build avisa sobre item que não existe e fonte inválida.

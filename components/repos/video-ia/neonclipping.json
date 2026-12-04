@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/iamajmeena/neonclipping",
+  "title": "Neonclipping",
+  "description": "Neonclipping: cole um link e receba cortes 9:16 com legenda em minutos, rodando no seu computador. Licença AGPL.",
+  "stars": 3275,
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "homepage": null,
+  "updatedAt": "2026-11-24T13:27:46Z",
+  "tags": [
+    "cortes",
+    "shorts",
+    "legendas",
+    "ai-video-clipper",
+    "clipping",
+    "faster-whisper",
+    "ffmpeg",
+    "gameplay-clipper",
+    "local-llm",
+    "ollama",
+    "open-source-video-editor",
+    "opusclip-alternative",
+    "twitch-clips",
+    "vertical-video",
+    "video",
+    "whisper",
+    "youtube-shorts-generator",
+    "yt-dlp"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/janhq/jan",
+  "title": "Jan",
+  "description": "Jan: app de desktop para usar modelos de IA locais e offline, alternativa privada ao ChatGPT.",
+  "stars": 46412,
+  "language": "Rust",
+  "license": "Other",
+  "homepage": "https://jan.ai/",
+  "updatedAt": "2026-11-23T07:01:13Z",
+  "tags": [
+    "ia local",
+    "offline",
+    "desktop",
+    "chatgpt",
+    "gpt",
+    "llamacpp",
+    "llm",
+    "localai",
+    "open-source",
+    "self-hosted",
+    "tauri"
+  ]
+}
