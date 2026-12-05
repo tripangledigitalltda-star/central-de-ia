@@ -147,7 +147,7 @@ Em Google Docs ou Notion, texto sem `#` e `*`; em CSV, uma linha por headline.
 Status por item: CONCLUÍDO, PARCIAL (com o número real) ou BLOQUEADO. Varredura: remova "status", "versão", "a confirmar" e notas de processo.
 
 ## 8. Limites e riscos
-- Sem aviso legal dentro das headlines. Headlines com claim forte e sem prova vão para "Riscos" (até 5 linhas) com versão segura.
+- Sem aviso legal dentro das headlines. Headlines com claim forte e sem prova vão para "Claims e provas pendentes" (até 5 linhas), com o que falta para prová-las.
 - Não copie headline de concorrente, nem trocando sinônimos. Não use nome de pessoa, marca ou veículo real.
 - Sem resultado garantido e sem apontar atributo pessoal do leitor ("você que é endividado" sai; a situação entra).
 - O que não puder fazer vai para "Não executado e por quê".

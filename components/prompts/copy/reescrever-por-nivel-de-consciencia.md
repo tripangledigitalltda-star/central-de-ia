@@ -157,6 +157,6 @@ Em Google Docs, uma guia por nível, sem `#` e `*`.
 Status por item: CONCLUÍDO, PARCIAL ou BLOQUEADO. Varredura: remova "status", "versão", "a confirmar" e notas de processo.
 
 ## 8. Limites e riscos
-- Sem aviso legal dentro das versões. Claims fortes sem prova vão para "Riscos" (até 5 linhas) com versão segura.
+- Sem aviso legal dentro das versões. Claims fortes sem prova vão para "Claims e provas pendentes" (até 5 linhas), com o que falta para prová-los.
 - Sem resultado garantido, sem urgência falsa, sem apontar atributo pessoal do leitor.
 - O que não puder fazer vai para "Não executado e por quê".

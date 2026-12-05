@@ -161,7 +161,7 @@ Em Google Docs ou Notion, a peça vai sem `#` e `*`.
 Status por item: CONCLUÍDO, PARCIAL ou BLOQUEADO. Varredura: remova "status", "versão", "a confirmar" e notas de processo.
 
 ## 8. Limites e riscos
-- Sem aviso legal dentro da peça. Riscos (claims fortes, nicho sensível) vão numa seção de até 5 linhas, separada, com versão segura.
+- Sem aviso legal dentro da peça. Claims fortes sem prova vão para "Claims e provas pendentes", numa seção separada de até 5 linhas, com o que falta para prová-los.
 - Ideia e método se modelam; texto, imagem, vídeo, voz, design e depoimento de terceiros, não.
 - Referência de nicho regulado (saúde, finanças, renda): a estrutura transfere; o claim só transfere com prova própria.
 - O que não puder fazer vai para "Não executado e por quê".
