@@ -33,6 +33,6 @@
     "provider": "supabase",
     "url": "https://ejgbvkilpemlxmrrskfd.supabase.co",
     "chave": "sb_publishable_UMNf3H16-sir8NjQBhCqUA_8MMZ2CaS",
-    "bloqueio": false
+    "bloqueio": true
   }
 }

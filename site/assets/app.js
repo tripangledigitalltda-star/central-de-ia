@@ -1056,20 +1056,29 @@
     }
     const s = sessao();
     if (s.logado && !s.simulado) { setTimeout(() => { location.hash = p.get('voltar') === 'painel' ? '#/painel' : '#/conta'; }, 0); return ''; }
-    const modo = p.get('modo') === 'senha' ? 'senha' : (p.get('criar') === '1' ? 'criar' : 'entrar');
-    const voltar = p.get('voltar') ? `&voltar=${encodeURIComponent(p.get('voltar'))}` : '';
-    const titulo = { entrar: 'Bem-vindo <em class="neon-it">de volta</em>', criar: 'Crie a sua <em class="neon-it">conta grátis</em>', senha: 'Recupere a sua <em class="neon-it">senha</em>' }[modo];
+    // mesma lógica do Swipe de Ofertas e do Radar: a conta nasce no plano grátis, o completo é
+    // liberado pela equipe no painel e a senha esquecida é trocada pelo administrador.
+    const modo = p.get('criar') === '1' ? 'criar' : 'entrar';
+    const voltar = p.get('voltar') ? `voltar=${encodeURIComponent(p.get('voltar'))}` : '';
+    const linkModo = (m) => `#/entrar?${[m === 'criar' ? 'criar=1' : '', voltar].filter(Boolean).join('&')}`.replace(/\?$/, '');
+    const google = authCfg().google
+      ? `<a class="btn contorno grande btn-google" href="${esc(SB().url)}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(voltaPara())}">${modo === 'criar' ? 'Criar conta com Google' : 'Entrar com Google'}</a><p class="ou-email"><span>ou com e-mail</span></p>`
+      : '';
     return `<section class="bloco"><div class="wrap" style="max-width:520px">
-      <span class="colchete">${{ entrar: 'Entrar', criar: 'Criar conta', senha: 'Esqueci a senha' }[modo]}</span>
-      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${titulo}</h1>
+      <div class="abas abas-login" role="tablist" aria-label="Acesso"><a href="${linkModo('entrar')}" role="tab" aria-selected="${modo === 'entrar'}" class="${modo === 'entrar' ? 'ativo' : ''}">Entrar</a><a href="${linkModo('criar')}" role="tab" aria-selected="${modo === 'criar'}" class="${modo === 'criar' ? 'ativo' : ''}">Criar conta</a></div>
+      <span class="colchete" style="display:block;margin-top:22px">${modo === 'criar' ? 'Nova conta' : 'Área da Central'}</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${modo === 'criar' ? 'Crie a sua <em class="neon-it">conta</em>' : 'Bem-vindo <em class="neon-it">de volta</em>'}</h1>
+      <p class="muted">${modo === 'criar' ? 'A conta começa no plano gratuito. O plano completo é liberado pela equipe da Trip Angle para os alunos.' : 'Entre com o e-mail e a senha da sua conta.'}</p>
+      ${google}
       <form class="form form-login" id="formLogin" data-modo="${modo}" autocomplete="on" novalidate>
+        ${modo === 'criar' ? '<label>Nome<input name="nome" type="text" required maxlength="80" autocomplete="name"></label>' : ''}
         <label>E-mail${modo === 'criar' ? ' <small class="muted">(use o mesmo Gmail que vai informar à equipe)</small>' : ''}<input name="email" type="email" required autocomplete="email" inputmode="email"></label>
-        ${modo !== 'senha' ? `<label>Senha<input name="senha" type="password" required minlength="${modo === 'criar' ? 8 : 6}" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}"></label>` : ''}
+        <label>Senha${modo === 'criar' ? ' <small class="muted">(mínimo 8 caracteres)</small>' : ''}<input name="senha" type="password" required minlength="${modo === 'criar' ? 8 : 6}" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}"></label>
         ${modo === 'criar' ? '<label>Repita a senha<input name="senha2" type="password" required minlength="8" autocomplete="new-password"></label>' : ''}
-        <button class="btn vermelho grande" type="submit">${{ entrar: 'Entrar', criar: 'Criar conta', senha: 'Enviar link de nova senha' }[modo]}</button>
+        <button class="btn vermelho grande" type="submit">${modo === 'criar' ? 'Criar conta' : 'Entrar na Central'}</button>
         <p class="nota" id="loginStatus" role="status"></p>
       </form>
-      <p class="nota">${modo === 'entrar' ? `Ainda não tem conta? <a href="#/entrar?criar=1${voltar}" style="color:var(--neon)">Criar conta grátis</a> · <a href="#/entrar?modo=senha" style="color:var(--neon)">Esqueci a senha</a>` : `Já tem conta? <a href="#/entrar${voltar ? '?' + voltar.slice(1) : ''}" style="color:var(--neon)">Entrar</a>`}</p>
+      <p class="nota">${modo === 'entrar' ? 'Esqueceu a senha? Peça uma senha nova ao administrador.' : `Já tem conta? <a href="${linkModo('entrar')}" style="color:var(--neon)">Entrar</a>`}</p>
     </div></section>`;
   }
   function paginaConta() {
@@ -1081,7 +1090,8 @@
       <span class="colchete">Minha conta</span>
       <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">${completo ? 'Acesso <em class="neon-it">completo</em>' : 'Conta <em class="neon-it">grátis</em>'}</h1>
       <div class="painel"><div class="corpo">
-        <p style="margin-top:0">E-mail: <b class="mono">${esc(s.email || '')}</b></p>
+        ${s.nome ? `<p style="margin-top:0">Nome: <b>${esc(s.nome)}</b></p>` : ''}
+        <p${s.nome ? '' : ' style="margin-top:0"'}>E-mail: <b class="mono">${esc(s.email || '')}</b></p>
         <p>Plano: ${completo ? '<span class="chip-plano completo">Completo</span>' : '<span class="chip-plano gratis">Grátis</span>'}</p>
         <p>Projetos salvos neste navegador: <b>${nProj}</b></p>
         ${s.simulado ? '<p class="nota">Esta é uma simulação de visualização. Nada foi salvo em conta.</p>' : ''}
@@ -1090,7 +1100,7 @@
         <p style="margin-top:0">O acesso completo libera todos os prompts mestres, skills, agentes, kits e o instalador${menorMensal() ? `, a partir de ${brl(menorMensal())}/mês` : ''}. Se você é aluno da Central de Mercado, do TRM Private Club ou da Mentoria, envie o e-mail acima para a equipe e o acesso é liberado.</p>
         <div class="acoes-prompt"><a class="btn vermelho" href="#/planos">Ver planos</a><a class="btn contorno" href="#/planos?ver=alunos">Já sou aluno</a></div>
       </div></div>`}
-      <div class="acoes-prompt" style="margin-top:18px">${s.admin ? '<a class="btn vermelho" href="#/painel">Abrir o painel de acessos</a>' : ''}<a class="btn contorno" href="#/projetos">Meus projetos</a><button class="btn" type="button" data-sair>Sair da conta</button></div>
+      <div class="acoes-prompt" style="margin-top:18px">${s.admin ? '<a class="btn vermelho" href="#/painel">Abrir o CRM de membros</a>' : ''}<a class="btn contorno" href="#/projetos">Meus projetos</a>${s.simulado ? '' : '<a class="btn" href="#/nova-senha">Trocar senha</a>'}<button class="btn" type="button" data-sair>Sair da conta</button></div>
     </div></section>`;
   }
   async function sair() {
@@ -1112,7 +1122,7 @@
   const ERROS_AUTH = [
     [/invalid login credentials/i, 'E-mail ou senha incorretos.'],
     [/email not confirmed/i, 'Confirme o seu e-mail pelo link que enviamos antes de entrar.'],
-    [/already registered|already been registered|user already exists/i, 'Este e-mail já tem conta. Use Entrar ou Esqueci a senha.'],
+    [/already registered|already been registered|user already exists/i, 'Este e-mail já tem conta. Use Entrar; se esqueceu a senha, peça uma nova ao administrador.'],
     [/rate limit|too many/i, 'Muitas tentativas agora. Espere alguns minutos e tente de novo.'],
     [/password should be|weak password/i, 'Senha fraca: use pelo menos 8 caracteres, com letras e números.'],
     [/invalid email|unable to validate email/i, 'E-mail inválido.'],
@@ -1138,8 +1148,10 @@
     }
     return dado;
   }
+  const nomeDoUsuario = (u) => { const m = (u && u.user_metadata) || {}; return String(m.nome || m.full_name || m.name || '').slice(0, 80); };
   const guardarTokens = (d) => {
-    const s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), email: String((d.user || {}).email || '').toLowerCase() };
+    const antes = lerSessao() || {};
+    const s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600), email: String((d.user || {}).email || '').toLowerCase(), nome: nomeDoUsuario(d.user) || antes.nome || '' };
     gravarSessao(s); return s;
   };
   async function tokenValido() {
@@ -1156,9 +1168,11 @@
     if (!token) { S.sessao = null; return; }
     try {
       const [completo, admin] = await Promise.all([rpc('tem_acesso_completo', token), rpc('eh_admin', token)]);
-      S.sessao = { logado: true, email: (lerSessao() || {}).email || '', plano: completo ? 'completo' : 'gratis', admin: !!admin };
+      const ls = lerSessao() || {};
+      S.sessao = { logado: true, email: ls.email || '', nome: ls.nome || '', plano: completo ? 'completo' : 'gratis', admin: !!admin };
     } catch (e) {
-      if (e.status === 401) { gravarSessao(null); S.sessao = null; } else S.sessao = { logado: true, email: (lerSessao() || {}).email || '', plano: 'gratis', admin: false };
+      const ls = lerSessao() || {};
+      if (e.status === 401) { gravarSessao(null); S.sessao = null; } else S.sessao = { logado: true, email: ls.email || '', nome: ls.nome || '', plano: 'gratis', admin: false };
     }
   }
   // links de confirmação e de nova senha voltam com #access_token=... no endereço
@@ -1180,15 +1194,14 @@
     guardarTokens(await sbFetch('/auth/v1/token?grant_type=password', { metodo: 'POST', corpo: { email, password: senha } }));
     await carregarSessao();
   }
-  async function criarConta(email, senha) {
-    const d = await sbFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(voltaPara()), { metodo: 'POST', corpo: { email, password: senha } });
+  async function criarConta(email, senha, nome) {
+    const d = await sbFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(voltaPara()), { metodo: 'POST', corpo: { email, password: senha, data: { nome } } });
     if (d && d.access_token) { guardarTokens(d); await carregarSessao(); return 'logado'; }
     return 'confirmar';
   }
-  const pedirNovaSenha = (email) => sbFetch('/auth/v1/recover?redirect_to=' + encodeURIComponent(voltaPara()), { metodo: 'POST', corpo: { email } });
   async function definirSenha(senha) {
     const token = await tokenValido();
-    if (!token) throw new Error('O link expirou. Peça um novo em Esqueci a senha.');
+    if (!token) throw new Error('Sua sessão expirou. Entre de novo para trocar a senha.');
     await sbFetch('/auth/v1/user', { metodo: 'PUT', corpo: { password: senha }, token });
   }
   window.TA_AUTH = {
@@ -1207,15 +1220,14 @@
       if (!emailOk(email)) { aviso('Confira o e-mail.'); return; }
       btn.disabled = true;
       try {
-        if (modo === 'senha') {
-          await pedirNovaSenha(email);
-          aviso(`Se existir conta para ${email}, enviamos um link para criar uma nova senha. Confira também o spam.`, true);
-        } else if (modo === 'criar') {
+        if (modo === 'criar') {
+          const nome = f.nome.value.trim();
           const senha = f.senha.value;
+          if (!nome) { aviso('Informe o seu nome.'); return; }
           if (senha.length < 8) { aviso('Use uma senha com pelo menos 8 caracteres.'); return; }
           if (senha !== f.senha2.value) { aviso('As duas senhas não são iguais.'); return; }
-          const r = await criarConta(email, senha);
-          if (r === 'logado') { atualizarConta(); location.hash = '#/conta'; return; }
+          const r = await criarConta(email, senha, nome);
+          if (r === 'logado') { atualizarConta(); toast('Conta criada. Bem-vindo à Central!'); location.hash = S.sessao && S.sessao.admin ? '#/painel' : '#/conta'; return; }
           f.reset();
           aviso(`Conta criada. Enviamos um link de confirmação para ${email}: abra o e-mail e clique no link para entrar. Confira também o spam.`, true);
         } else {
@@ -1229,8 +1241,9 @@
   }
   function paginaNovaSenha() {
     if (!SB()) return paginaEntrar(new URLSearchParams());
+    if (!lerSessao()) { setTimeout(() => { location.hash = '#/entrar'; }, 0); return ''; }
     return `<section class="bloco"><div class="wrap" style="max-width:520px">
-      <span class="colchete">Nova senha</span>
+      <span class="colchete">Trocar senha</span>
       <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,60px);margin:12px 0">Crie a sua <em class="neon-it">nova senha</em></h1>
       <form class="form form-login" id="formNovaSenha">
         <label>Nova senha<input name="senha" type="password" required minlength="8" autocomplete="new-password"></label>
@@ -1253,8 +1266,11 @@
     });
   }
 
-  // ---------------------------------------------------------------- painel de acessos (só admins)
-  const ORIGENS = [['mensal', 'Assinatura mensal'], ['quadrimestral', 'Assinatura 4 meses'], ['anual', 'Assinatura anual'], ['central-de-mercado', 'Central de Mercado'], ['trm-private-club', 'TRM Private Club'], ['mentoria', 'Mentoria'], ['cortesia', 'Cortesia'], ['assinatura', 'Outra assinatura']];
+  // ---------------------------------------------------------------- CRM de membros (só admins)
+  // Mesma lógica do Swipe de Ofertas e do Radar: todo mundo que cria conta aparece aqui no plano
+  // grátis; o admin libera o completo pelo e-mail (assinatura, aluno ou teste com data de fim) e
+  // troca a senha de quem esqueceu. Funções no banco: supabase/schema.sql e supabase/crm.sql.
+  const ORIGENS = [['mensal', 'Assinatura mensal'], ['quadrimestral', 'Assinatura 4 meses'], ['anual', 'Assinatura anual'], ['central-de-mercado', 'Central de Mercado'], ['trm-private-club', 'TRM Private Club'], ['mentoria', 'Mentoria'], ['cortesia', 'Cortesia ou teste grátis'], ['assinatura', 'Outra assinatura']];
   const MESES_ORIGEM = { mensal: 1, quadrimestral: 4, anual: 12, mentoria: 12 };
   const nomeOrigem = (v) => (ORIGENS.find((o) => o[0] === v) || [v, v])[1];
   const isoLocal = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -1262,30 +1278,42 @@
   const somaMeses = (n) => { const d = new Date(); d.setMonth(d.getMonth() + n); return isoLocal(d); };
   const somaDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoLocal(d); };
   const validadeBR = (iso) => (iso ? fmtData(iso) : 'sem data de fim');
-  const PAINEL = { lista: [], erro: '', editando: '' };
+  const PAINEL = { lista: [], membros: [], erro: '', erroMembros: '', editando: '', vista: 'membros', filtro: 'todos' };
+  const planoMembro = (m) => (m.admin ? 'admin' : (m.completo ? 'completo' : 'gratis'));
   function paginaPainel() {
     const s = sessao();
     if (!SB()) return '<section class="bloco"><div class="wrap"><p class="muted">O login ainda não está configurado.</p></div></section>';
     if (!s.logado || s.simulado) { setTimeout(() => { location.hash = '#/entrar?voltar=painel'; }, 0); return ''; }
     if (!s.admin) return `<section class="bloco"><div class="wrap" style="max-width:640px"><span class="colchete">Painel</span><h1 class="titulo-premium" style="font-size:clamp(34px,5vw,56px);margin:12px 0">Acesso <em class="neon-it">restrito.</em></h1><p class="muted">Esta área é só para os administradores da Central.</p></div></section>`;
     return `<section class="bloco painel-admin"><div class="wrap">
-      <span class="colchete">Painel de acessos</span>
-      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,64px);margin:12px 0 6px">Controle <em class="neon-it">dos alunos.</em></h1>
-      <p class="muted" style="max-width:760px">Libere o acesso completo pelo e-mail do aluno. Vale assim que ele entrar na Central com esse mesmo e-mail. Para tirar o acesso, remova ou deixe a data vencer.</p>
+      <span class="colchete">CRM de membros</span>
+      <h1 class="titulo-premium" style="font-size:clamp(36px,5vw,64px);margin:12px 0 6px">Controle <em class="neon-it">dos membros.</em></h1>
+      <p class="muted" style="max-width:780px">Quem cria conta entra no plano grátis. Aqui você vê todos os membros, libera o acesso completo pelo e-mail (assinatura, aluno ou teste grátis com data de fim) e troca a senha de quem esqueceu. Para tirar o acesso, remova ou deixe a data vencer.</p>
       <div class="painel-stats" id="painelStats"></div>
       <div class="painel-grid">
-        <form class="painel form form-acesso" id="formAcesso"><div class="corpo">
-          <h2 class="h3" style="margin-top:0" id="formAcessoTitulo">Liberar acesso</h2>
-          <label>E-mails <small class="muted">(um por linha para liberar vários)</small><textarea name="emails" rows="4" required placeholder="aluno@gmail.com"></textarea></label>
-          <label>Origem<select name="origem">${ORIGENS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
-          <label>Válido até<input name="valido_ate" type="date"></label>
-          <div class="atalhos-data"><button type="button" class="btn peq" data-meses="1">+1 mês</button><button type="button" class="btn peq" data-meses="4">+4 meses</button><button type="button" class="btn peq" data-meses="12">+12 meses</button><button type="button" class="btn peq" data-meses="0">Sem data de fim</button></div>
-          <label>Observação<input name="observacao" type="text" maxlength="200" placeholder="Ex.: turma de dezembro, pedido 1234"></label>
-          <div class="acoes-prompt"><button class="btn vermelho grande" type="submit">Salvar acesso</button><button class="btn contorno" type="button" data-cancelar-edicao hidden>Cancelar edição</button></div>
-          <p class="nota" id="acessoStatus"></p>
-        </div></form>
+        <div class="coluna-forms">
+          <form class="painel form form-acesso" id="formAcesso"><div class="corpo">
+            <h2 class="h3" style="margin-top:0" id="formAcessoTitulo">Liberar acesso completo</h2>
+            <label>E-mails <small class="muted">(um por linha para liberar vários)</small><textarea name="emails" rows="3" required placeholder="aluno@gmail.com"></textarea></label>
+            <label>Origem<select name="origem">${ORIGENS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+            <label>Válido até<input name="valido_ate" type="date"></label>
+            <div class="atalhos-data"><button type="button" class="btn peq" data-dias="7">+7 dias</button><button type="button" class="btn peq" data-meses="1">+1 mês</button><button type="button" class="btn peq" data-meses="4">+4 meses</button><button type="button" class="btn peq" data-meses="12">+12 meses</button><button type="button" class="btn peq" data-meses="0">Sem data de fim</button></div>
+            <label>Observação<input name="observacao" type="text" maxlength="200" placeholder="Ex.: teste grátis de dezembro, pedido 1234"></label>
+            <div class="acoes-prompt"><button class="btn vermelho grande" type="submit">Salvar acesso</button><button class="btn contorno" type="button" data-cancelar-edicao hidden>Cancelar edição</button></div>
+            <p class="nota" id="acessoStatus"></p>
+          </div></form>
+          <form class="painel form form-acesso" id="formSenha" autocomplete="off"><div class="corpo">
+            <h2 class="h3" style="margin-top:0">Nova senha para um membro</h2>
+            <p class="nota" style="margin:0">Para quem esqueceu a senha. Mande a senha nova para a pessoa; ela pode trocar depois em Minha conta.</p>
+            <label>E-mail do membro<input name="email" type="email" required autocomplete="off" inputmode="email"></label>
+            <label>Nova senha <small class="muted">(mínimo 8 caracteres)</small><input name="senha" type="text" required minlength="8" autocomplete="off" spellcheck="false" class="mono"></label>
+            <div class="acoes-prompt"><button class="btn vermelho" type="submit">Trocar senha</button><button class="btn contorno" type="button" data-gerar-senha>Gerar senha</button></div>
+            <p class="nota" id="senhaStatus"></p>
+          </div></form>
+        </div>
         <div class="painel lista-acessos"><div class="corpo">
-          <div class="lista-topo"><input type="search" id="buscaAcesso" placeholder="Buscar por e-mail, origem ou observação" aria-label="Buscar aluno"><button class="btn peq" type="button" data-exportar-acessos>Exportar CSV</button><button class="btn peq" type="button" data-recarregar-acessos>Atualizar</button></div>
+          <div class="abas vistas-crm" role="tablist" aria-label="O que mostrar"><button type="button" role="tab" data-vista="membros">Membros</button><button type="button" role="tab" data-vista="acessos">Acessos liberados</button></div>
+          <div class="lista-topo"><input type="search" id="buscaAcesso" placeholder="Buscar por nome, e-mail, origem ou observação" aria-label="Buscar membro"><select id="filtroPlano" aria-label="Filtrar por plano"><option value="todos">Todos os planos</option><option value="gratis">Grátis</option><option value="completo">Completo</option><option value="admin">Admin</option></select><button class="btn peq" type="button" data-exportar-acessos>Exportar CSV</button><button class="btn peq" type="button" data-recarregar-acessos>Atualizar</button></div>
           <div id="tabelaAcessos"><p class="muted">Carregando…</p></div>
         </div></div>
       </div>
@@ -1294,34 +1322,60 @@
   async function carregarAcessos() {
     const token = await tokenValido();
     if (!token) { location.hash = '#/entrar?voltar=painel'; return; }
-    try { PAINEL.lista = (await sbFetch('/rest/v1/acessos?select=*&order=atualizado_em.desc', { token })) || []; PAINEL.erro = ''; }
-    catch (e) { PAINEL.erro = e.message; }
+    const [a, m] = await Promise.allSettled([sbFetch('/rest/v1/acessos?select=*&order=atualizado_em.desc', { token }), rpc('listar_membros', token)]);
+    PAINEL.lista = a.status === 'fulfilled' ? (a.value || []) : []; PAINEL.erro = a.status === 'rejected' ? a.reason.message : '';
+    PAINEL.membros = m.status === 'fulfilled' && Array.isArray(m.value) ? m.value : []; PAINEL.erroMembros = m.status === 'rejected' ? m.reason.message : '';
     desenharAcessos();
   }
   function desenharAcessos() {
     const el = $('#tabelaAcessos');
     if (!el) return;
     const l = PAINEL.lista;
+    const ms = PAINEL.membros;
     const hoje = hojeIso();
     const em7 = somaDias(7);
+    const ha7 = somaDias(-7);
     const ativos = l.filter((a) => !a.valido_ate || a.valido_ate >= hoje);
     const st = $('#painelStats');
-    if (st) st.innerHTML = [[l.length, 'liberados no total'], [ativos.length, 'com acesso ativo'], [l.filter((a) => a.valido_ate && a.valido_ate >= hoje && a.valido_ate <= em7).length, 'vencem em 7 dias'], [l.length - ativos.length, 'vencidos']]
+    if (st) st.innerHTML = [[ms.length, 'membros com conta'], [ms.filter((m) => m.admin || m.completo).length, 'com acesso completo'], [ms.filter((m) => !m.admin && !m.completo).length, 'no plano grátis'], [ms.filter((m) => String(m.criado_em || '').slice(0, 10) >= ha7).length, 'novos em 7 dias'], [l.filter((a) => a.valido_ate && a.valido_ate >= hoje && a.valido_ate <= em7).length, 'acessos vencem em 7 dias']]
       .map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('');
-    if (PAINEL.erro) { el.innerHTML = `<p class="aviso">${esc(PAINEL.erro)}</p>`; return; }
+    $$('[data-vista]').forEach((b) => { const on = b.dataset.vista === PAINEL.vista; b.classList.toggle('ativo', on); b.setAttribute('aria-selected', String(on)); });
+    const fp = $('#filtroPlano');
+    if (fp) { fp.hidden = PAINEL.vista !== 'membros'; fp.value = PAINEL.filtro; }
     const q = norm(($('#buscaAcesso') || {}).value || '');
+    if (PAINEL.vista === 'membros') {
+      if (PAINEL.erroMembros) { el.innerHTML = `<p class="aviso">Não consegui carregar os membros: ${esc(PAINEL.erroMembros)}</p>`; return; }
+      const f = PAINEL.filtro;
+      const vis = ms.filter((m) => (f === 'todos' || planoMembro(m) === f) && (!q || norm(`${m.nome || ''} ${m.email} ${m.origem ? nomeOrigem(m.origem) : ''}`).includes(q)));
+      if (!vis.length) { el.innerHTML = `<p class="muted">${ms.length ? 'Nenhum membro encontrado com esse filtro.' : 'Ninguém criou conta ainda.'}</p>`; return; }
+      el.innerHTML = `<div class="tabela-acessos" role="table">${vis.map((m) => {
+        const pl = planoMembro(m);
+        const chip = { admin: '<span class="chip-plano admin">Admin</span>', completo: '<span class="chip-plano completo">Completo</span>', gratis: '<span class="chip-plano gratis">Grátis</span>' }[pl];
+        const det = pl === 'completo' ? `${esc(nomeOrigem(m.origem))} · ${esc(validadeBR(m.valido_ate))}` : (pl === 'gratis' && m.origem ? `completo venceu em ${fmtData(m.valido_ate)}` : '');
+        return `<div class="linha-acesso" role="row">
+          <div class="la-email">${m.nome ? `<b>${esc(m.nome)}</b><span class="mono la-mail">${esc(m.email)}</span>` : `<b class="mono">${esc(m.email)}</b>`}<small>Conta desde ${fmtData(m.criado_em)} · ${m.ultimo_acesso ? 'último acesso em ' + fmtData(m.ultimo_acesso) : 'ainda não entrou'}</small></div>
+          <div class="la-validade">${chip}${det ? `<small>${det}</small>` : ''}</div>
+          <div class="la-acoes">${pl === 'admin' ? '' : `<button class="btn peq" type="button" data-liberar-membro="${esc(m.email)}">${m.origem ? 'Editar acesso' : 'Liberar completo'}</button><button class="btn peq" type="button" data-senha-membro="${esc(m.email)}">Nova senha</button>`}</div>
+        </div>`;
+      }).join('')}</div><p class="nota">${vis.length} de ${ms.length} membro(s).</p>`;
+      return;
+    }
+    if (PAINEL.erro) { el.innerHTML = `<p class="aviso">${esc(PAINEL.erro)}</p>`; return; }
+    const comConta = new Set(ms.map((m) => m.email));
     const vis = l.filter((a) => !q || norm(`${a.email} ${nomeOrigem(a.origem)} ${a.observacao || ''}`).includes(q));
-    if (!vis.length) { el.innerHTML = `<p class="muted">${l.length ? 'Nenhum aluno encontrado nessa busca.' : 'Nenhum acesso liberado ainda. Use o formulário ao lado.'}</p>`; return; }
+    if (!vis.length) { el.innerHTML = `<p class="muted">${l.length ? 'Nenhum acesso encontrado nessa busca.' : 'Nenhum acesso liberado ainda. Use o formulário ao lado.'}</p>`; return; }
     el.innerHTML = `<div class="tabela-acessos" role="table">${vis.map((a) => {
       const ativo = !a.valido_ate || a.valido_ate >= hoje;
       const vence = ativo && a.valido_ate && a.valido_ate <= em7;
+      const semConta = !PAINEL.erroMembros && !comConta.has(a.email);
       return `<div class="linha-acesso" role="row">
-        <div class="la-email"><b class="mono">${esc(a.email)}</b><small>${esc(nomeOrigem(a.origem))}${a.observacao ? ' · ' + esc(a.observacao) : ''}</small></div>
+        <div class="la-email"><b class="mono">${esc(a.email)}</b><small>${esc(nomeOrigem(a.origem))}${a.observacao ? ' · ' + esc(a.observacao) : ''}${semConta ? ' · ainda sem conta' : ''}</small></div>
         <div class="la-validade"><span class="chip-status ${ativo ? (vence ? 'vence' : 'ativo') : 'vencido'}">${ativo ? (vence ? 'Vence logo' : 'Ativo') : 'Vencido'}</span><small>${esc(validadeBR(a.valido_ate))}</small></div>
         <div class="la-acoes"><button class="btn peq" type="button" data-editar-acesso="${esc(a.email)}">Editar</button><button class="btn peq" type="button" data-remover-acesso="${esc(a.email)}">Remover</button></div>
       </div>`;
-    }).join('')}</div><p class="nota">${vis.length} de ${l.length} aluno(s).</p>`;
+    }).join('')}</div><p class="nota">${vis.length} de ${l.length} acesso(s) liberado(s).</p>`;
   }
+  function trocarVista(v) { PAINEL.vista = v === 'acessos' ? 'acessos' : 'membros'; desenharAcessos(); }
   function editarAcesso(email) {
     const a = PAINEL.lista.find((x) => x.email === email);
     const f = $('#formAcesso');
@@ -1333,22 +1387,47 @@
     $('[data-cancelar-edicao]').hidden = false;
     f.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function liberarMembro(email) {
+    if (PAINEL.lista.some((x) => x.email === email)) { editarAcesso(email); return; }
+    const f = $('#formAcesso');
+    if (!f) return;
+    limparFormAcesso();
+    f.emails.value = email;
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    f.origem.focus();
+  }
+  function senhaMembro(email) {
+    const f = $('#formSenha');
+    if (!f) return;
+    f.email.value = email; f.senha.value = '';
+    const st = $('#senhaStatus'); if (st) { st.textContent = ''; st.classList.remove('ok'); }
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    f.senha.focus();
+  }
+  function gerarSenha() {
+    const c = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const r = crypto.getRandomValues(new Uint32Array(12));
+    return Array.from(r, (x) => c[x % c.length]).join('');
+  }
   function limparFormAcesso() {
     const f = $('#formAcesso');
     if (!f) return;
     PAINEL.editando = '';
     f.reset(); f.emails.readOnly = false;
-    $('#formAcessoTitulo').textContent = 'Liberar acesso';
+    $('#formAcessoTitulo').textContent = 'Liberar acesso completo';
     $('[data-cancelar-edicao]').hidden = true;
   }
   function ligarPainel() {
     const f = $('#formAcesso');
     if (!f) return;
     carregarAcessos();
-    f.origem.addEventListener('change', () => { const m = MESES_ORIGEM[f.origem.value]; if (m && !f.valido_ate.value) f.valido_ate.value = somaMeses(m); });
+    f.origem.addEventListener('change', () => { if (f.valido_ate.value) return; const m = MESES_ORIGEM[f.origem.value]; if (m) f.valido_ate.value = somaMeses(m); else if (f.origem.value === 'cortesia') f.valido_ate.value = somaDias(7); });
     $$('[data-meses]').forEach((b) => b.addEventListener('click', () => { const n = Number(b.dataset.meses); f.valido_ate.value = n ? somaMeses(n) : ''; }));
+    $$('[data-dias]').forEach((b) => b.addEventListener('click', () => { f.valido_ate.value = somaDias(Number(b.dataset.dias) || 7); }));
     const busca = $('#buscaAcesso');
     if (busca) busca.addEventListener('input', desenharAcessos);
+    const fp = $('#filtroPlano');
+    if (fp) fp.addEventListener('change', () => { PAINEL.filtro = fp.value; desenharAcessos(); });
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const st = $('#acessoStatus');
@@ -1368,6 +1447,27 @@
         await carregarAcessos();
       } catch (err) { st.textContent = err.message; } finally { btn.disabled = false; }
     });
+    const fs = $('#formSenha');
+    if (fs) fs.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('#senhaStatus');
+      st.classList.remove('ok');
+      const email = fs.email.value.trim().toLowerCase();
+      const senha = fs.senha.value;
+      if (!emailOk(email)) { st.textContent = 'Confira o e-mail.'; return; }
+      if (senha.length < 8) { st.textContent = 'Use pelo menos 8 caracteres.'; return; }
+      const token = await tokenValido();
+      if (!token) { location.hash = '#/entrar?voltar=painel'; return; }
+      const btn = fs.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const ok = await sbFetch('/rest/v1/rpc/admin_definir_senha', { metodo: 'POST', corpo: { alvo: email, nova_senha: senha }, token });
+        if (!ok) { st.textContent = `Não existe conta com ${email}. A pessoa precisa criar a conta primeiro.`; return; }
+        st.textContent = `Senha de ${email} trocada. Mande a senha nova para a pessoa.`;
+        st.classList.add('ok');
+        toast('Senha trocada.');
+      } catch (err) { st.textContent = err.message; } finally { btn.disabled = false; }
+    });
   }
   async function removerAcesso(email) {
     if (!confirm(`Remover o acesso completo de ${email}? A pessoa volta para o plano grátis.`)) return;
@@ -1378,10 +1478,14 @@
   }
   function exportarAcessos() {
     const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const linhas = [['email', 'origem', 'valido_ate', 'observacao', 'liberado_por', 'atualizado_em']].concat(PAINEL.lista.map((a) => [a.email, nomeOrigem(a.origem), a.valido_ate || '', a.observacao || '', a.liberado_por || '', a.atualizado_em || '']));
+    const membros = PAINEL.vista === 'membros';
+    const nomePlano = { admin: 'Admin', completo: 'Completo', gratis: 'Grátis' };
+    const linhas = membros
+      ? [['nome', 'email', 'plano', 'origem', 'valido_ate', 'conta_desde', 'ultimo_acesso']].concat(PAINEL.membros.map((m) => [m.nome || '', m.email, nomePlano[planoMembro(m)], m.origem ? nomeOrigem(m.origem) : '', m.valido_ate || '', String(m.criado_em || '').slice(0, 10), String(m.ultimo_acesso || '').slice(0, 10)]))
+      : [['email', 'origem', 'valido_ate', 'observacao', 'liberado_por', 'atualizado_em']].concat(PAINEL.lista.map((a) => [a.email, nomeOrigem(a.origem), a.valido_ate || '', a.observacao || '', a.liberado_por || '', a.atualizado_em || '']));
     const blob = new Blob(['﻿' + linhas.map((l) => l.map(cel).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `acessos-central-${hojeIso()}.csv`; a.click();
+    a.href = URL.createObjectURL(blob); a.download = `${membros ? 'membros' : 'acessos'}-central-${hojeIso()}.csv`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
@@ -2710,6 +2814,13 @@
       if (e.target.closest('[data-exportar-acessos]')) { exportarAcessos(); return; }
       if (e.target.closest('[data-recarregar-acessos]')) { carregarAcessos(); return; }
       if (e.target.closest('[data-cancelar-edicao]')) { limparFormAcesso(); return; }
+      const vi = e.target.closest('[data-vista]');
+      if (vi) { trocarVista(vi.dataset.vista); return; }
+      const lm = e.target.closest('[data-liberar-membro]');
+      if (lm) { liberarMembro(lm.dataset.liberarMembro); return; }
+      const sm = e.target.closest('[data-senha-membro]');
+      if (sm) { senhaMembro(sm.dataset.senhaMembro); return; }
+      if (e.target.closest('[data-gerar-senha]')) { const fs = $('#formSenha'); if (fs) { fs.senha.value = gerarSenha(); fs.senha.select(); } return; }
       const rl = e.target.closest('[data-rolar]');
       if (rl) { const alvo = document.getElementById(rl.dataset.rolar); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const ap = e.target.closest('[data-ativar-projeto]');

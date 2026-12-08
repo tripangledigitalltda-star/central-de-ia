@@ -2,8 +2,10 @@
 -- Rode uma vez no SQL Editor do projeto Supabase. Não tem nenhum e-mail aqui:
 -- os administradores entram por um arquivo à parte, que fica fora do repositório.
 --
--- Antes de rodar: em Authentication > Providers > Email, deixe "Confirm email" LIGADO.
--- Sem a confirmação, alguém poderia criar conta com o e-mail de outra pessoa.
+-- Depois deste arquivo, rode crm.sql (lista de membros e troca de senha pelo admin).
+-- Cadastro no estilo do Swipe de Ofertas e do Radar: "Confirm email" desligado, então a conta
+-- nasce na hora no plano grátis. Como o e-mail não é confirmado, crie a conta de cada
+-- administrador logo depois de colocar o e-mail dele em admins (o e-mail fica ocupado).
 
 -- Quem administra o painel (marca quem tem acesso completo)
 create table if not exists public.admins (
